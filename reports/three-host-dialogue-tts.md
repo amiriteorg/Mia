@@ -502,4 +502,7 @@ retime.
 3. **Full duplex is the companion, not the podcast.** Moshi/PersonaPlex solve
    back-channels, barge-in and pause handling by learning them, and they are the
    right answer for Mia talking live. They are the wrong tool for a five-minute
-   produced episode, which needs to be repeatable and editable.
+   produced episode, which needs to be repeatable and editable. See
+   [full-duplex-companion-models.md](full-duplex-companion-models.md) for the
+   December 2026 local shortlist (Sophon-Realtime v2 MLX, NemotronLabs
+   VoiceChat, Haru-4B) and the Fish Realtime1-Mini port watch.
