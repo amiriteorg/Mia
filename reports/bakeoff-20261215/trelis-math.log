@@ -1,0 +1,10 @@
+[init] Loading Duplex-Text-1 (mlx) from /tmp/bakeoff/models/duplex-text-1...
+
+[text-test] backend=mlx (mlx-4bit) | frames=136 | prompt='Thanks. And what is seventeen times twenty four?'
+
+
+--- 80 ms Transcript ---
+[  0.2s-  2.6s] Caller: Thanks. And what is seventeen times twenty four?
+[  2.8s-  3.4s] Agent: That's 408.
+
+[telemetry] mean=16.9 ms/tick | p90=18.3 ms/tick | headroom=4.74x real-time (80 ms budget)

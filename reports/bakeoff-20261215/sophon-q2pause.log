@@ -1,0 +1,18 @@
+[transformers] You are using a model of type `qwen3_tts` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+  Initialized encoder codebooks
+Loaded speech tokenizer from talker/speech_tokenizer
+loaded+warm 17.1
+{"ev": "turn_check_dropped", "t": 2.36, "n": 1, "tokens": 13, "sec": 0.454}
+{"ev": "turn_check", "t": 3.0, "n": 1, "p_finished": 0.085, "p_backchannel": 0.0, "thr": 0.7, "sec": 0.279, "after_silence_s": 0.28, "stale": false, "decision": "wait"}
+{"ev": "turn_check", "t": 3.72, "n": 4, "p_finished": 0.5, "p_backchannel": 0.0, "thr": 0.35, "sec": 0.244, "after_silence_s": 0.997, "stale": false, "decision": "reply"}
+{"ev": "reply_start", "t": 3.77, "user_s": 3.42, "after_silence_s": 1.049}
+{"ev": "merge_abort", "t": 4.38, "since_reply_s": 0.61}
+{"ev": "reply_done", "t": 4.76, "text": "It’s the world’s largest structure built by living organisms.", "audio_s": 0.0, "cancelled": true, "sec": 0.99, "hist": 0}
+{"ev": "turn_check", "t": 5.62, "n": 1, "p_finished": 0.009, "p_backchannel": 0.0, "thr": 0.7, "sec": 0.277, "after_silence_s": 0.277, "stale": false, "decision": "wait"}
+{"ev": "turn_check_dropped", "t": 6.51, "n": 1, "tokens": 40, "sec": 0.152}
+{"ev": "turn_check", "t": 6.78, "n": 1, "p_finished": 0.932, "p_backchannel": 0.0, "thr": 0.7, "sec": 0.265, "after_silence_s": 0.315, "stale": false, "decision": "reply"}
+{"ev": "reply_start", "t": 6.81, "user_s": 6.16, "after_silence_s": 0.345}
+{"ev": "first_audio", "t": 8.72, "after_silence_s": 2.255, "prefill_tok": 41, "since_start": 1.91, "hear_s": 0.143}
+{"ev": "reply_done", "t": 41.81, "text": " Let me check the exact dimensions for you. Hold on, let me pull up the specific measurements. So the answer is about 2,300 kilometers long and 344,400 square kilometers wide.", "audio_s": 18.16, "cancelled": false, "sec": 35.0, "hist": 1}
+stops [4.38] history [' Let me check the exact dimensions for you. Hold on, let me pull up the specific measurements. So the answer is about 2,'] peak_GB 22.9
+INFO {"held_s": 3.2, "t_answer": 10.8, "endwait_s": 8.06, "first_audio": 1.91, "segments": 3, "clauses": 5, "nend": 2, "fill": 2, "thought_tokens": 270, "cut": false, "t_thought_done": null, "t_reply_done": 35.0, "t_playback_end": 26.49}

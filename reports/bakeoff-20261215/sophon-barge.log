@@ -1,0 +1,23 @@
+[transformers] You are using a model of type `qwen3_tts` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+  Initialized encoder codebooks
+Loaded speech tokenizer from talker/speech_tokenizer
+loaded+warm 16.8
+{"ev": "turn_check_dropped", "t": 1.54, "n": 1, "tokens": 6, "sec": 0.531}
+{"ev": "turn_check_dropped", "t": 1.63, "n": 1, "tokens": 10, "sec": 0.093}
+{"ev": "turn_check", "t": 2.34, "n": 1, "p_finished": 0.026, "p_backchannel": 0.0, "thr": 0.7, "sec": 0.223, "after_silence_s": 0.223, "stale": false, "decision": "wait"}
+{"ev": "turn_check_dropped", "t": 3.03, "n": 1, "tokens": 19, "sec": 0.127}
+{"ev": "turn_check_dropped", "t": 3.86, "n": 1, "tokens": 24, "sec": 0.132}
+{"ev": "turn_check", "t": 4.56, "n": 1, "p_finished": 0.991, "p_backchannel": 0.0, "thr": 0.7, "sec": 0.254, "after_silence_s": 0.255, "stale": false, "decision": "reply"}
+{"ev": "reply_start", "t": 4.69, "user_s": 4.16, "after_silence_s": 0.389}
+{"ev": "first_audio", "t": 5.37, "after_silence_s": 1.07, "prefill_tok": 27, "since_start": 0.681, "hear_s": 0.139}
+--- user cuts in 8.02
+{"ev": "barge_in", "t": 8.17, "played_s": 2.54, "said": ""}
+{"ev": "reply_done", "t": 8.7, "text": "The capital of Australia is Canberra.", "audio_s": 4.24, "cancelled": true, "sec": 4.01, "hist": 1}
+{"ev": "turn_check_dropped", "t": 10.91, "n": 1, "tokens": 20, "sec": 0.396}
+{"ev": "turn_check_dropped", "t": 11.03, "n": 1, "tokens": 22, "sec": 0.12}
+{"ev": "turn_check", "t": 11.58, "n": 1, "p_finished": 0.969, "p_backchannel": 0.0, "thr": 0.7, "sec": 0.34, "after_silence_s": 0.34, "stale": false, "decision": "reply"}
+{"ev": "reply_start", "t": 11.59, "user_s": 3.66, "after_silence_s": 0.352}
+{"ev": "first_audio", "t": 12.41, "after_silence_s": 1.17, "prefill_tok": 24, "since_start": 0.817, "hear_s": 0.129}
+{"ev": "reply_done", "t": 31.74, "text": "Let's break that multiplication down step by step. Let me break that multiplication down step by step. Hold on, let me double-check that product for you. So the answer is 408.", "audio_s": 17.52, "cancelled": false, "sec": 20.15, "hist": 2}
+stops [8.17] history ['The capital of Austral……（被用户打断）', "Let's break that multiplication down step by step. Let me break that multiplication down step by step. Hold on, let me d"] peak_GB 22.9
+INFO {"t_answer": 21.44, "first_audio": 0.817, "segments": 4, "clauses": 4, "nend": 0, "fill": 2, "thought_tokens": 82, "cut": false, "t_thought_done": 17.63, "t_reply_done": 20.14, "t_playback_end": 21.44}

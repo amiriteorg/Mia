@@ -1,0 +1,27 @@
+{
+  "model": "Haru-4B (mlx-audio)",
+  "tag": "q2pause",
+  "load_s": 1.08,
+  "generate_s": 5.68,
+  "user_audio_s": 6.15,
+  "output_audio_s": 12.4,
+  "rtf_wall": 0.467,
+  "first_voiced_frame": 68,
+  "first_voiced_at_sim_s": 9.07,
+  "first_voiced_ms_after_user_speech_sim": 2912.4,
+  "text": "Hi there.",
+  "rms_frames": [
+    0.0,
+    0.0,
+    0.0,
+    0.0001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

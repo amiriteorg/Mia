@@ -1,0 +1,27 @@
+{
+  "model": "Haru-4B (mlx-audio)",
+  "tag": "q3_seed7",
+  "load_s": 2.24,
+  "generate_s": 5.27,
+  "user_audio_s": 3.41,
+  "output_audio_s": 9.6,
+  "rtf_wall": 0.56,
+  "first_voiced_frame": 43,
+  "first_voiced_at_sim_s": 5.73,
+  "first_voiced_ms_after_user_speech_sim": 2327.1,
+  "text": "Hello,  I'm trying to test my voice.",
+  "rms_frames": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

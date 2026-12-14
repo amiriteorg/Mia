@@ -1,0 +1,58 @@
+{
+  "amphion-barge": {
+    "text": "The capital of Australia is seventeen times",
+    "asr_s": 1.5
+  },
+  "amphion-q1": {
+    "text": "The capital of Australia.",
+    "asr_s": 0.2
+  },
+  "amphion-q2pause": {
+    "text": "The Great Barrier Reef is the world's largest coral reef system.",
+    "asr_s": 0.4
+  },
+  "amphion-q3": {
+    "text": "Seventeen times.",
+    "asr_s": 0.2
+  },
+  "haru-q1": {
+    "text": "That's easy.  It's pudding.",
+    "asr_s": 0.3
+  },
+  "haru-q2pause": {
+    "text": "Hi there.",
+    "asr_s": 0.3
+  },
+  "haru-q3": {
+    "text": "Welcome to the test.  I hope it sounds clear and natural on the recording.",
+    "asr_s": 0.4
+  },
+  "sophon-barge": {
+    "text": "The capital of Australia is Canberra.  Let's break that multiplication down step by step.  Let me break that multiplication down step by step.  Hold on, let me double-check that product for you.  So the answer is 408.",
+    "asr_s": 2.3
+  },
+  "sophon-q1": {
+    "text": "The capital of Australia is Canberra.",
+    "asr_s": 0.8
+  },
+  "sophon-q2pause": {
+    "text": "Let me check the exact dimensions for you.  Hold on, let me pull up the specific measurements.  So the answer is about 2,300 km long and 344,400 square kilometers wide.",
+    "asr_s": 2.2
+  },
+  "sophon-q3": {
+    "text": "Let's break that multiplication down into simpler parts.  Hold on, let me calculate that for you.  So the answer is four oh eight.",
+    "asr_s": 0.4
+  },
+  "voicechat4-q1": {
+    "text": "The capital of Australia is Canabra.",
+    "asr_s": 0.3
+  },
+  "voicechat4-q2pause": {
+    "text": "That's a really interesting topic.  It's huge.  Over two thousand six hundred kilometers long, and it's made up of over",
+    "asr_s": 0.3
+  },
+  "voicechat4-q3": {
+    "text": "The product of 17 and 24 is 480.",
+    "asr_s": 0.3
+  }
+}

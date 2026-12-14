@@ -1,0 +1,19 @@
+Loading VoiceChat model: aufklarer/VoiceChat-11B-Perception-MLX-int5 @ main
+  [100%] Downloading
+  [  2%] Loading tokenizer
+  [  8%] Loading perception encoder and RNN-T
+  [ 28%] Loading 11B language model
+  [ 72%] Loading EAR-TTS and audio codec
+  [ 90%] Verifying and warming the audio codec
+  [100%] VoiceChat model ready
+┌ Soniqo VoiceChat (Nemotron 11B INT5) ────────────────────────────────────────────────────────────────────────────────┐
+│  ● STOPPED   mic: file input                                   behind 0.0 s   last 108 ms for 80 ms audio   replies 1│
+│  live-frame RTF                                                                     normal 1.13×   tool —   avg 1.13×│
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+soniqo  The Great Barrier Reef is over two thousand three hundred kilometers long, covering an area of about ninety four
+        thousand square kilometers. it is so large that it can be seen from space.
+Wrote /private/tmp/bakeoff/results/voicechat-swift/q2pause.wav
+you  I was reading about the great barrier reef, and I was wondering how big is it
+soniqo  The Great Barrier Reef is over two thousand three hundred kilometers long, covering an area of about ninety four thousand square kilometers. it is so large that it can be seen from space.
+frames 139, total p50 85.9 ms, p95 118.2 ms, real time NO

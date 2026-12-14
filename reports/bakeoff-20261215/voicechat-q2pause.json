@@ -1,0 +1,66 @@
+{
+  "model": "Nemotron-VoiceChat-11B-4bit (mlx-audio)",
+  "tag": "q2pause",
+  "load_s": 4.42,
+  "input_s": 6.16,
+  "first_text_ms_after_speech_end": -4030.2,
+  "first_text_ms_after_input_start": 3503.7,
+  "first_voiced_audio_ms_after_speech_end": -3600.2,
+  "first_voiced_audio_ms_after_input_start": 3933.7,
+  "first_voiced_frame_index": 37,
+  "answer_end_wall_s": 7.53,
+  "text_events_first10": [
+    [
+      3.5,
+      "That"
+    ],
+    [
+      3.6,
+      "'s"
+    ],
+    [
+      3.71,
+      " a"
+    ],
+    [
+      3.83,
+      " really"
+    ],
+    [
+      3.93,
+      " interesting"
+    ],
+    [
+      4.08,
+      " topic"
+    ],
+    [
+      4.2,
+      "!"
+    ],
+    [
+      4.33,
+      " The"
+    ],
+    [
+      4.43,
+      " Great"
+    ],
+    [
+      4.53,
+      " Bar"
+    ]
+  ],
+  "user_frames": 77,
+  "cut_in_before_speech_end": true,
+  "user_transcript": "",
+  "assistant_text": "That's a really interesting topic! The Great Barrier Reef is facing a lot of challenges dueIt's huge! Over two thousand six hundred kilometers long, and it's made up of over two thousand nine hundred individual reefs.",
+  "step_ms_mean": 92.91,
+  "step_ms_p50": 90.91,
+  "step_ms_p95": 112.27,
+  "step_ms_max": 199.01,
+  "frames_over_80ms": 145,
+  "frames_total": 152,
+  "output_audio_s": 12.16,
+  "barge_in_used": false
+}

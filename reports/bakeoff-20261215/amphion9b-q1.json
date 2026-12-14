@@ -1,0 +1,48 @@
+{
+  "input_wav": "/tmp/bakeoff/audio/q1.wav",
+  "output_wav": "/tmp/bakeoff/results/amphion-long/q1.wav",
+  "stereo_duplex_wav": "/tmp/bakeoff/results/amphion-long/q1-stereo.wav",
+  "n_frames": 237,
+  "input_duration_s": 18.96,
+  "output_audio_s": 4.08,
+  "wall_s": 9.53,
+  "perception_ms_per_frame": 5.64,
+  "thinker_ms_per_frame": 28.05,
+  "thinker_p95_ms": 31.3,
+  "thinker_tok_s": 36.4,
+  "talker_ms_per_patch": 56.5,
+  "talker_rtf": 0.36,
+  "talker_ttfa_ms": 294.6,
+  "peak_memory_gb": 8.04,
+  "replies": [
+    {
+      "reply_id": 1,
+      "start_frame": 56,
+      "end_frame": 112,
+      "reason": "eos",
+      "text": "The capital of Australia is Canberra."
+    }
+  ],
+  "events": [
+    {
+      "frame": 56,
+      "type": "reply.started",
+      "reply_id": 1
+    },
+    {
+      "frame": 112,
+      "type": "reply.done",
+      "reason": "eos",
+      "text": "The capital of Australia is Canberra."
+    }
+  ],
+  "yield_count": 0,
+  "load_timings_s": {
+    "perception_s": 0.8,
+    "thinker_s": 1.67,
+    "talker_s": 0.7,
+    "total_s": 3.16
+  },
+  "talker_backend": "mlx-audio",
+  "ode_steps": 4
+}

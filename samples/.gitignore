@@ -20,3 +20,6 @@
 !excerpt-onevoice-seam.m4a
 !podcast-3host-studio.m4a
 !excerpt-studio.m4a
+
+!bakeoff/
+!bakeoff/*.m4a

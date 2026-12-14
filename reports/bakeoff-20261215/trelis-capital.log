@@ -1,0 +1,10 @@
+[init] Loading Duplex-Text-1 (mlx) from /tmp/bakeoff/models/duplex-text-1...
+
+[text-test] backend=mlx (mlx-4bit) | frames=140 | prompt='Hey, quick question. What is the capital of Australia?'
+
+
+--- 80 ms Transcript ---
+[  0.2s-  2.9s] Caller: Hey, quick question. What is the capital of Australia?
+[  3.2s-  4.6s] Agent: The capital of Australia is Canberra.
+
+[telemetry] mean=16.5 ms/tick | p90=19.5 ms/tick | headroom=4.84x real-time (80 ms budget)

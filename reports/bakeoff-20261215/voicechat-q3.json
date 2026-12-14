@@ -1,0 +1,66 @@
+{
+  "model": "Nemotron-VoiceChat-11B-4bit (mlx-audio)",
+  "tag": "q3",
+  "load_s": 4.15,
+  "input_s": 3.44,
+  "first_text_ms_after_speech_end": 263.8,
+  "first_text_ms_after_input_start": 4025.1,
+  "first_voiced_audio_ms_after_speech_end": 685.4,
+  "first_voiced_audio_ms_after_input_start": 4446.7,
+  "first_voiced_frame_index": 49,
+  "answer_end_wall_s": 3.76,
+  "text_events_first10": [
+    [
+      4.03,
+      "The"
+    ],
+    [
+      4.11,
+      " product"
+    ],
+    [
+      4.19,
+      " of"
+    ],
+    [
+      4.28,
+      " seventeen"
+    ],
+    [
+      4.36,
+      " and"
+    ],
+    [
+      4.45,
+      " twenty"
+    ],
+    [
+      4.53,
+      " four"
+    ],
+    [
+      4.62,
+      " is"
+    ],
+    [
+      4.72,
+      " four"
+    ],
+    [
+      4.81,
+      " hundred"
+    ]
+  ],
+  "user_frames": 43,
+  "cut_in_before_speech_end": true,
+  "user_transcript": "",
+  "assistant_text": "The product of seventeen and twenty four is four hundred and eighty.",
+  "step_ms_mean": 89.35,
+  "step_ms_p50": 88.36,
+  "step_ms_p95": 103.31,
+  "step_ms_max": 166.53,
+  "frames_over_80ms": 97,
+  "frames_total": 118,
+  "output_audio_s": 9.44,
+  "barge_in_used": false
+}

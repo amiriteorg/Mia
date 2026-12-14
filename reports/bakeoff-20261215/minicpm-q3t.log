@@ -1,0 +1,201 @@
+0.00.124.386 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.395.373 W llama_context: n_ctx_seq (4096) < n_ctx_train (40960) -- the full capacity of the model will not be utilized
+0.00.516.007 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+flowGGUFModelLoader: init_backend device=gpu, gpu_idx=0, backend=MTL0
+voc_hg2_model: CPU backend using 8 threads
+=== Duplex Test ===
+  LLM:    /tmp/bakeoff/models/minicpm-o-gguf/MiniCPM-o-4_5-Q4_K_M.gguf
+  Vision: /tmp/bakeoff/models/minicpm-o-gguf/vision/MiniCPM-o-4_5-vision-F16.gguf (backend=metal)
+  Audio:  /tmp/bakeoff/models/minicpm-o-gguf/audio/MiniCPM-o-4_5-audio-F16.gguf
+  TTS:    /tmp/bakeoff/models/minicpm-o-gguf/tts/MiniCPM-o-4_5-tts-F16.gguf (use_tts=1)
+  Sampler seed: 42 (env OMNI_SAMPLER_SEED to override)
+00:52:41.957 === omni_init start
+00:52:41.958 media_type = 1, duplex_mode = 1, base_output_dir = /tmp/bakeoff/results/minicpm/q3t
+00:52:41.958 === omni_init: loading new LLM model
+00:52:42.397 === omni_init: loading TTS model
+00:52:42.397 TTS model: loading with n_gpu_layers=-1
+00:52:42.565 TTS sampler: temp=0.80, top_p=0.85, top_k=25, rep_penalty=1.05
+00:52:42.565 TTS: loading weights from GGUF (emb_code, emb_text, projector_semantic, head_code)...
+00:52:42.754 TTS: head_code shape: dim0=6562, dim1=768, will transpose to [6562, 768]
+00:52:42.759 TTS: head_code loaded, verifying first few values:
+00:52:42.759   head_code_weight[0] = 0.01361084 (expect ~0.01385498)
+00:52:42.759   head_code_weight[1] = -0.01660156 (expect ~-0.01647949)
+00:52:42.759   head_code_weight[768] = 0.04101562 (this is weight[1, 0], expect ~0.04150391)
+00:52:42.772 TTS: weights loaded successfully
+00:52:42.772 Projector: loading from /tmp/bakeoff/models/minicpm-o-gguf/tts/MiniCPM-o-4_5-projector-F16.gguf
+00:52:42.775 Projector: loaded successfully
+00:52:42.775 === omni_init: loading APM model
+00:52:42.965 APM: init from /tmp/bakeoff/models/minicpm-o-gguf/audio/MiniCPM-o-4_5-audio-F16.gguf
+00:52:42.965 Token2Wav: found models in /tmp/bakeoff/models/minicpm-o-gguf/token2wav-gguf
+00:52:42.965 Token2Wav: all model files found, initializing session...
+00:52:42.965 Token2Wav: non-CUDA backend, vocoder using CPU for better performance
+00:52:42.965 Token2Wav: using prompt_cache from /tmp/bakeoff/models/minicpm-o-gguf/token2wav-gguf/prompt_cache.gguf
+00:52:43.430 Token2Wav: initialized successfully
+00:52:43.430 Python T2W: script_dir=./tools/omni/pyt2w, model_dir=./tools/omni/pyt2w/token2wav
+00:52:43.430 Token2Wav: 使用 C++ 实现
+00:52:43.430 === omni_init success: ctx_llama = 0x1013bd7d0
+
+=== Duplex test: 10 chunks, interval=1000ms ===
+00:52:43.430 stream_prefill: n_past = 0
+ voice_clone_prompt = <|im_start|>system
+Streaming Duplex Conversation! You are a helpful assistant.
+<|audio_start|>
+ assistant_prompt = <|audio_end|><|im_end|>
+
+00:52:43.430 system prompt ref_audio: tools/omni/assets/default_ref_audio/default_ref_audio.wav
+00:52:43.544 system prompt ref_audio embedding: n_pos=61
+00:52:43.642 🔒 n_keep 设置为 79 (system prompt tokens)，这部分永远不会被滑动窗口删除
+prefix : <|im_start|>user
+
+00:52:43.670 stream_prefill(index=0): system prompt 初始化完成，ref_audio 已在其中 prefill
+00:52:43.670 [SW] system_prompt registered: preserve_length=82 (will be protected from sliding)
+00:52:43.670 n_past = 82
+00:52:43.670 create llm & tts thread (duplex=1)
+00:52:44.444 [Duplex Stage 3] emb_cache initialized: 6 texts, 7 rows, hidden=4096, src=q4_K
+00:52:44.444 Duplex: encoder_thread created
+00:52:44.444 Duplex: llm_thread created
+00:52:44.444 create tts thread (duplex mode) success
+00:52:44.444 create t2w thread success
+00:52:44.444 Duplex: llm_thread started (strict 1:1 prefill/decode)
+00:52:00:44.444 Duplex: encoder_thread started (Stage 2: VPM || APM)
+52:44.444 T2W thread (C++) started
+00:52:44.444 
+
+c++ finish stream_prefill(index=0). n_past=82, n_keep=79, n_ctx=4096
+
+00:52:44.444 omni_duplex_session_begin: session ready (workers started)
+00:52:44.445 TTS thread (duplex mode) started
+00:52:44.468 [prof] encoder index=1 VPM=0.0ms APM=23.1ms wall=23.1ms parallel_savings=-0.0ms
+00:52:44.469 [prof] llm prefill (fused) n_past=82->93 tokens=11 ms=1.8
+00:52:44.469 Duplex decode: sync round_idx 0 -> 1
+00:52:44.469 Duplex decode: start, n_past=93, n_keep=79, n_ctx=4096
+00:52:44.578 Duplex decode: force_listen 1/3, emit __IS_LISTEN__
+--- Chunk 1/10 --- frame_id=1 | n_past=95 | <|listen|>
+    [timing] encode=0.0ms | prefill=0.0ms | decode=133.4ms | e2e=133.4ms
+00:52:45.470 [prof] encoder index=2 VPM=0.0ms APM=23.2ms wall=23.2ms parallel_savings=-0.0ms
+00:52:45.472 [prof] llm prefill (fused) n_past=95->106 tokens=11 ms=1.7
+00:52:45.472 Duplex decode: sync round_idx 1 -> 2
+00:52:45.472 Duplex decode: start, n_past=106, n_keep=79, n_ctx=4096
+00:52:45.582 Duplex decode: force_listen 2/3, emit __IS_LISTEN__
+--- Chunk 2/10 --- frame_id=2 | n_past=108 | <|listen|>
+    [timing] encode=0.0ms | prefill=0.0ms | decode=135.6ms | e2e=135.6ms
+00:52:46.529 [prof] encoder index=3 VPM=0.0ms APM=21.9ms wall=21.9ms parallel_savings=-0.0ms
+00:52:46.532 [prof] llm prefill (fused) n_past=108->119 tokens=11 ms=2.5
+00:52:46.532 Duplex decode: sync round_idx 2 -> 3
+00:52:46.532 Duplex decode: start, n_past=119, n_keep=79, n_ctx=4096
+00:52:46.642 Duplex decode: force_listen 3/3, emit __IS_LISTEN__
+--- Chunk 3/10 --- frame_id=3 | n_past=121 | <|listen|>
+    [timing] encode=0.0ms | prefill=0.0ms | decode=134.8ms | e2e=134.8ms
+00:52:47.559 [prof] encoder index=4 VPM=0.0ms APM=24.9ms wall=24.9ms parallel_savings=-0.0ms
+00:52:47.562 [prof] llm prefill (fused) n_past=121->132 tokens=11 ms=3.1
+00:52:47.562 Duplex decode: sync round_idx 3 -> 4
+00:52:47.562 Duplex decode: start, n_past=132, n_keep=79, n_ctx=4096
+00:52:47.00:52:4700.819 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=6, is_end_of_turn=0, llm_text.len=11
+819 [prof] llm decode n_past=132->141 tokens=9 ms=256.3 listen=0
+--- Chunk 4/10 --- frame_id=4 | n_past=141 | <|speak|> " 17 times 2"
+    [timing] encode=0.0ms | prefill=0.0ms | decode=284.5ms | e2e=284.6ms
+00:52:47.819 TTS Duplex: processing chunk_idx=0, n_tokens=6, is_end_of_turn=0
+00:52:47.822 TTS Local: generating audio tokens for chunk 0 (n_tokens=7, tts_n_embd=768, emb_size=5376)
+00:52:47.822 TTS Local: mode=duplex, max_audio_tokens=26
+00:52:47.822 TTS Local: 在 prefill 前添加 audio_bos (chunk_idx=0, new_size=8)
+00:52:47.823 TTS Local: first chunk - cleared KV cache
+00:52:47.823 TTS Local: first chunk - cleared tts_all_generated_tokens and tts_token_buffer
+00:52:47.892 TTS Local: prefill completed, n_past_tts=8
+00:52:47.892 TTS sample: is_first_token_overall=true, duplex_mode=1
+00:52:48.442 🎉 首响时间 (First Audio Response): 879ms
+00:52:48.442 T2W线程: wav_4000.wav | 0.84s audio | 354.6ms inference | RTF=0.42 | t=879ms | queue_wait=0.0ms
+00:52:48.537 [prof] encoder index=5 VPM=0.0ms APM=16.5ms wall=16.5ms parallel_savings=-0.0ms
+00:52:48.539 [prof] llm prefill (fused) n_past=141->152 tokens=11 ms=2.1
+00:52:48.539 Duplex decode: sync round_idx 4 -> 5
+00:52:48.539 Duplex decode: start, n_past=152, n_keep=79, n_ctx=4096
+00:52:48.805 [prof] llm decode n_past=152->160 tokens=8 ms=265.7 listen=0
+00:52:48.805 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=5, is_end_of_turn=0, llm_text.len=7
+--- Chunk 5/10 --- frame_id=5 | n_past=160 | <|speak|> " 4 is 4"
+    [timing] encode=0.0ms | prefill=0.0ms | decode=284.3ms | e2e=284.7ms
+00:52:48.805 TTS Duplex: processing chunk_idx=1, n_tokens=5, is_end_of_turn=0
+00:52:48.806 TTS Local: generating audio tokens for chunk 1 (n_tokens=6, tts_n_embd=768, emb_size=4608)
+00:52:48.806 TTS Local: mode=duplex, max_audio_tokens=26
+00:52:48.806 TTS Local: 在 prefill 前添加 audio_bos (chunk_idx=1, new_size=7)
+00:52:48.806 TTS Local: chunk 1 - keeping KV cache, n_past_tts=34
+00:52:48.808 TTS Local: prefill completed, n_past_tts=41
+00:52:49.387 T2W线程: wav_5001.wav | 1.00s audio | 384.8ms inference | RTF=0.38 | t=847ms | queue_wait=0.0ms
+00:52:49.505 [prof] encoder index=6 VPM=0.0ms APM=18.2ms wall=18.2ms parallel_savings=-0.0ms
+00:52:49.507 [prof] llm prefill (fused) n_past=160->171 tokens=11 ms=1.8
+00:52:49.507 Duplex decode: sync round_idx 5 -> 6
+00:52:49.507 Duplex decode: start, n_past=171, n_keep=79, n_ctx=4096
+00:00:52:49.52:4900.745 [prof] llm decode n_past=171->178 tokens=7 ms=238.5 listen=0
+745 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=4, is_end_of_turn=0, llm_text.len=4
+--- Chunk 6/10 --- frame_id=6 | n_past=178 | <|speak|> " 08."
+    [timing] encode=0.0ms | prefill=0.0ms | decode=258.5ms | e2e=258.5ms
+00:52:49.745 TTS Duplex: processing chunk_idx=2, n_tokens=4, is_end_of_turn=0
+00:52:49.746 TTS Local: generating audio tokens for chunk 2 (n_tokens=5, tts_n_embd=768, emb_size=3840)
+00:52:49.746 TTS Local: mode=duplex, max_audio_tokens=26
+00:52:49.746 TTS Local: 在 prefill 前添加 audio_bos (chunk_idx=2, new_size=6)
+00:52:49.746 TTS Local: chunk 2 - keeping KV cache, n_past_tts=67
+00:52:49.747 TTS Local: prefill completed, n_past_tts=73
+00:52:50.398 T2W线程: wav_6002.wav | 1.00s audio | 437.7ms inference | RTF=0.44 | t=891ms | queue_wait=0.0ms
+00:52:50.464 [prof] encoder index=7 VPM=0.0ms APM=17.8ms wall=17.8ms parallel_savings=-0.0ms
+00:52:50.466 [prof] llm prefill (fused) n_past=178->189 tokens=11 ms=2.2
+00:52:50.466 Duplex decode: sync round_idx 6 -> 7
+00:52:50.466 Duplex decode: start, n_past=189, n_keep=79, n_ctx=4096
+00:52:50.603 Duplex decode: turn_eos (type=5), wait for chunk_eos
+00:00:52:52:50.5000.629 629 [prof] llm decode n_past=189->193 tokens=4 ms=163.2 listen=0
+TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=1, llm_text.len=0
+00:52:50.629 TTS Duplex: empty final chunk but is_end_of_turn=true, will call TTS to flush buffer
+00:52:50.629 TTS Duplex: no LLM data but is_end_of_turn=true, calling TTS to flush buffer
+00:52:50.629 TTS Local: generating audio tokens for chunk 3 (n_tokens=0, tts_n_embd=768, emb_size=0)
+00:52:50.629 TTS Local: n_tokens=0 but is_end_of_turn=true, will add text_eos_embed and generate final tokens
+00:52:50.629 TTS Local: mode=duplex, max_audio_tokens=26
+--- Chunk 7/10 --- frame_id=7 | n_past=193 | <|speak|> ""
+    [timing] encode=0.0ms | prefill=0.0ms | decode=183.3ms | e2e=183.3ms
+00:52:50.629 TTS Local: is_end_of_turn=true, 添加 text_eos_embed (chunk_idx=3, new_size=1)
+00:52:50.629 TTS Local: 在 prefill 前添加 audio_bos (chunk_idx=3, new_size=2)
+00:52:50.629 TTS Local: chunk 3 - keeping KV cache, n_past_tts=99
+00:52:50.630 TTS Local: prefill completed, n_past_tts=101
+00:52:51.284 T2W线程: wav_7003.wav | 1.00s audio | 386.8ms inference | RTF=0.39 | t=817ms | queue_wait=0.1ms
+00:52:51.479 [prof] encoder index=8 VPM=0.0ms APM=20.1ms wall=20.1ms parallel_savings=0.0ms
+00:52:51.481 [prof] llm prefill (fused) n_past=193->204 tokens=11 ms=1.8
+00:52:51.481 Duplex decode: sync round_idx 7 -> 8
+00:52:51.481 Duplex decode: start, n_past=204, n_keep=79, n_ctx=4096
+00:52:51.501 T2W线程: wav_8004.wav | 0.32s audio | 217.2ms inference | RTF=0.68 | t=20ms | queue_wait=0.1ms
+00:52:51.501 T2W线程: 写入结束标记 /tmp/bakeoff/results/minicpm/q3t/tts_wav/generation_done.flag (last_wav=8004)
+00:52:51.597 Duplex decode: LISTEN after SPEAK, flush TTS
+00:52:51.599 Duplex decode: round boundary at n_past=206, total=1
+00:52:51.599 [prof] llm decode n_past=204->206 tokens=2 ms=118.6 listen=1
+00:52:51.599 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=1, llm_text.len=0
+00:52:51.600 TTS Duplex: empty final chunk but is_end_of_turn=true, will call TTS to flush buffer
+00:52:51.600 TTS Duplex: turn_eos already flushed, skipping TTS generation
+--- Chunk 8/10 --- frame_id=8 | n_past=206 | <|listen|>
+    [timing] encode=0.0ms | prefill=0.0ms | decode=140.7ms | e2e=140.7ms
+00:52:52.536 [prof] encoder index=9 VPM=0.0ms APM=33.6ms wall=33.6ms parallel_savings=-0.0ms
+00:52:52.538 [prof] llm prefill (fused) n_past=206->217 tokens=11 ms=1.8
+00:52:52.538 Duplex decode: sync round_idx 8 -> 9
+00:52:52.538 Duplex decode: start, n_past=217, n_keep=79, n_ctx=4096
+00:52:052.0:52:5200.659659  TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+Duplex decode: round boundary at n_past=219, total=2
+00:52:52.659 [prof] llm decode n_past=217->219 tokens=2 ms=121.3 listen=1
+--- Chunk 9/10 --- frame_id=9 | n_past=219 | <|listen|>
+    [timing] encode=0.0ms | prefill=0.0ms | decode=156.8ms | e2e=156.8ms
+00:52:53.479 [prof] encoder index=10 VPM=0.0ms APM=29.6ms wall=29.6ms parallel_savings=-0.0ms
+00:52:53.481 [prof] llm prefill (fused) n_past=219->230 tokens=11 ms=1.9
+00:52:53.481 Duplex decode: sync round_idx 9 -> 10
+00:52:53.481 Duplex decode: start, n_past=230, n_keep=79, n_ctx=4096
+00:52:53.599 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+00:52:53.599 Duplex decode: round boundary at n_past=232, total=3
+00:52:53.599 [prof] llm decode n_past=230->232 tokens=2 ms=117.7 listen=1
+--- Chunk 10/10 --- frame_id=10 | n_past=232 | <|listen|>
+    [timing] encode=0.0ms | prefill=0.0ms | decode=149.2ms | e2e=149.2ms
+00:52:53.599 omni_duplex_session_end: session destroyed
+
+=== Overall Summary: 10/10 chunks, 9.155s ===
+    All chunks (n=10): avg encode 0.0ms | prefill 0.0ms | decode 186.1ms | e2e 186.2ms
+    Speak chunks (n=4): avg encode 0.0ms | prefill 0.0ms | decode 252.6ms | e2e 252.8ms
+    Listen chunks (n=6)
+    speak 4 | listen 6
+00:00:52:52:5757..650 650 Duplex: llm_thread stopped
+Duplex: encoder_thread stopped
+00:52:57.650 Duplex: threads stopped & pipeline destroyed
+00:52:57.650 TTS thread (duplex mode) stopped
+00:52:57.650 T2W(C++) 线程: 停止
+
+=== Duplex test finished ===

@@ -1,6 +1,7 @@
 # Full-duplex companions for Mia — the local landscape
 
-December 14, 2026. Second pass — corrected and expanded.
+December 15, 2026. Second pass — corrected and expanded. The follow-up local
+bake-off with measured results is in [full-duplex-bakeoff.md](full-duplex-bakeoff.md).
 
 The first version of this note said no local full-duplex model was ready on
 the Mac. That was wrong. Several native speech-to-speech full-duplex models

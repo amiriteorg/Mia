@@ -1,0 +1,27 @@
+{
+  "model": "Haru-4B (mlx-audio)",
+  "tag": "q3",
+  "load_s": 1.46,
+  "generate_s": 5.05,
+  "user_audio_s": 3.41,
+  "output_audio_s": 9.6,
+  "rtf_wall": 0.537,
+  "first_voiced_frame": 4,
+  "first_voiced_at_sim_s": 0.53,
+  "first_voiced_ms_after_user_speech_sim": -2872.9,
+  "text": "Welcome to the test. I hope it sounds clear and natural on the recording.",
+  "rms_frames": [
+    0.0,
+    0.0,
+    0.0,
+    0.0039,
+    0.172,
+    0.0909,
+    0.1085,
+    0.1148,
+    0.0961,
+    0.1623,
+    0.0314,
+    0.0547
+  ]
+}

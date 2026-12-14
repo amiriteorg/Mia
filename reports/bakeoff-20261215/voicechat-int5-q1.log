@@ -1,0 +1,18 @@
+Loading VoiceChat model: aufklarer/VoiceChat-11B-Perception-MLX-int5 @ main
+  [100%] Downloading
+  [  2%] Loading tokenizer
+  [  8%] Loading perception encoder and RNN-T
+  [ 28%] Loading 11B language model
+  [ 72%] Loading EAR-TTS and audio codec
+  [ 90%] Verifying and warming the audio codec
+  [100%] VoiceChat model ready
+┌ Soniqo VoiceChat (Nemotron 11B INT5) ────────────────────────────────────────────────────────────────────────────────┐
+│  ● STOPPED   mic: file input                                    behind 0.0 s   last 74 ms for 80 ms audio   replies 1│
+│  live-frame RTF                                                                     normal 0.90×   tool —   avg 0.90×│
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+soniqo  The capital of Australia is Canberra.
+Wrote /private/tmp/bakeoff/results/voicechat-swift/q1.wav
+you  Hey quick question What is the capital of Australia
+soniqo  The capital of Australia is Canberra.
+frames 111, total p50 67.8 ms, p95 92.2 ms, real time NO

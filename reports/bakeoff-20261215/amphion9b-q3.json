@@ -1,0 +1,48 @@
+{
+  "input_wav": "/tmp/bakeoff/audio/q3.wav",
+  "output_wav": "/tmp/bakeoff/results/amphion-long/q3.wav",
+  "stereo_duplex_wav": "/tmp/bakeoff/results/amphion-long/q3-stereo.wav",
+  "n_frames": 231,
+  "input_duration_s": 18.48,
+  "output_audio_s": 4.56,
+  "wall_s": 9.23,
+  "perception_ms_per_frame": 5.43,
+  "thinker_ms_per_frame": 27.67,
+  "thinker_p95_ms": 32.49,
+  "thinker_tok_s": 36.9,
+  "talker_ms_per_patch": 52.21,
+  "talker_rtf": 0.332,
+  "talker_ttfa_ms": 462.6,
+  "peak_memory_gb": 8.04,
+  "replies": [
+    {
+      "reply_id": 1,
+      "start_frame": 50,
+      "end_frame": 117,
+      "reason": "eos",
+      "text": "17 times 24 equals 408."
+    }
+  ],
+  "events": [
+    {
+      "frame": 50,
+      "type": "reply.started",
+      "reply_id": 1
+    },
+    {
+      "frame": 117,
+      "type": "reply.done",
+      "reason": "eos",
+      "text": "17 times 24 equals 408."
+    }
+  ],
+  "yield_count": 0,
+  "load_timings_s": {
+    "perception_s": 0.62,
+    "thinker_s": 1.47,
+    "talker_s": 0.58,
+    "total_s": 2.67
+  },
+  "talker_backend": "mlx-audio",
+  "ode_steps": 4
+}

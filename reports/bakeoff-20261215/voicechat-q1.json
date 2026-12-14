@@ -1,0 +1,66 @@
+{
+  "model": "Nemotron-VoiceChat-11B-4bit (mlx-audio)",
+  "tag": "q1",
+  "load_s": 3.31,
+  "input_s": 4.0,
+  "first_text_ms_after_speech_end": -2001.6,
+  "first_text_ms_after_input_start": 2183.1,
+  "first_voiced_audio_ms_after_speech_end": -1686.1,
+  "first_voiced_audio_ms_after_input_start": 2498.5,
+  "first_voiced_frame_index": 28,
+  "answer_end_wall_s": 4.18,
+  "text_events_first10": [
+    [
+      2.18,
+      "Sure"
+    ],
+    [
+      2.26,
+      ","
+    ],
+    [
+      2.34,
+      " what"
+    ],
+    [
+      2.42,
+      "'s"
+    ],
+    [
+      2.5,
+      " it"
+    ],
+    [
+      4.18,
+      "The"
+    ],
+    [
+      4.48,
+      " capital"
+    ],
+    [
+      4.56,
+      " of"
+    ],
+    [
+      4.63,
+      " Australia"
+    ],
+    [
+      4.71,
+      " is"
+    ]
+  ],
+  "user_frames": 50,
+  "cut_in_before_speech_end": true,
+  "user_transcript": "",
+  "assistant_text": "Sure, what's itThe capital of Australia is Canberra.",
+  "step_ms_mean": 81.14,
+  "step_ms_p50": 79.94,
+  "step_ms_p95": 85.7,
+  "step_ms_max": 199.49,
+  "frames_over_80ms": 59,
+  "frames_total": 125,
+  "output_audio_s": 10.0,
+  "barge_in_used": false
+}

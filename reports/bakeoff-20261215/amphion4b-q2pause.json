@@ -1,0 +1,48 @@
+{
+  "input_wav": "/tmp/bakeoff/audio/q2_pause.wav",
+  "output_wav": "/tmp/bakeoff/results/amphion4b/q2pause.wav",
+  "stereo_duplex_wav": null,
+  "n_frames": 265,
+  "input_duration_s": 21.2,
+  "output_audio_s": 13.28,
+  "wall_s": 7.96,
+  "perception_ms_per_frame": 4.37,
+  "thinker_ms_per_frame": 14.52,
+  "thinker_p95_ms": 16.75,
+  "thinker_tok_s": 70.2,
+  "talker_ms_per_patch": 34.69,
+  "talker_rtf": 0.219,
+  "talker_ttfa_ms": 329.8,
+  "peak_memory_gb": 5.41,
+  "replies": [
+    {
+      "reply_id": 1,
+      "start_frame": 84,
+      "end_frame": 264,
+      "reason": "session_end",
+      "text": "The Great Barrier Reef is the largest coral reef system in the world, stretching over 2,300 kilometers. It's like a living wall of coral, covering an area of about 344,400 square kilometers."
+    }
+  ],
+  "events": [
+    {
+      "frame": 84,
+      "type": "reply.started",
+      "reply_id": 1
+    },
+    {
+      "frame": 264,
+      "type": "reply.done",
+      "reason": "session_end",
+      "text": "The Great Barrier Reef is the largest coral reef system in the world, stretching over 2,300 kilometers. It's like a living wall of coral, covering an area of about 344,400 square kilometers."
+    }
+  ],
+  "yield_count": 0,
+  "load_timings_s": {
+    "perception_s": 0.44,
+    "thinker_s": 0.46,
+    "talker_s": 0.44,
+    "total_s": 1.34
+  },
+  "talker_backend": "mlx-audio",
+  "ode_steps": 4
+}

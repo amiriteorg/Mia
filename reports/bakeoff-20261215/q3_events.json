@@ -1,0 +1,64 @@
+[
+{
+"ev": "turn_check_dropped",
+"t": 1.45,
+"n": 1,
+"tokens": 6,
+"sec": 0.489
+},
+{
+"ev": "turn_check_dropped",
+"t": 3.43,
+"n": 1,
+"tokens": 20,
+"sec": 0.458
+},
+{
+"ev": "turn_check_dropped",
+"t": 3.57,
+"n": 1,
+"tokens": 22,
+"sec": 0.141
+},
+{
+"ev": "turn_check",
+"t": 4.08,
+"n": 1,
+"p_finished": 0.971,
+"p_backchannel": 0.0,
+"thr": 0.7,
+"sec": 0.27,
+"after_silence_s": 0.27,
+"stale": false,
+"decision": "reply"
+},
+{
+"ev": "reply_start",
+"t": 4.14,
+"user_s": 3.66,
+"after_silence_s": 0.333
+},
+{
+"ev": "first_audio",
+"t": 5.09,
+"after_silence_s": 1.283,
+"prefill_tok": 24,
+"since_start": 0.95,
+"hear_s": 0.143
+},
+{
+"ev": "reply_done",
+"t": 21.02,
+"text": "Let's break that multiplication down into simpler parts. Hold on, let me calculate that for you. So the answer is 408.",
+"audio_s": 9.04,
+"cancelled": false,
+"sec": 16.88,
+"hist": 1
+},
+{
+"ev": "history_ready",
+"t": 21.77,
+"sec": 0.749,
+"turns": 1
+}
+]

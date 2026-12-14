@@ -1,0 +1,27 @@
+{
+  "model": "Haru-4B (mlx-audio)",
+  "tag": "q1_default",
+  "load_s": 1.6,
+  "generate_s": 5.57,
+  "user_audio_s": 3.93,
+  "output_audio_s": 10.13,
+  "rtf_wall": 0.56,
+  "first_voiced_frame": 34,
+  "first_voiced_at_sim_s": 4.53,
+  "first_voiced_ms_after_user_speech_sim": 602.1,
+  "text": "That's easy Sydney",
+  "rms_frames": [
+    0.0,
+    0.0,
+    0.0,
+    0.0001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

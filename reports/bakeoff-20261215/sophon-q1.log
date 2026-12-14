@@ -1,0 +1,14 @@
+[transformers] You are using a model of type `qwen3_tts` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+  Initialized encoder codebooks
+Loaded speech tokenizer from talker/speech_tokenizer
+loaded+warm 30.4
+{"ev": "turn_check_dropped", "t": 2.54, "n": 1, "tokens": 6, "sec": 1.474}
+{"ev": "turn_check_dropped", "t": 3.19, "n": 1, "tokens": 19, "sec": 0.262}
+{"ev": "turn_check_dropped", "t": 3.31, "n": 1, "tokens": 20, "sec": 0.122}
+{"ev": "turn_check_dropped", "t": 3.92, "n": 1, "tokens": 24, "sec": 0.127}
+{"ev": "turn_check", "t": 4.58, "n": 1, "p_finished": 0.991, "p_backchannel": 0.0, "thr": 0.7, "sec": 0.246, "after_silence_s": 0.246, "stale": false, "decision": "reply"}
+{"ev": "reply_start", "t": 4.63, "user_s": 4.16, "after_silence_s": 0.293}
+{"ev": "first_audio", "t": 5.28, "after_silence_s": 0.95, "prefill_tok": 27, "since_start": 0.657, "hear_s": 0.13}
+{"ev": "reply_done", "t": 11.36, "text": "The capital of Australia is Canberra.", "audio_s": 8.0, "cancelled": false, "sec": 6.74, "hist": 1}
+stops [] history ['The capital of Australia is Canberra.'] peak_GB 22.9
+INFO {"first_audio": 0.657, "segments": 1, "clauses": 1, "nend": 0, "fill": 0, "thought_tokens": 19, "cut": false, "t_thought_done": 6.54, "t_reply_done": 6.74, "t_playback_end": 8.66}

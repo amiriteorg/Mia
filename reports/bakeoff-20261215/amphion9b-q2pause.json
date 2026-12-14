@@ -1,0 +1,48 @@
+{
+  "input_wav": "/tmp/bakeoff/audio/q2_pause.wav",
+  "output_wav": "/tmp/bakeoff/results/amphion-long/q2pause.wav",
+  "stereo_duplex_wav": "/tmp/bakeoff/results/amphion-long/q2pause-stereo.wav",
+  "n_frames": 265,
+  "input_duration_s": 21.2,
+  "output_audio_s": 16.72,
+  "wall_s": 14.35,
+  "perception_ms_per_frame": 5.61,
+  "thinker_ms_per_frame": 28.0,
+  "thinker_p95_ms": 32.01,
+  "thinker_tok_s": 36.4,
+  "talker_ms_per_patch": 50.48,
+  "talker_rtf": 0.321,
+  "talker_ttfa_ms": 468.0,
+  "peak_memory_gb": 8.05,
+  "replies": [
+    {
+      "reply_id": 1,
+      "start_frame": 39,
+      "end_frame": 264,
+      "reason": "session_end",
+      "text": "The Great Barrier Reef is the world's largest coral reef system, located off the coast of Queensland, Australia. It's home to thousands of marine species and is a UNESCO World Heritage Site. Unfortunately, it's facing threats from climate change and pollution."
+    }
+  ],
+  "events": [
+    {
+      "frame": 39,
+      "type": "reply.started",
+      "reply_id": 1
+    },
+    {
+      "frame": 264,
+      "type": "reply.done",
+      "reason": "session_end",
+      "text": "The Great Barrier Reef is the world's largest coral reef system, located off the coast of Queensland, Australia. It's home to thousands of marine species and is a UNESCO World Heritage Site. Unfortunately, it's facing threats from climate change and pollution."
+    }
+  ],
+  "yield_count": 0,
+  "load_timings_s": {
+    "perception_s": 0.48,
+    "thinker_s": 1.14,
+    "talker_s": 0.68,
+    "total_s": 2.31
+  },
+  "talker_backend": "mlx-audio",
+  "ode_steps": 4
+}

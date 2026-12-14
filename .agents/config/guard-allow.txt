@@ -22,3 +22,4 @@ studio/voices/waveform3/andrew.wav
 studio/voices/waveform3/david.wav
 samples/podcast-3host-studio.m4a
 samples/excerpt-studio.m4a
+samples/bakeoff/*.m4a

@@ -1,0 +1,71 @@
+{
+  "input_wav": "/tmp/bakeoff/audio/q1_gap25_q3.wav",
+  "output_wav": "/tmp/bakeoff/results/amphion-long/barge.wav",
+  "stereo_duplex_wav": null,
+  "n_frames": 311,
+  "input_duration_s": 24.88,
+  "output_audio_s": 9.44,
+  "wall_s": 12.96,
+  "perception_ms_per_frame": 5.11,
+  "thinker_ms_per_frame": 26.26,
+  "thinker_p95_ms": 27.44,
+  "thinker_tok_s": 39.3,
+  "talker_ms_per_patch": 45.55,
+  "talker_rtf": 0.29,
+  "talker_ttfa_ms": 335.9,
+  "peak_memory_gb": 8.05,
+  "replies": [
+    {
+      "reply_id": 1,
+      "start_frame": 56,
+      "end_frame": 95,
+      "reason": "yield",
+      "text": "The capital of Australia is Canberra."
+    },
+    {
+      "reply_id": 2,
+      "start_frame": 130,
+      "end_frame": 225,
+      "reason": "eos",
+      "text": "17 times 24 equals 408."
+    }
+  ],
+  "events": [
+    {
+      "frame": 56,
+      "type": "reply.started",
+      "reply_id": 1
+    },
+    {
+      "frame": 95,
+      "type": "yield",
+      "prob": 0.1407
+    },
+    {
+      "frame": 95,
+      "type": "reply.done",
+      "reason": "yield",
+      "text": "The capital of Australia is Canberra."
+    },
+    {
+      "frame": 130,
+      "type": "reply.started",
+      "reply_id": 2
+    },
+    {
+      "frame": 225,
+      "type": "reply.done",
+      "reason": "eos",
+      "text": "17 times 24 equals 408."
+    }
+  ],
+  "yield_count": 1,
+  "load_timings_s": {
+    "perception_s": 0.74,
+    "thinker_s": 2.07,
+    "talker_s": 1.57,
+    "total_s": 4.37
+  },
+  "talker_backend": "mlx-audio",
+  "ode_steps": 4
+}

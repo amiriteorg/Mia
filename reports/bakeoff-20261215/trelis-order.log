@@ -1,0 +1,12 @@
+[init] Loading Duplex-Text-1 (mlx) from /tmp/bakeoff/models/duplex-text-1...
+
+[text-test] backend=mlx (mlx-4bit) | frames=126 | prompt='Can you check order NW4821?'
+
+  [  4.1s] Tool -> lookup_order({"order_id": "NW4821"})
+  [  4.4s] Tool <- {"order_id": "NW4821", "item": "Ceramic Table Lamp", "amount_usd": 68.0, "status": "delivered_yesterday", "eligible_for_refund_or_replacement": true}
+
+--- 80 ms Transcript ---
+[  0.2s-  1.9s] Caller: Can you check order NW4821?
+[  2.0s-  9.4s] Agent: Sure, I can look that up for you.I found order NW4821. It's for a Ceramic Table Lamp that cost $68 and was delivered yesterday. Good news, it's eligible for a refund or replacement.
+
+[telemetry] mean=28.3 ms/tick | p90=30.9 ms/tick | headroom=2.83x real-time (80 ms budget)

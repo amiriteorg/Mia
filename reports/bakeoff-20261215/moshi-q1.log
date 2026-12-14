@@ -1,0 +1,19 @@
+{
+  "model": "Moshi 7B 4-bit (moshi_mlx)",
+  "tag": "q1",
+  "load_s": 1.25,
+  "user_s": 3.93,
+  "steps": 130,
+  "tail_s": 6.0,
+  "wall_s": 11.37,
+  "steps_per_s": 11.44,
+  "realtime_possible": false,
+  "step_ms_mean": 8.51,
+  "step_ms_p95": 15.18,
+  "first_text_step": 7,
+  "first_text_sim_s_after_speech_end": -3.87,
+  "first_voiced_step": 9,
+  "first_voiced_sim_s_after_speech_end": -3.71,
+  "text": " Good day, what's going on? The capital of Australia is Canberra.",
+  "output_audio_s": 10.32
+}

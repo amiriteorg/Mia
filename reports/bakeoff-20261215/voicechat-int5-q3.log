@@ -1,0 +1,18 @@
+Loading VoiceChat model: aufklarer/VoiceChat-11B-Perception-MLX-int5 @ main
+  [100%] Downloading
+  [  2%] Loading tokenizer
+  [  8%] Loading perception encoder and RNN-T
+  [ 28%] Loading 11B language model
+  [ 72%] Loading EAR-TTS and audio codec
+  [ 90%] Verifying and warming the audio codec
+  [100%] VoiceChat model ready
+┌ Soniqo VoiceChat (Nemotron 11B INT5) ────────────────────────────────────────────────────────────────────────────────┐
+│  ● STOPPED   mic: file input                                    behind 0.0 s   last 89 ms for 80 ms audio   replies 1│
+│  live-frame RTF                                                                     normal 1.11×   tool —   avg 1.11×│
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+soniqo  Seventeen times twenty four is four hundred and eight.
+Wrote /private/tmp/bakeoff/results/voicechat-swift/q3.wav
+you  Thanks, and what is seventeen times twenty four
+soniqo  Seventeen times twenty four is four hundred and eight.
+frames 105, total p50 89.2 ms, p95 121.8 ms, real time NO
