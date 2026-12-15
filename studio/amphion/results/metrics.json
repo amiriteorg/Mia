@@ -1,0 +1,30 @@
+{
+  "david-demo": {
+    "identity": 0.835,
+    "f0_hz": 102.5,
+    "st_vs_99_3": 0.55,
+    "dur_s": 13.84,
+    "asr": "The M5 MacBook Pro is impressive.  The new M5 chip offers great performance, especially for creative tasks.  The retina display and improved battery life are solid features.  It's a strong upgrade over the M3 models."
+  },
+  "david-q1": {
+    "identity": 0.633,
+    "f0_hz": 99.8,
+    "st_vs_99_3": 0.08,
+    "dur_s": 1.92,
+    "asr": "The capital of Australia is Canberra."
+  },
+  "david-q2pause": {
+    "identity": 0.845,
+    "f0_hz": 99.4,
+    "st_vs_99_3": 0.01,
+    "dur_s": 11.92,
+    "asr": "The Great Barrier Reef stretches over two three hundred kilometers, making it the world's largest coral reef system.  It's like a living wall of coral that runs along the northeastern coast of Australia."
+  },
+  "david-q3": {
+    "identity": 0.751,
+    "f0_hz": 94.6,
+    "st_vs_99_3": -0.84,
+    "dur_s": 3.6,
+    "asr": "Seventeen multiplied by twenty-four equals four hundred eighth."
+  }
+}

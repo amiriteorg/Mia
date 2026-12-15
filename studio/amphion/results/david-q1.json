@@ -1,0 +1,48 @@
+{
+  "input_wav": "/tmp/amphion/audio/q1.wav",
+  "output_wav": "/tmp/amphion/final/david-q1.wav",
+  "stereo_duplex_wav": null,
+  "n_frames": 237,
+  "input_duration_s": 18.96,
+  "output_audio_s": 1.92,
+  "wall_s": 4.95,
+  "perception_ms_per_frame": 4.29,
+  "thinker_ms_per_frame": 14.3,
+  "thinker_p95_ms": 14.61,
+  "thinker_tok_s": 71.4,
+  "talker_ms_per_patch": 39.62,
+  "talker_rtf": 0.268,
+  "talker_ttfa_ms": 170.9,
+  "peak_memory_gb": 5.65,
+  "replies": [
+    {
+      "reply_id": 1,
+      "start_frame": 56,
+      "end_frame": 86,
+      "reason": "eos",
+      "text": "The capital of Australia is Canberra."
+    }
+  ],
+  "events": [
+    {
+      "frame": 56,
+      "type": "reply.started",
+      "reply_id": 1
+    },
+    {
+      "frame": 86,
+      "type": "reply.done",
+      "reason": "eos",
+      "text": "The capital of Australia is Canberra."
+    }
+  ],
+  "yield_count": 0,
+  "load_timings_s": {
+    "perception_s": 0.47,
+    "thinker_s": 0.5,
+    "talker_s": 0.3,
+    "total_s": 1.27
+  },
+  "talker_backend": "mlx-audio",
+  "ode_steps": 4
+}

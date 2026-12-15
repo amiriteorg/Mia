@@ -1,0 +1,48 @@
+{
+  "input_wav": "/tmp/amphion/audio/q3.wav",
+  "output_wav": "/tmp/amphion/final/david-q3.wav",
+  "stereo_duplex_wav": null,
+  "n_frames": 231,
+  "input_duration_s": 18.48,
+  "output_audio_s": 3.6,
+  "wall_s": 6.13,
+  "perception_ms_per_frame": 4.92,
+  "thinker_ms_per_frame": 16.72,
+  "thinker_p95_ms": 19.41,
+  "thinker_tok_s": 61.1,
+  "talker_ms_per_patch": 47.53,
+  "talker_rtf": 0.304,
+  "talker_ttfa_ms": 399.9,
+  "peak_memory_gb": 5.65,
+  "replies": [
+    {
+      "reply_id": 1,
+      "start_frame": 50,
+      "end_frame": 106,
+      "reason": "eos",
+      "text": "17 multiplied by 24 equals 408."
+    }
+  ],
+  "events": [
+    {
+      "frame": 50,
+      "type": "reply.started",
+      "reply_id": 1
+    },
+    {
+      "frame": 106,
+      "type": "reply.done",
+      "reason": "eos",
+      "text": "17 multiplied by 24 equals 408."
+    }
+  ],
+  "yield_count": 0,
+  "load_timings_s": {
+    "perception_s": 0.63,
+    "thinker_s": 0.69,
+    "talker_s": 0.39,
+    "total_s": 1.7
+  },
+  "talker_backend": "mlx-audio",
+  "ode_steps": 4
+}

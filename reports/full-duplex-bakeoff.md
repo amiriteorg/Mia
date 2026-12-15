@@ -61,6 +61,10 @@ treat them as a screening, not a controlled latency p50.
 
 ### AmphionLive-1.0 — the pleasant surprise
 
+Follow-up: the 4B with a cloned David voice is packaged in
+[studio/amphion/](../studio/amphion/README.md) — 5.7 GB peak, talker RTF
+0.27–0.38, 0.845 identity / +0.01 st on the long test answer.
+
 Pure MLX, 80 ms frames, 4-bit. **4B** is 5.37 GB peak, thinker 13.7 ms per
 frame (74.5 tok/s), talker 34 ms per 160 ms patch (RTF 0.22), first audio about
 0.8 s after the user finished. It answered Q1 and Q3 correctly, **waited

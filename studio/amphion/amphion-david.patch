@@ -1,0 +1,119 @@
+diff --git a/mac/amphionlive_mlx/engine.py b/mac/amphionlive_mlx/engine.py
+index e0ce128..6c19779 100644
+--- a/mac/amphionlive_mlx/engine.py
++++ b/mac/amphionlive_mlx/engine.py
+@@ -2,6 +2,8 @@
+ 
+ from __future__ import annotations
+ 
++import os
++
+ import logging
+ import time
+ import wave
+@@ -159,6 +161,9 @@ class AmphionLiveMLXEngine:
+         self.thinker = MLXThinkerStage.from_model_dir(self.model_dir, memory_tool=memory_tool)
+         t2 = time.perf_counter()
+ 
++        clone_ref_audio = os.environ.get("AMPHION_VOICE_AUDIO") or None
++        clone_ref_text = os.environ.get("AMPHION_VOICE_TEXT") or None
++        clone_mode = os.environ.get("AMPHION_VOICE_MODE", "icl")
+         self.talker: DotsTalkerMLX | MlxAudioTalkerBackend | None
+         if talker_backend == "dots":
+             logger.info("Loading pure-MLX dots.tts Talker (ode_steps=%d)...", self.ode_steps)
+@@ -178,6 +183,9 @@ class AmphionLiveMLXEngine:
+                 output_sample_rate_hz=self.output_sample_rate_hz,
+                 default_voice=default_voice,
+                 use_number_words=self.spec.talker_number_words,
++                clone_ref_audio=clone_ref_audio,
++                clone_ref_text=clone_ref_text,
++                clone_mode=clone_mode,
+             )
+         elif talker_backend == "none":
+             self.talker = None
+diff --git a/mac/amphionlive_mlx/talker.py b/mac/amphionlive_mlx/talker.py
+index 11befc4..9e6e24a 100644
+--- a/mac/amphionlive_mlx/talker.py
++++ b/mac/amphionlive_mlx/talker.py
+@@ -2069,6 +2069,9 @@ class MlxAudioTalkerBackend:
+         top_k: int = 50,
+         top_p: float = 0.9,
+         repetition_penalty: float = 1.05,
++        clone_ref_audio: str | None = None,
++        clone_ref_text: str | None = None,
++        clone_mode: str = "icl",
+     ) -> None:
+         from mlx_audio.tts.utils import load_model as mlx_tts_load
+ 
+@@ -2100,8 +2103,21 @@ class MlxAudioTalkerBackend:
+             and hasattr(self.model, "_prepare_generation_inputs")
+             and hasattr(self.model, "_sample_token")
+         )
++        self._clone_ref = None
++        self._clone_ref_text = None
++        self._clone_mode = None
+         if self._is_qwen3_tts:
+             self._init_qwen3_tts()
++        _want_speaker = str(clone_mode).lower() == "speaker"
++        if clone_ref_audio and (clone_ref_text or _want_speaker):
++            from mlx_audio.utils import load_audio as _load_ref_audio
++            self._clone_ref = _load_ref_audio(str(clone_ref_audio), sample_rate=self.source_sr)
++            self._clone_ref_text = str(clone_ref_text).strip() if clone_ref_text else ""
++            self._clone_mode = "icl" if (self._clone_ref_text and not _want_speaker) else "speaker"
++            logger.info(
++                "mlx-audio voice clone enabled: %s (%s, %d samples @ %d Hz, ref text %d chars)",
++                clone_ref_audio, self._clone_mode, int(self._clone_ref.size), self.source_sr, len(self._clone_ref_text),
++            )
+ 
+     def _init_qwen3_tts(self) -> None:
+         tc = self.model.config.talker_config
+@@ -2120,6 +2136,8 @@ class MlxAudioTalkerBackend:
+             logger.warning("Qwen3-TTS warmup skipped: %s", exc)
+ 
+     def _q3_resolve_voice(self, voice: str | None) -> str:
++        if self._clone_ref is not None:
++            return (voice or "david").strip().lower()
+         v = (voice or self.default_voice or DEFAULT_VOICE).strip().lower()
+         if v in self._q3_speakers:
+             return v
+@@ -2217,14 +2235,35 @@ class MlxAudioTalkerBackend:
+         if turn.spoken_clauses is not None:
+             turn.spoken_clauses.append(spoken)
+         lang = "chinese" if is_zh else "english"
+-        input_embeds, _trailing, tts_pad_embed = self.model._prepare_generation_inputs(
+-            spoken,
+-            language=lang,
+-            speaker=turn.voice,
+-        )
++        if self._clone_ref is not None and self._clone_mode == "icl":
++            input_embeds, _trailing, tts_pad_embed, ref_codes = self.model._prepare_icl_generation_inputs(
++                spoken,
++                ref_audio=self._clone_ref,
++                ref_text=self._clone_ref_text,
++                language=lang,
++            )
++            prime_codes = None
++            if ref_codes is not None and ref_codes.shape[2] > 0:
++                prime_codes = ref_codes[:, :, -25:]
++        elif self._clone_ref is not None:
++            input_embeds, _trailing, tts_pad_embed = self.model._prepare_generation_inputs(
++                spoken,
++                language=lang,
++                ref_audio=self._clone_ref,
++            )
++            prime_codes = None
++        else:
++            input_embeds, _trailing, tts_pad_embed = self.model._prepare_generation_inputs(
++                spoken,
++                language=lang,
++                speaker=turn.voice,
++            )
++            prime_codes = None
+         turn.cache = self.model.talker.make_cache()
+         turn.code_cache = self.model.talker.code_predictor.make_cache()
+         self.model.speech_tokenizer.decoder.reset_streaming_state()
++        if prime_codes is not None:
++            mx.eval(self.model.speech_tokenizer.decoder.streaming_step(prime_codes))
+         turn.next_input_embeds = input_embeds
+         turn.tts_pad_embed = tts_pad_embed
+         turn.generated_token_ids.clear()

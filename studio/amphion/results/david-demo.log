@@ -1,0 +1,56 @@
+2026-12-15 01:24:11,408 INFO Loading MLX Perception from /private/tmp/amphion/models/amphion-4b/encoder (bits=8)...
+2026-12-15 01:24:12,111 INFO Loading MLX Thinker from /private/tmp/amphion/models/amphion-4b/thinker_mlx...
+2026-12-15 01:24:13,207 INFO Loading mlx-audio Flash Talker (/tmp/amphion/models/qwen3-tts-base-0.6b-8bit)...
+[transformers] You are using a model of type `qwen3_tts` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+2026-12-15 01:24:13,819 INFO mlx-audio voice clone enabled: /Users/galahad/.invincible-app/scratch/2026-12-09-https-huggingface-co-coherelabs-cohere-0ea4daab/cohere-transcribe/studio/voices/waveform3/david.wav (speaker, 550080 samples @ 24000 Hz, ref text 0 chars)
+2026-12-15 01:24:13,820 INFO AmphionLive MLX engine ready: {'perception_s': 0.7, 'thinker_s': 1.1, 'talker_s': 0.61, 'total_s': 2.41}
+  Initialized encoder codebooks
+Loaded speech tokenizer from /tmp/amphion/models/qwen3-tts-base-0.6b-8bit/speech_tokenizer
+{
+  "input_wav": "/tmp/amphion/audio/demo.wav",
+  "output_wav": "/tmp/amphion/final/david-demo.wav",
+  "stereo_duplex_wav": null,
+  "n_frames": 314,
+  "input_duration_s": 25.12,
+  "output_audio_s": 13.84,
+  "wall_s": 12.99,
+  "perception_ms_per_frame": 5.86,
+  "thinker_ms_per_frame": 18.43,
+  "thinker_p95_ms": 24.35,
+  "thinker_tok_s": 55.1,
+  "talker_ms_per_patch": 59.45,
+  "talker_rtf": 0.382,
+  "talker_ttfa_ms": 267.5,
+  "peak_memory_gb": 5.69,
+  "replies": [
+    {
+      "reply_id": 1,
+      "start_frame": 70,
+      "end_frame": 253,
+      "reason": "eos",
+      "text": "The M5 MacBook Pro is impressive. The new M5 chip offers great performance, especially for creative tasks. The Retina display and improved battery life are solid features. It's a strong upgrade over the M3 models."
+    }
+  ],
+  "events": [
+    {
+      "frame": 70,
+      "type": "reply.started",
+      "reply_id": 1
+    },
+    {
+      "frame": 253,
+      "type": "reply.done",
+      "reason": "eos",
+      "text": "The M5 MacBook Pro is impressive. The new M5 chip offers great performance, especially for creative tasks. The Retina display and improved battery life are solid features. It's a strong upgrade over the M3 models."
+    }
+  ],
+  "yield_count": 0,
+  "load_timings_s": {
+    "perception_s": 0.7,
+    "thinker_s": 1.1,
+    "talker_s": 0.61,
+    "total_s": 2.41
+  },
+  "talker_backend": "mlx-audio",
+  "ode_steps": 4
+}
