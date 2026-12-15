@@ -1,6 +1,6 @@
 #!/bin/bash
 # One-time setup for AmphionLive-1.0-4B on Apple silicon with a cloned voice.
-# Downloads ~10 GB into ~/.cache/amphion-david (override with AMPHION_HOME).
+# Downloads ~11 GB into ~/.cache/amphion-david (override with AMPHION_HOME).
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -19,7 +19,7 @@ if ! grep -q "AMPHION_VOICE_AUDIO" "$AMPHION_DIR/mac/amphionlive_mlx/engine.py";
 fi
 
 "$HF" download AmphionLive/AmphionLive-1.0-4B-MLX-4bit --local-dir "$HOME_DIR/models/amphion-4b"
-"$HF" download mlx-community/Qwen3-TTS-12Hz-0.6B-Base-8bit --local-dir "$HOME_DIR/models/qwen3-tts-base-0.6b-8bit"
+"$HF" download mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit --local-dir "$HOME_DIR/models/qwen3-tts-base-1.7b-8bit"
 
 echo "Ready."
 echo "  AMPHION_DIR=$AMPHION_DIR"

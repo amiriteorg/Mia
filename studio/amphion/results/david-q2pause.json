@@ -1,24 +1,24 @@
 {
-  "input_wav": "/tmp/amphion/audio/q2_pause.wav",
-  "output_wav": "/tmp/amphion/final/david-q2pause.wav",
+  "input_wav": "/tmp/prosody/q2_pause.wav",
+  "output_wav": "/tmp/prosody/final/david-q2pause.wav.raw.wav",
   "stereo_duplex_wav": null,
   "n_frames": 391,
   "input_duration_s": 31.28,
-  "output_audio_s": 11.92,
-  "wall_s": 11.61,
-  "perception_ms_per_frame": 4.95,
-  "thinker_ms_per_frame": 15.94,
-  "thinker_p95_ms": 18.7,
-  "thinker_tok_s": 63.6,
-  "talker_ms_per_patch": 44.11,
-  "talker_rtf": 0.285,
-  "talker_ttfa_ms": 217.2,
-  "peak_memory_gb": 5.69,
+  "output_audio_s": 12.96,
+  "wall_s": 11.6,
+  "perception_ms_per_frame": 4.44,
+  "thinker_ms_per_frame": 14.59,
+  "thinker_p95_ms": 15.8,
+  "thinker_tok_s": 69.4,
+  "talker_ms_per_patch": 49.35,
+  "talker_rtf": 0.318,
+  "talker_ttfa_ms": 456.8,
+  "peak_memory_gb": 6.74,
   "replies": [
     {
       "reply_id": 1,
       "start_frame": 86,
-      "end_frame": 246,
+      "end_frame": 272,
       "reason": "eos",
       "text": "The Great Barrier Reef stretches over 2,300 kilometers, making it the world's largest coral reef system. It's like a living wall of coral that runs along the northeastern coast of Australia."
     }
@@ -30,7 +30,7 @@
       "reply_id": 1
     },
     {
-      "frame": 246,
+      "frame": 272,
       "type": "reply.done",
       "reason": "eos",
       "text": "The Great Barrier Reef stretches over 2,300 kilometers, making it the world's largest coral reef system. It's like a living wall of coral that runs along the northeastern coast of Australia."
@@ -38,10 +38,10 @@
   ],
   "yield_count": 0,
   "load_timings_s": {
-    "perception_s": 0.48,
-    "thinker_s": 0.62,
-    "talker_s": 0.39,
-    "total_s": 1.49
+    "perception_s": 0.45,
+    "thinker_s": 0.52,
+    "talker_s": 0.38,
+    "total_s": 1.35
   },
   "talker_backend": "mlx-audio",
   "ode_steps": 4

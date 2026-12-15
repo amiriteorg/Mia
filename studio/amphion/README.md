@@ -1,57 +1,58 @@
 # AmphionLive 4B with David's voice
 
-AmphionLive-1.0-4B (the fastest, cleanest model in the bake-off) running with
-a cloned David voice on the M5 Pro. 5.7 GB peak, 80 ms full-duplex frames,
-~15 ms Thinker per frame (55–71 tok/s), talker RTF 0.27–0.38, and long-answer
-identity **0.845** at **+0.01 st** against David's corpus median (99.3 Hz).
+AmphionLive-1.0-4B on the M5 Pro, speaking with a cloned David voice. The v2
+tuning targets tempo, cadence and intonation against David's own corpus
+(3.80 words/s median, 99.0 Hz, pitch range 7.7 st, move 0.159 st, |fall|
+3.5 st, dwell 29.5 %).
 
-## What was added
+## What v2 changed
 
-`amphion-david.patch` adds a reference-clip mode to AmphionLive's fast
-`mlx-audio` talker:
+| knob | v1 | v2 |
+|---|---|---|
+| talker model | Qwen3-TTS Base 0.6B 8-bit | **Qwen3-TTS Base 1.7B 8-bit** (better range/identity; same RTF) |
+| sampling temperature | 0.7 | **0.5** (smaller terminal fall, more natural dwell) |
+| clause splitting | comma after 6 words + sentence | **sentence-level only** (`AMPHION_TTS_MIN_COMMA_WORDS=999`), no mid-sentence prosody resets |
+| tempo | raw (~2.6 words/s) | **1.35×** ffmpeg `atempo` + loudnorm −16 LUFS / −1 dBTP |
+| ICL reliability | 1.05 rep penalty | 1.5 rep penalty when `AMPHION_VOICE_MODE=icl` (no codec glitches) |
 
-- `AMPHION_VOICE_AUDIO`: reference WAV (any sample rate; loaded at 24 kHz).
-- `AMPHION_VOICE_MODE`: `speaker` (default here) or `icl`.
-  - `speaker` uses Qwen3-TTS **Base** `0.6B` with the reference clip's
-    x-vector (`_prepare_generation_inputs(ref_audio=...)`). It is the fast,
-    clean path we ship: short prefill, talker TTFA 0.17–0.40 s, 5.7 GB peak.
-  - `icl` additionally needs `AMPHION_VOICE_TEXT` (exact transcript) and uses
-    Qwen3-TTS's in-context cloning with the reference codes. Slightly higher
-    identity on some clips, but a longer prompt (TTFA 0.4–0.65 s, 6.8 GB peak)
-    and lower register on our tests (−1.5 st on the demo); optional.
-- The model stays Qwen3-TTS **Base** (`mlx-community/Qwen3-TTS-12Hz-0.6B-Base-8bit`),
-  not CustomVoice, so all sessions speak with the reference voice.
+`amphion-david.patch` adds a reference-clip mode to the fast `mlx-audio`
+talker and these tuning env vars:
 
-The reference clip is the studio's existing
-[`studio/voices/waveform3/david.wav`](../voices/waveform3/david.wav) (22.9 s,
-24 kHz Waveform ref). No new reference audio was added.
+- `AMPHION_VOICE_AUDIO` — reference WAV (loaded at 24 kHz; we use
+  [`studio/voices/waveform3/david.wav`](../voices/waveform3/david.wav)).
+- `AMPHION_VOICE_MODE` — `speaker` (x-vector cloning, fast, default) or `icl`
+  (reference audio + `AMPHION_VOICE_TEXT` transcript; optional, slower).
+- `AMPHION_TTS_TEMPERATURE` (0.5), `AMPHION_TTS_TOP_K` (50),
+  `AMPHION_TTS_TOP_P` (0.9), `AMPHION_TTS_REPETITION` (1.05),
+  `AMPHION_TTS_MIN_COMMA_WORDS` (999 for David).
 
 ## Setup and run
 
 ```bash
-# once: clones AmphionLive at 18e2c7c, applies the patch, downloads ~10 GB
-studio/amphion/setup.sh
-
-# question.wav: 16 kHz mono WAV of the user
+studio/amphion/setup.sh                      # once: AmphionLive @ 18e2c7c + patch + ~11 GB models
 studio/amphion/run_david.sh question.wav answer.wav --json-out report.json
 ```
 
-Environment overrides:
+`run_david.sh` renders with `run_wav.py`, then applies the 1.35× tempo stretch
+and loudness normalization. `TEMPO=1.0` skips the stretch; `KEEP_RAW=1` keeps
+`answer.wav.raw.wav`. Defaults live in `~/.cache/amphion-david/`:
 
-| variable | default |
+| var | default |
 |---|---|
-| `AMPHION_DIR` / `AMPHION_HOME` | `~/.cache/amphion-david/AmphionLive` (`setup.sh` uses `AMPHION_HOME`) |
+| `AMPHION_DIR` | `~/.cache/amphion-david/AmphionLive` |
 | `AMPHION_MODEL` | `~/.cache/amphion-david/models/amphion-4b` |
-| `Q3_TTS_MODEL` | `~/.cache/amphion-david/models/qwen3-tts-base-0.6b-8bit` |
+| `Q3_TTS_MODEL` | `~/.cache/amphion-david/models/qwen3-tts-base-1.7b-8bit` |
 | `PY` | this repo's `.venv/bin/python` |
 
-`run_david.sh` calls AmphionLive's `mac/run_wav.py` with
-`--talker-backend mlx-audio --voice david`. The same two env vars work for the
-live and server entry points (the patch hooks the shared MLX engine):
+For the live/server entry points the two `AMPHION_VOICE_*` env vars work the
+same way (the patch hooks the shared MLX engine). For live playback at the
+same pace, set the browser's `preservesPitch` playback rate to 1.35 (or apply
+a streaming time-stretch); the offline wrapper uses ffmpeg `atempo`.
 
 ```bash
 export AMPHION_VOICE_AUDIO=studio/voices/waveform3/david.wav
 export AMPHION_VOICE_MODE=speaker
+export AMPHION_TTS_TEMPERATURE=0.5 AMPHION_TTS_MIN_COMMA_WORDS=999
 PYTHONPATH=$AMPHION_DIR/mac .venv/bin/python $AMPHION_DIR/mac/live.py \
   --model-dir $AMPHION_MODEL --talker-backend mlx-audio \
   --mlx-audio-model $Q3_TTS_MODEL --voice david
@@ -59,34 +60,30 @@ PYTHONPATH=$AMPHION_DIR/mac .venv/bin/python $AMPHION_DIR/mac/live.py \
 #       --talker-backend mlx-audio --mlx-audio-model $Q3_TTS_MODEL --voice david
 ```
 
-Live microphone testing was not possible on the Mac mini (no mic and the
-server was shut down after the bake-off); the offline 80 ms frame-locked runner
-is the evidence here.
+Live microphone testing was not possible on the Mac mini (no mic); the offline
+80 ms frame-locked runner is the evidence here.
 
-## Measured
+## Measured (v2 defaults, after 1.35× stretch + loudnorm)
 
-Reference: `studio/voices/waveform3/david.wav`; speaker mode; Qwen3-TTS Base
-0.6B 8-bit; 4B AmphionLive MLX bundle.
+| take | dur | words/s | identity | f0 vs 99.3 | range | move | fall | dwell | talker RTF / TTFA | peak mem |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| demo "M5 MacBook Pro?" | 10.14 s | 3.46 | 0.766 | −0.72 st | 8.0 st | 0.207 | +6.9 | 23.9 % | 0.32 / 0.24 s | 6.72 GB |
+| Q2 reef (1.2 s pause) | 9.60 s | 3.23 | 0.783 | −0.67 st | 8.6 st | 0.235 | 0.0 | 29.5 % | 0.32 / 0.46 s | 6.74 GB |
+| Q3 17×24 | 2.62 s | 2.34 | 0.700 | −0.83 st | 8.1 st | 0.214 | 0.0 | 19.3 % | 0.35 / 0.33 s | 6.69 GB |
+| Q1 capital | 1.58 s | 4.88 | 0.688 | −1.31 st | 7.4 st | 0.360 | +6.5 | 35.2 % | 0.33 / 0.19 s | 6.69 GB |
 
-| take | audio | identity vs David anchor | f0 (Δ vs 99.3 Hz) | talker RTF / TTFA | peak mem |
-|---|---|---|---|---|---|
-| demo "What do you think of the new M5 MacBook Pro?" | 13.84 s | **0.835** | 102.5 Hz (+0.55 st) | 0.38 / 0.27 s | 5.69 GB |
-| Q2 Great Barrier Reef (with 1.2 s pause) | 11.92 s | **0.845** | 99.4 Hz (+0.01 st) | 0.29 / 0.22 s | 5.69 GB |
-| Q3 "17 times 24" | 3.60 s | 0.751 | 94.6 Hz (−0.84 st) | 0.30 / 0.40 s | 5.65 GB |
-| Q1 "capital of Australia" | 1.92 s | 0.633* | 99.8 Hz (+0.08 st) | 0.27 / 0.17 s | 5.65 GB |
-
-\*Identity is noisy on <2 s clips (short turns starve the speaker embedder);
-the long takes are the meaningful ones. ASR of the final audio matched the
-engine text on all four.
-
-The demo's **text** ("a strong upgrade over the M3 models") is the 4B
-Thinker's own answer, not a fact check. The voice is the part that is David.
+Raw 1.7B output before the 1.35× stretch: demo 12.96–13.44 s, 2.70–2.71
+words/s, identity 0.852–0.863, f0 95–98 Hz, range 7.9–8.3 st, dwell 23–25 %.
+Time-stretching costs ~0.08–0.09 on the embedding-identity metric (0.86 →
+~0.77) even though pitch and range hold; `TEMPO=1.0` keeps the higher raw
+score if the listener prefers the slower pace. The demo's text ("a strong
+upgrade over the M3 models") is the 4B Thinker's own answer, not a fact check.
 
 ## Listening pack
 
 [samples/amphion-david/](../../samples/amphion-david/):
 `david-demo.m4a`, `david-q2pause.m4a`, `david-q3.m4a`, `david-q1.m4a`.
-Raw metrics are in [results/](results/).
+Raw metrics: [results/](results/) (`metrics.json` and per-take JSON).
 
 ## Why not the native Dots talker voice path?
 
@@ -96,12 +93,11 @@ reproducing the shipped `ryan_xvec.npy` at cosine 1.0), and the GPU server
 accepts a `NAME_ref_16k.wav` directly. On this M5 Pro the Dots talker itself
 was the problem: with the built-in `ryan` voice it ran at **186 ms per 160 ms
 patch (RTF 2.7, TTFA 5.3 s)** at 4 ODE steps — useful offline, not real-time.
-The mlx-audio + Qwen3-TTS Base path above keeps the same Thinker and 80 ms
-duplex loop while adding David's voice at RTF 0.27–0.38.
+The mlx-audio + Qwen3-TTS Base path keeps the same Thinker and 80 ms duplex
+loop while adding David's voice at talker RTF 0.3–0.4.
 
 ## Change surface
 
-- `amphion-david.patch` (119 lines) changes only
-  `mac/amphionlive_mlx/engine.py` and `mac/amphionlive_mlx/talker.py` of
-  AmphionLive commit `18e2c7c` (adds env-var reading, Base/ref_audio inputs,
-  and optional ICL priming). Apache-2.0 upstream; patch is the same licence.
+`amphion-david.patch` changes only `mac/amphionlive_mlx/engine.py` and
+`mac/amphionlive_mlx/talker.py` of AmphionLive commit `18e2c7c`
+(Apache-2.0 upstream; patch under the same licence).
