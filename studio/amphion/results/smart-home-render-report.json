@@ -1,0 +1,561 @@
+{
+  "episode": "/Users/galahad/.invincible-app/scratch/2026-12-09-https-huggingface-co-coherelabs-cohere-0ea4daab/cohere-transcribe/studio/episodes/smart-home-is-dumb.json",
+  "model": "/Users/galahad/.cache/amphion-david/models/qwen3-tts-base-1.7b-8bit",
+  "seed": 17,
+  "turns": [
+    {
+      "turn": 0,
+      "speaker": "Marques",
+      "words": 7,
+      "audio_s": 2.46,
+      "wps": 2.85,
+      "gen_s": 0.94
+    },
+    {
+      "turn": 1,
+      "speaker": "Andrew",
+      "words": 4,
+      "audio_s": 0.88,
+      "wps": 4.55,
+      "gen_s": 0.54
+    },
+    {
+      "turn": 2,
+      "speaker": "Marques",
+      "words": 18,
+      "audio_s": 4.32,
+      "wps": 4.17,
+      "gen_s": 1.36
+    },
+    {
+      "turn": 3,
+      "speaker": "David",
+      "words": 6,
+      "audio_s": 1.74,
+      "wps": 3.45,
+      "gen_s": 0.83
+    },
+    {
+      "turn": 4,
+      "speaker": "Marques",
+      "words": 6,
+      "audio_s": 1.94,
+      "wps": 3.09,
+      "gen_s": 0.77
+    },
+    {
+      "turn": 5,
+      "speaker": "Andrew",
+      "words": 4,
+      "audio_s": 0.86,
+      "wps": 4.65,
+      "gen_s": 0.51
+    },
+    {
+      "turn": 6,
+      "speaker": "Marques",
+      "words": 6,
+      "audio_s": 2.3,
+      "wps": 2.61,
+      "gen_s": 0.85
+    },
+    {
+      "turn": 7,
+      "speaker": "David",
+      "words": 11,
+      "audio_s": 2.28,
+      "wps": 4.82,
+      "gen_s": 0.86
+    },
+    {
+      "turn": 8,
+      "speaker": "Andrew",
+      "words": 3,
+      "audio_s": 0.5,
+      "wps": 6.0,
+      "gen_s": 0.44
+    },
+    {
+      "turn": 9,
+      "speaker": "David",
+      "words": 30,
+      "audio_s": 7.96,
+      "wps": 3.77,
+      "gen_s": 2.44
+    },
+    {
+      "turn": 10,
+      "speaker": "David",
+      "words": 9,
+      "audio_s": 1.74,
+      "wps": 5.17,
+      "gen_s": 0.77
+    },
+    {
+      "turn": 11,
+      "speaker": "Andrew",
+      "words": 5,
+      "audio_s": 1.14,
+      "wps": 4.39,
+      "gen_s": 0.6
+    },
+    {
+      "turn": 12,
+      "speaker": "David",
+      "words": 1,
+      "audio_s": 0.48,
+      "wps": 2.08,
+      "gen_s": 0.43
+    },
+    {
+      "turn": 13,
+      "speaker": "Andrew",
+      "words": 10,
+      "audio_s": 2.3,
+      "wps": 4.35,
+      "gen_s": 0.9
+    },
+    {
+      "turn": 14,
+      "speaker": "David",
+      "words": 1,
+      "audio_s": 0.5,
+      "wps": 2.0,
+      "gen_s": 0.43
+    },
+    {
+      "turn": 15,
+      "speaker": "Andrew",
+      "words": 1,
+      "audio_s": 0.54,
+      "wps": 1.85,
+      "gen_s": 0.44
+    },
+    {
+      "turn": 16,
+      "speaker": "David",
+      "words": 6,
+      "audio_s": 1.48,
+      "wps": 4.05,
+      "gen_s": 0.68
+    },
+    {
+      "turn": 17,
+      "speaker": "Marques",
+      "words": 8,
+      "audio_s": 1.88,
+      "wps": 4.26,
+      "gen_s": 0.76
+    },
+    {
+      "turn": 18,
+      "speaker": "David",
+      "words": 12,
+      "audio_s": 2.58,
+      "wps": 4.65,
+      "gen_s": 0.95
+    },
+    {
+      "turn": 19,
+      "speaker": "Andrew",
+      "words": 6,
+      "audio_s": 1.4,
+      "wps": 4.29,
+      "gen_s": 0.67
+    },
+    {
+      "turn": 20,
+      "speaker": "David",
+      "words": 38,
+      "audio_s": 9.04,
+      "wps": 4.2,
+      "gen_s": 2.65
+    },
+    {
+      "turn": 21,
+      "speaker": "David",
+      "words": 10,
+      "audio_s": 3.06,
+      "wps": 3.27,
+      "gen_s": 1.17
+    },
+    {
+      "turn": 22,
+      "speaker": "Marques",
+      "words": 8,
+      "audio_s": 1.74,
+      "wps": 4.6,
+      "gen_s": 0.73
+    },
+    {
+      "turn": 23,
+      "speaker": "Andrew",
+      "words": 7,
+      "audio_s": 1.22,
+      "wps": 5.74,
+      "gen_s": 0.63
+    },
+    {
+      "turn": 24,
+      "speaker": "Marques",
+      "words": 10,
+      "audio_s": 1.8,
+      "wps": 5.56,
+      "gen_s": 0.75
+    },
+    {
+      "turn": 25,
+      "speaker": "Andrew",
+      "words": 9,
+      "audio_s": 2.26,
+      "wps": 3.98,
+      "gen_s": 0.9
+    },
+    {
+      "turn": 26,
+      "speaker": "David",
+      "words": 5,
+      "audio_s": 1.66,
+      "wps": 3.01,
+      "gen_s": 0.82
+    },
+    {
+      "turn": 27,
+      "speaker": "Andrew",
+      "words": 35,
+      "audio_s": 8.34,
+      "wps": 4.2,
+      "gen_s": 2.49
+    },
+    {
+      "turn": 28,
+      "speaker": "Andrew",
+      "words": 33,
+      "audio_s": 7.84,
+      "wps": 4.21,
+      "gen_s": 2.38
+    },
+    {
+      "turn": 29,
+      "speaker": "Marques",
+      "words": 14,
+      "audio_s": 3.22,
+      "wps": 4.35,
+      "gen_s": 1.12
+    },
+    {
+      "turn": 30,
+      "speaker": "David",
+      "words": 5,
+      "audio_s": 1.38,
+      "wps": 3.62,
+      "gen_s": 0.65
+    },
+    {
+      "turn": 31,
+      "speaker": "Andrew",
+      "words": 2,
+      "audio_s": 0.7,
+      "wps": 2.86,
+      "gen_s": 0.48
+    },
+    {
+      "turn": 32,
+      "speaker": "David",
+      "words": 10,
+      "audio_s": 3.16,
+      "wps": 3.16,
+      "gen_s": 1.11
+    },
+    {
+      "turn": 33,
+      "speaker": "Marques",
+      "words": 4,
+      "audio_s": 0.84,
+      "wps": 4.76,
+      "gen_s": 0.51
+    },
+    {
+      "turn": 34,
+      "speaker": "David",
+      "words": 35,
+      "audio_s": 10.18,
+      "wps": 3.44,
+      "gen_s": 3.05
+    },
+    {
+      "turn": 35,
+      "speaker": "Andrew",
+      "words": 7,
+      "audio_s": 1.8,
+      "wps": 3.89,
+      "gen_s": 0.81
+    },
+    {
+      "turn": 36,
+      "speaker": "David",
+      "words": 15,
+      "audio_s": 2.76,
+      "wps": 5.43,
+      "gen_s": 1.09
+    },
+    {
+      "turn": 37,
+      "speaker": "Marques",
+      "words": 7,
+      "audio_s": 1.24,
+      "wps": 5.65,
+      "gen_s": 0.59
+    },
+    {
+      "turn": 38,
+      "speaker": "David",
+      "words": 14,
+      "audio_s": 3.22,
+      "wps": 4.35,
+      "gen_s": 1.15
+    },
+    {
+      "turn": 39,
+      "speaker": "Andrew",
+      "words": 18,
+      "audio_s": 3.46,
+      "wps": 5.2,
+      "gen_s": 1.29
+    },
+    {
+      "turn": 40,
+      "speaker": "Marques",
+      "words": 13,
+      "audio_s": 2.78,
+      "wps": 4.68,
+      "gen_s": 0.99
+    },
+    {
+      "turn": 41,
+      "speaker": "Andrew",
+      "words": 3,
+      "audio_s": 0.58,
+      "wps": 5.17,
+      "gen_s": 0.48
+    },
+    {
+      "turn": 42,
+      "speaker": "Marques",
+      "words": 10,
+      "audio_s": 2.08,
+      "wps": 4.81,
+      "gen_s": 0.87
+    },
+    {
+      "turn": 43,
+      "speaker": "Marques",
+      "words": 9,
+      "audio_s": 1.74,
+      "wps": 5.17,
+      "gen_s": 0.74
+    },
+    {
+      "turn": 44,
+      "speaker": "Andrew",
+      "words": 4,
+      "audio_s": 0.96,
+      "wps": 4.17,
+      "gen_s": 0.58
+    },
+    {
+      "turn": 45,
+      "speaker": "Marques",
+      "words": 6,
+      "audio_s": 1.28,
+      "wps": 4.69,
+      "gen_s": 0.68
+    },
+    {
+      "turn": 46,
+      "speaker": "Andrew",
+      "words": 46,
+      "audio_s": 10.08,
+      "wps": 4.56,
+      "gen_s": 3.0
+    },
+    {
+      "turn": 47,
+      "speaker": "David",
+      "words": 5,
+      "audio_s": 1.06,
+      "wps": 4.72,
+      "gen_s": 0.6
+    },
+    {
+      "turn": 48,
+      "speaker": "Andrew",
+      "words": 23,
+      "audio_s": 6.06,
+      "wps": 3.8,
+      "gen_s": 1.92
+    },
+    {
+      "turn": 49,
+      "speaker": "Marques",
+      "words": 6,
+      "audio_s": 1.44,
+      "wps": 4.17,
+      "gen_s": 0.65
+    },
+    {
+      "turn": 50,
+      "speaker": "Andrew",
+      "words": 14,
+      "audio_s": 3.7,
+      "wps": 3.78,
+      "gen_s": 1.32
+    },
+    {
+      "turn": 51,
+      "speaker": "David",
+      "words": 7,
+      "audio_s": 1.74,
+      "wps": 4.02,
+      "gen_s": 0.79
+    },
+    {
+      "turn": 52,
+      "speaker": "Marques",
+      "words": 9,
+      "audio_s": 1.98,
+      "wps": 4.55,
+      "gen_s": 0.79
+    },
+    {
+      "turn": 53,
+      "speaker": "Andrew",
+      "words": 1,
+      "audio_s": 0.56,
+      "wps": 1.79,
+      "gen_s": 0.45
+    },
+    {
+      "turn": 54,
+      "speaker": "Marques",
+      "words": 4,
+      "audio_s": 1.04,
+      "wps": 3.85,
+      "gen_s": 0.53
+    },
+    {
+      "turn": 55,
+      "speaker": "Andrew",
+      "words": 15,
+      "audio_s": 4.44,
+      "wps": 3.38,
+      "gen_s": 1.48
+    },
+    {
+      "turn": 56,
+      "speaker": "David",
+      "words": 9,
+      "audio_s": 2.74,
+      "wps": 3.28,
+      "gen_s": 1.03
+    },
+    {
+      "turn": 57,
+      "speaker": "Andrew",
+      "words": 8,
+      "audio_s": 1.88,
+      "wps": 4.26,
+      "gen_s": 0.8
+    },
+    {
+      "turn": 58,
+      "speaker": "Marques",
+      "words": 7,
+      "audio_s": 1.88,
+      "wps": 3.72,
+      "gen_s": 0.76
+    },
+    {
+      "turn": 59,
+      "speaker": "David",
+      "words": 21,
+      "audio_s": 5.12,
+      "wps": 4.1,
+      "gen_s": 1.64
+    },
+    {
+      "turn": 60,
+      "speaker": "Andrew",
+      "words": 5,
+      "audio_s": 1.74,
+      "wps": 2.87,
+      "gen_s": 0.76
+    },
+    {
+      "turn": 61,
+      "speaker": "David",
+      "words": 2,
+      "audio_s": 0.5,
+      "wps": 4.0,
+      "gen_s": 0.44
+    },
+    {
+      "turn": 62,
+      "speaker": "Andrew",
+      "words": 8,
+      "audio_s": 2.66,
+      "wps": 3.01,
+      "gen_s": 1.0
+    },
+    {
+      "turn": 63,
+      "speaker": "Marques",
+      "words": 6,
+      "audio_s": 1.4,
+      "wps": 4.29,
+      "gen_s": 0.64
+    },
+    {
+      "turn": 64,
+      "speaker": "David",
+      "words": 3,
+      "audio_s": 0.5,
+      "wps": 6.0,
+      "gen_s": 0.5
+    },
+    {
+      "turn": 65,
+      "speaker": "Marques",
+      "words": 11,
+      "audio_s": 2.14,
+      "wps": 5.14,
+      "gen_s": 0.83
+    },
+    {
+      "turn": 66,
+      "speaker": "David",
+      "words": 3,
+      "audio_s": 0.54,
+      "wps": 5.56,
+      "gen_s": 0.6
+    },
+    {
+      "turn": 67,
+      "speaker": "Andrew",
+      "words": 1,
+      "audio_s": 0.3,
+      "wps": 3.33,
+      "gen_s": 0.4
+    },
+    {
+      "turn": 68,
+      "speaker": "Marques",
+      "words": 7,
+      "audio_s": 1.98,
+      "wps": 3.54,
+      "gen_s": 0.79
+    }
+  ],
+  "duration_s": 181.52,
+  "words": 706
+}

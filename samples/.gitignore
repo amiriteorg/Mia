@@ -26,3 +26,6 @@
 
 !amphion-david/
 !amphion-david/*.m4a
+
+!amphion-dialogue/
+!amphion-dialogue/*.m4a

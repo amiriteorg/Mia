@@ -120,3 +120,37 @@ loop.
 reference-clip clone inputs (`speaker` / `icl`), sampling/temperature env
 vars, clause-mode (`1` / `hybrid` / `0`), ICL repetition penalty, and optional
 `AMPHION_TTS_SEED`.
+
+## Rendered dialogue: "Your smart home is dumber than a light switch"
+
+An actual human conversation for the voices: three hosts arguing about smart
+homes, with interruptions, sentence fragments, same-speaker runs, callbacks
+(porch light, sock, Christmas tree) and a button. Script:
+[`studio/episodes/smart-home-is-dumb.json`](../episodes/smart-home-is-dumb.json)
+(707 words, 69 turns, `scriptcheck.py` 10/10: CV 0.92, 30 % short turns, 18
+questions, 4 runs).
+
+```bash
+.venv/bin/python studio/amphion/render_dialogue.py \
+  studio/episodes/smart-home-is-dumb.json \
+  --out /tmp/smart-home.wav --work /tmp/smart-home-work
+```
+
+It synthesizes each turn with Qwen3-TTS 1.7B Base ICL using
+[voices.json](voices.json): David (`david_ref.wav/.txt`), Marques
+(`marques_ref.wav/.txt`, corpus clip `marques_0422`), Andrew
+(`andrew_ref.wav/.txt`, corpus clip `andrew_2161`), trims and lays turns on a
+conversational timeline (60 ms same-speaker / 120 ms cross-speaker), then
+loudness-normalizes.
+
+Result: **181.5 s, 706 words, 3.89 words/s** (David's solo corpus median is
+3.80). Per host (duration-weighted identity / register vs corpus median):
+
+| host | lines | words/s | identity | f0 | register |
+|---|---:|---:|---:|---:|---:|
+| Marques | 21 | 4.24 | 0.731 | 100.6 Hz | −1.44 st |
+| Andrew | 25 | 4.11 | 0.796 | 119.1 Hz | −0.30 st |
+| David | 23 | 3.94 | 0.768 | 97.8 Hz | −0.26 st |
+
+Sample: [samples/amphion-dialogue/smart-home-is-dumb.m4a](../../samples/amphion-dialogue/smart-home-is-dumb.m4a)
+(3:02, 192 k AAC). Metrics: [results/smart-home-dialogue.json](results/smart-home-dialogue.json).

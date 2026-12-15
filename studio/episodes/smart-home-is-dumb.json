@@ -1,0 +1,284 @@
+{
+  "title": "Your smart home is dumber than a light switch",
+  "slug": "smart-home-is-dumb",
+  "cast": "waveform3",
+  "note": "Three-host dialogue written for natural spoken rhythm: interruptions, fragments, same-speaker runs, callbacks (porch light, sock, tree), and a button. Written for the AmphionLive voice render.",
+  "turns": [
+    {
+      "speaker": "Marques",
+      "text": "My porch light updated itself last night."
+    },
+    {
+      "speaker": "Andrew",
+      "text": "While it was on?"
+    },
+    {
+      "speaker": "Marques",
+      "text": "While it was on. It went dark for forty seconds. My dog just stood there looking at me."
+    },
+    {
+      "speaker": "David",
+      "text": "Wait. Your porch light has firmware?"
+    },
+    {
+      "speaker": "Marques",
+      "text": "My porch light has release notes."
+    },
+    {
+      "speaker": "Andrew",
+      "text": "And you read them."
+    },
+    {
+      "speaker": "Marques",
+      "text": "I read them. Every single one."
+    },
+    {
+      "speaker": "David",
+      "text": "Okay, I need to defend the porch light for a second."
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Here we go."
+    },
+    {
+      "speaker": "David",
+      "text": "Because when it works, it is kind of magic. My lights dim at sunset. My coffee starts before my alarm. My front door unlocks when I walk up with groceries."
+    },
+    {
+      "speaker": "David",
+      "text": "My house knows I am home. When it works."
+    },
+    {
+      "speaker": "Andrew",
+      "text": "How many apps is that?"
+    },
+    {
+      "speaker": "David",
+      "text": "What?"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "How many apps on your phone to run your house?"
+    },
+    {
+      "speaker": "David",
+      "text": "Four."
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Four."
+    },
+    {
+      "speaker": "David",
+      "text": "Five if you count the vacuum."
+    },
+    {
+      "speaker": "Marques",
+      "text": "You have a separate app for the vacuum?"
+    },
+    {
+      "speaker": "David",
+      "text": "It has a map of my apartment. It sends me a report."
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Your vacuum sends you a report."
+    },
+    {
+      "speaker": "David",
+      "text": "One time it got stuck on a sock and sent me a notification like it was a medical emergency. The icon was red, there was a little picture of the sock, and it said David, I need help."
+    },
+    {
+      "speaker": "David",
+      "text": "The actual words were stuck on an obstacle. Same energy!"
+    },
+    {
+      "speaker": "Marques",
+      "text": "It sent you a picture of the sock?"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "I want to see the sock picture."
+    },
+    {
+      "speaker": "Marques",
+      "text": "So is this a scam, or is it just bad?"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "It is a subscription to turning on a light."
+    },
+    {
+      "speaker": "David",
+      "text": "That is not a subscription."
+    },
+    {
+      "speaker": "Andrew",
+      "text": "You pay for the bulb. You pay for the hub. You pay for the app. And when the internet goes down, you use the switch. Which is on the wall. Where it has always been."
+    },
+    {
+      "speaker": "Andrew",
+      "text": "I have four of them in my hallway. Four switches. They have never asked me to create an account, accept new terms of service, or download a firmware update on a Tuesday night."
+    },
+    {
+      "speaker": "Marques",
+      "text": "That is the part that gets me. The switch has never needed an account."
+    },
+    {
+      "speaker": "David",
+      "text": "Okay, but I timed it."
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Timed what?"
+    },
+    {
+      "speaker": "David",
+      "text": "The switch and the app. Kitchen light. Three tries each."
+    },
+    {
+      "speaker": "Marques",
+      "text": "Of course you did."
+    },
+    {
+      "speaker": "David",
+      "text": "Switch takes about half a second. The app takes eleven seconds. Eleven. And that is with Face ID working on the first try, with the phone already in my hand and the app already open."
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Eleven seconds to turn on a light."
+    },
+    {
+      "speaker": "David",
+      "text": "And you have to stand there in the dark. Holding your phone. Like an idiot."
+    },
+    {
+      "speaker": "Marques",
+      "text": "So why do you keep doing it?"
+    },
+    {
+      "speaker": "David",
+      "text": "Because the lights dim at sunset! And I do not have to get up!"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "You do not have to get up. You just have to stand in the dark for eleven seconds."
+    },
+    {
+      "speaker": "Marques",
+      "text": "Wait, Andrew, you said you do not own any of this stuff, right?"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "I do not."
+    },
+    {
+      "speaker": "Marques",
+      "text": "What is that white thing plugged in by your fridge?"
+    },
+    {
+      "speaker": "Marques",
+      "text": "You know the one with the little blue light."
+    },
+    {
+      "speaker": "Andrew",
+      "text": "That's just a timer."
+    },
+    {
+      "speaker": "Marques",
+      "text": "No, it is a smart plug."
+    },
+    {
+      "speaker": "Andrew",
+      "text": "That is a smart plug with a timer. That I set up in December. And it has forgotten the schedule every single December since. Every year, same week, it resets itself and I have to stand there with my phone and reconnect it to the Wi-Fi."
+    },
+    {
+      "speaker": "David",
+      "text": "So you do have one!"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "One. It is for the Christmas tree. And every year it turns the tree off at seven. During dinner. While we are eating."
+    },
+    {
+      "speaker": "Marques",
+      "text": "The tree is off during dinner?"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "The tree is off during dinner. My mother now thinks it is a metaphor."
+    },
+    {
+      "speaker": "David",
+      "text": "Not a metaphor. That is a bug!"
+    },
+    {
+      "speaker": "Marques",
+      "text": "Wait, I actually want to ask the real question."
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Please."
+    },
+    {
+      "speaker": "Marques",
+      "text": "What should people buy?"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "A switch. A wall switch. They are four dollars and they work during a thunderstorm."
+    },
+    {
+      "speaker": "David",
+      "text": "Or a timer. A dumb timer. For your tree."
+    },
+    {
+      "speaker": "Andrew",
+      "text": "A dumb timer is fine for the tree."
+    },
+    {
+      "speaker": "Marques",
+      "text": "And if you already have smart bulbs?"
+    },
+    {
+      "speaker": "David",
+      "text": "Keep them. But put the switch back. Let the switch turn the lights on. Let the app do the fun stuff."
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Wow. That is actually reasonable."
+    },
+    {
+      "speaker": "David",
+      "text": "Thank you."
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Write that down before he changes his mind."
+    },
+    {
+      "speaker": "Marques",
+      "text": "Wait, what about your porch light?"
+    },
+    {
+      "speaker": "David",
+      "text": "What about it?"
+    },
+    {
+      "speaker": "Marques",
+      "text": "Is it going to update while you are talking to us?"
+    },
+    {
+      "speaker": "David",
+      "text": "Let me check."
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Don't."
+    },
+    {
+      "speaker": "Marques",
+      "text": "And there it goes. Thanks for listening."
+    }
+  ]
+}

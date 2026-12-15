@@ -1,0 +1,37 @@
+{
+  "episode": "Your smart home is dumber than a light switch",
+  "slug": "smart-home-is-dumb",
+  "turns": 69,
+  "words": 706,
+  "duration_s": 181.52,
+  "wps": 3.89,
+  "speakers": {
+    "Marques": {
+      "lines": 21,
+      "words": 176,
+      "audio_s": 41.5,
+      "wps": 4.24,
+      "identity_dur_weighted": 0.731,
+      "f0_hz": 100.6,
+      "st_vs_corpus": -1.44
+    },
+    "Andrew": {
+      "lines": 25,
+      "words": 272,
+      "audio_s": 66.2,
+      "wps": 4.11,
+      "identity_dur_weighted": 0.796,
+      "f0_hz": 119.1,
+      "st_vs_corpus": -0.3
+    },
+    "David": {
+      "lines": 23,
+      "words": 258,
+      "audio_s": 65.4,
+      "wps": 3.94,
+      "identity_dur_weighted": 0.768,
+      "f0_hz": 97.8,
+      "st_vs_corpus": -0.26
+    }
+  }
+}

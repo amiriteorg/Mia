@@ -1,0 +1,8 @@
+{
+  "note": "Reference clips and exact transcripts for the AmphionLive dialogue render. Clips are clean single-speaker excerpts from the Waveform hosts' corpus; keep 5-12 s, 24 kHz mono.",
+  "voices": {
+    "David": {"audio": "david_ref.wav", "text": "david_ref.txt"},
+    "Marques": {"audio": "marques_ref.wav", "text": "marques_ref.txt"},
+    "Andrew": {"audio": "andrew_ref.wav", "text": "andrew_ref.txt"}
+  }
+}

@@ -25,3 +25,6 @@ samples/excerpt-studio.m4a
 samples/bakeoff/*.m4a
 samples/amphion-david/*.m4a
 studio/amphion/david_ref.wav
+samples/amphion-dialogue/*.m4a
+studio/amphion/marques_ref.wav
+studio/amphion/andrew_ref.wav
