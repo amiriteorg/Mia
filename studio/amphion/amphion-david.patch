@@ -1,5 +1,5 @@
 diff --git a/mac/amphionlive_mlx/engine.py b/mac/amphionlive_mlx/engine.py
-index e0ce128..7aa615d 100644
+index e0ce128..7122061 100644
 --- a/mac/amphionlive_mlx/engine.py
 +++ b/mac/amphionlive_mlx/engine.py
 @@ -2,6 +2,8 @@
@@ -11,7 +11,7 @@ index e0ce128..7aa615d 100644
  import logging
  import time
  import wave
-@@ -159,6 +161,13 @@ class AmphionLiveMLXEngine:
+@@ -159,6 +161,16 @@ class AmphionLiveMLXEngine:
          self.thinker = MLXThinkerStage.from_model_dir(self.model_dir, memory_tool=memory_tool)
          t2 = time.perf_counter()
  
@@ -22,10 +22,13 @@ index e0ce128..7aa615d 100644
 +        tts_top_k = int(os.environ.get("AMPHION_TTS_TOP_K", "50"))
 +        tts_top_p = float(os.environ.get("AMPHION_TTS_TOP_P", "0.9"))
 +        tts_rep = float(os.environ.get("AMPHION_TTS_REPETITION", "1.05"))
++        tts_seed = os.environ.get("AMPHION_TTS_SEED")
++        if tts_seed not in (None, ""):
++            mx.random.seed(int(tts_seed))
          self.talker: DotsTalkerMLX | MlxAudioTalkerBackend | None
          if talker_backend == "dots":
              logger.info("Loading pure-MLX dots.tts Talker (ode_steps=%d)...", self.ode_steps)
-@@ -178,6 +187,13 @@ class AmphionLiveMLXEngine:
+@@ -178,6 +190,13 @@ class AmphionLiveMLXEngine:
                  output_sample_rate_hz=self.output_sample_rate_hz,
                  default_voice=default_voice,
                  use_number_words=self.spec.talker_number_words,
@@ -40,7 +43,7 @@ index e0ce128..7aa615d 100644
          elif talker_backend == "none":
              self.talker = None
 diff --git a/mac/amphionlive_mlx/talker.py b/mac/amphionlive_mlx/talker.py
-index 11befc4..8af06e8 100644
+index 11befc4..c0c4dcb 100644
 --- a/mac/amphionlive_mlx/talker.py
 +++ b/mac/amphionlive_mlx/talker.py
 @@ -18,6 +18,7 @@ from __future__ import annotations
@@ -70,13 +73,14 @@ index 11befc4..8af06e8 100644
      ) -> None:
          from mlx_audio.tts.utils import load_model as mlx_tts_load
  
-@@ -2100,8 +2104,21 @@ class MlxAudioTalkerBackend:
+@@ -2100,8 +2104,22 @@ class MlxAudioTalkerBackend:
              and hasattr(self.model, "_prepare_generation_inputs")
              and hasattr(self.model, "_sample_token")
          )
 +        self._clone_ref = None
 +        self._clone_ref_text = None
 +        self._clone_mode = None
++        self._whole_reply = os.environ.get("AMPHION_TTS_WHOLE_REPLY", "0")
          if self._is_qwen3_tts:
              self._init_qwen3_tts()
 +        _want_speaker = str(clone_mode).lower() == "speaker"
@@ -92,7 +96,7 @@ index 11befc4..8af06e8 100644
  
      def _init_qwen3_tts(self) -> None:
          tc = self.model.config.talker_config
-@@ -2120,6 +2137,8 @@ class MlxAudioTalkerBackend:
+@@ -2120,6 +2138,8 @@ class MlxAudioTalkerBackend:
              logger.warning("Qwen3-TTS warmup skipped: %s", exc)
  
      def _q3_resolve_voice(self, voice: str | None) -> str:
@@ -101,7 +105,44 @@ index 11befc4..8af06e8 100644
          v = (voice or self.default_voice or DEFAULT_VOICE).strip().lower()
          if v in self._q3_speakers:
              return v
-@@ -2217,14 +2236,35 @@ class MlxAudioTalkerBackend:
+@@ -2150,6 +2170,36 @@ class MlxAudioTalkerBackend:
+ 
+     def _q3_extract_clauses(self, turn: _Qwen3TurnState) -> None:
+         """Split ready spoken clauses strictly from turn.consumed_chars without creating tiny comma fragments."""
++        if self._whole_reply == "1":
++            if not turn.text_finished:
++                return
++            rem = turn.text[turn.consumed_chars :]
++            if rem:
++                cand = self._q3_clean_clause(rem)
++                if cand:
++                    turn.clause_queue.append(cand)
++                turn.consumed_chars = len(turn.text)
++            return
++        if self._whole_reply == "hybrid":
++            rem = turn.text[turn.consumed_chars :]
++            if not rem:
++                return
++            if turn.consumed_chars == 0 and not turn.text_finished:
++                m_end = _SENTENCE_END_RE.search(rem)
++                if m_end is None:
++                    return
++                cand = self._q3_clean_clause(rem[: m_end.end()])
++                if len(cand) >= 2:
++                    turn.consumed_chars += m_end.end()
++                    turn.clause_queue.append(cand)
++                return
++            if not turn.text_finished:
++                return
++            cand = self._q3_clean_clause(rem)
++            if cand:
++                turn.clause_queue.append(cand)
++            turn.consumed_chars = len(turn.text)
++            return
+         while True:
+             rem = turn.text[turn.consumed_chars :]
+             if not rem:
+@@ -2217,14 +2267,35 @@ class MlxAudioTalkerBackend:
          if turn.spoken_clauses is not None:
              turn.spoken_clauses.append(spoken)
          lang = "chinese" if is_zh else "english"
@@ -142,7 +183,19 @@ index 11befc4..8af06e8 100644
          turn.next_input_embeds = input_embeds
          turn.tts_pad_embed = tts_pad_embed
          turn.generated_token_ids.clear()
-@@ -2262,12 +2302,17 @@ class MlxAudioTalkerBackend:
+@@ -2232,7 +2303,10 @@ class MlxAudioTalkerBackend:
+         turn.clause_step_count = 0
+         # Dynamic max-step cap prevents runaway trailing silence/babble if EOS is missed on short clauses.
+         est_steps = int(len(spoken) * (4.0 if is_zh else 1.5)) + 16
+-        turn.clause_max_steps = min(_QWEN3_MAX_CLAUSE_STEPS, max(24, est_steps))
++        if self._whole_reply in ("1", "hybrid"):
++            turn.clause_max_steps = min(600, max(64, est_steps))
++        else:
++            turn.clause_max_steps = min(_QWEN3_MAX_CLAUSE_STEPS, max(24, est_steps))
+         turn.clause_active = True
+         turn.clause_done = False
+ 
+@@ -2262,12 +2336,17 @@ class MlxAudioTalkerBackend:
                  break
              assert turn.next_input_embeds is not None and turn.tts_pad_embed is not None
              logits, hidden = self.model.talker(turn.next_input_embeds, cache=turn.cache)

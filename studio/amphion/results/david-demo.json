@@ -1,24 +1,24 @@
 {
-  "input_wav": "/tmp/prosody/demo.wav",
-  "output_wav": "/tmp/prosody/final/david-demo.wav.raw.wav",
+  "input_wav": "/tmp/prosody2/demo.wav",
+  "output_wav": "/tmp/prosody2/takes/demo-s11.wav.raw.wav",
   "stereo_duplex_wav": null,
   "n_frames": 376,
   "input_duration_s": 30.08,
-  "output_audio_s": 13.68,
-  "wall_s": 11.34,
-  "perception_ms_per_frame": 4.31,
-  "thinker_ms_per_frame": 14.27,
-  "thinker_p95_ms": 14.51,
-  "thinker_tok_s": 71.0,
-  "talker_ms_per_patch": 49.28,
-  "talker_rtf": 0.316,
-  "talker_ttfa_ms": 235.0,
-  "peak_memory_gb": 6.72,
+  "output_audio_s": 11.52,
+  "wall_s": 15.55,
+  "perception_ms_per_frame": 6.97,
+  "thinker_ms_per_frame": 18.42,
+  "thinker_p95_ms": 27.99,
+  "thinker_tok_s": 55.0,
+  "talker_ms_per_patch": 81.35,
+  "talker_rtf": 0.516,
+  "talker_ttfa_ms": 1322.2,
+  "peak_memory_gb": 7.77,
   "replies": [
     {
       "reply_id": 1,
       "start_frame": 70,
-      "end_frame": 251,
+      "end_frame": 259,
       "reason": "eos",
       "text": "The M5 MacBook Pro is impressive. The new M5 chip offers great performance, especially for creative tasks. The Retina display and improved battery life are solid features. It's a strong upgrade over the M3 models."
     }
@@ -30,7 +30,7 @@
       "reply_id": 1
     },
     {
-      "frame": 251,
+      "frame": 259,
       "type": "reply.done",
       "reason": "eos",
       "text": "The M5 MacBook Pro is impressive. The new M5 chip offers great performance, especially for creative tasks. The Retina display and improved battery life are solid features. It's a strong upgrade over the M3 models."
@@ -38,10 +38,10 @@
   ],
   "yield_count": 0,
   "load_timings_s": {
-    "perception_s": 0.62,
-    "thinker_s": 0.71,
-    "talker_s": 0.57,
-    "total_s": 1.89
+    "perception_s": 0.53,
+    "thinker_s": 0.81,
+    "talker_s": 0.62,
+    "total_s": 1.96
   },
   "talker_backend": "mlx-audio",
   "ode_steps": 4

@@ -62,11 +62,12 @@ treat them as a screening, not a controlled latency p50.
 ### AmphionLive-1.0 — the pleasant surprise
 
 Follow-up: the 4B with a cloned David voice is packaged in
-[studio/amphion/](../studio/amphion/README.md). The tuned v2 (Qwen3-TTS 1.7B
-Base clone, temperature 0.5, sentence-level clauses, 1.35× tempo + loudnorm)
-runs at 6.7 GB peak, talker RTF 0.32–0.35, 3.46 words/s on the demo (David
-corpus 3.80), pitch range 8.0 st (corpus 7.7) and dwell 23.9 % (corpus
-29.5 %). Raw identity is 0.85 before the tempo stretch and 0.77–0.78 after.
+[studio/amphion/](../studio/amphion/README.md). After an initial tempo-stretch
+attempt was rejected by ear, v3 uses Qwen3-TTS 1.7B Base in ICL mode with a
+clean David reference + transcript, whole-reply synthesis (no sentence
+resets) and native tempo: 7.8 GB peak, 3.08 words/s on the demo (David corpus
+3.80), identity 0.82, f0 +0.16 st, range 5.9 st, dwell 34.5 %, fall +4.8 st
+(corpus 29.5 % / +2.3 st).
 
 Pure MLX, 80 ms frames, 4-bit. **4B** is 5.37 GB peak, thinker 13.7 ms per
 frame (74.5 tok/s), talker 34 ms per 160 ms patch (RTF 0.22), first audio about

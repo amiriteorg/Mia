@@ -24,3 +24,4 @@ samples/podcast-3host-studio.m4a
 samples/excerpt-studio.m4a
 samples/bakeoff/*.m4a
 samples/amphion-david/*.m4a
+studio/amphion/david_ref.wav

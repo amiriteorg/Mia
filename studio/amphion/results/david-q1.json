@@ -1,24 +1,24 @@
 {
-  "input_wav": "/tmp/prosody/q1.wav",
-  "output_wav": "/tmp/prosody/final/david-q1.wav.raw.wav",
+  "input_wav": "/tmp/prosody2/q1.wav",
+  "output_wav": "/tmp/prosody2/takes/q1-s11.wav.raw.wav",
   "stereo_duplex_wav": null,
   "n_frames": 237,
   "input_duration_s": 18.96,
-  "output_audio_s": 2.16,
-  "wall_s": 5.22,
-  "perception_ms_per_frame": 4.36,
-  "thinker_ms_per_frame": 14.5,
-  "thinker_p95_ms": 14.81,
-  "thinker_tok_s": 70.5,
-  "talker_ms_per_patch": 51.37,
-  "talker_rtf": 0.333,
-  "talker_ttfa_ms": 193.5,
-  "peak_memory_gb": 6.69,
+  "output_audio_s": 2.24,
+  "wall_s": 7.41,
+  "perception_ms_per_frame": 6.87,
+  "thinker_ms_per_frame": 18.41,
+  "thinker_p95_ms": 24.66,
+  "thinker_tok_s": 55.5,
+  "talker_ms_per_patch": 89.2,
+  "talker_rtf": 0.597,
+  "talker_ttfa_ms": 522.3,
+  "peak_memory_gb": 7.77,
   "replies": [
     {
       "reply_id": 1,
       "start_frame": 56,
-      "end_frame": 88,
+      "end_frame": 91,
       "reason": "eos",
       "text": "The capital of Australia is Canberra."
     }
@@ -30,7 +30,7 @@
       "reply_id": 1
     },
     {
-      "frame": 88,
+      "frame": 91,
       "type": "reply.done",
       "reason": "eos",
       "text": "The capital of Australia is Canberra."
@@ -38,10 +38,10 @@
   ],
   "yield_count": 0,
   "load_timings_s": {
-    "perception_s": 0.45,
-    "thinker_s": 0.51,
-    "talker_s": 0.37,
-    "total_s": 1.33
+    "perception_s": 0.7,
+    "thinker_s": 1.07,
+    "talker_s": 0.79,
+    "total_s": 2.56
   },
   "talker_backend": "mlx-audio",
   "ode_steps": 4
