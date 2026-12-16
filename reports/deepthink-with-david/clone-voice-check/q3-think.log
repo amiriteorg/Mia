@@ -1,0 +1,8 @@
+[load] audio encoder (bf16) in 0.05s
+[load] language tower (4 shards) in 0.37s | active 13.97 GB
+[audio] loaded 3.44s (16 kHz mono, 55040 samples)
+We need answer riddle: "Last one, how many times can you subtract five from twenty-five?" Classic answer: 5 times (25 - 5*5 = 0), or if asking "how many times can you subtract five from twenty-five" meaning from the number 25 itself, you can do it once because after first subtraction it's no longer 25. But common trick answer: 5 times until zero. The phrasing "Last one" maybe a joke. Need respond naturally and concisely. Could say "Five times—then it’s zero." Or "Once, if you mean from twenty-five; then it’s not twenty-five anymore." Since user asks "how many times can you subtract five from twenty-five?" Likely expected riddle answer: Five times. Let's craft concise.
+</think>
+
+Five times — then you’re at zero.[stats] mel 2.1ms | enc 31.1ms (45 audio tok) | prefill 121.6ms | TTFT 156.4ms | 181 tok @ 62.0 tok/s | peak 14.20 GB
+

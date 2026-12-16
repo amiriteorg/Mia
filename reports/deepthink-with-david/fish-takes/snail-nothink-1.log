@@ -1,0 +1,5 @@
+[load] audio encoder (bf16) in 0.05s
+[load] language tower (4 shards) in 0.37s | active 13.97 GB
+[audio] loaded 8.50s (16 kHz mono, 135924 samples)
+It takes 6 days to reach the top. Each day, the snail gains a net 1 meter (3 meters climbed minus 2 meters slipped back), but on the final day it reaches 8 meters and climbs the last 2 meters without slipping back, completing the 10-meter wall in 6 days.[stats] mel 2.4ms | enc 41.5ms (110 audio tok) | prefill 122.9ms | TTFT 170.0ms | 66 tok @ 67.0 tok/s | peak 14.33 GB
+

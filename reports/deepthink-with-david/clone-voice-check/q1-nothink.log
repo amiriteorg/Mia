@@ -1,0 +1,5 @@
+[load] audio encoder (bf16) in 0.05s
+[load] language tower (4 shards) in 0.36s | active 13.97 GB
+[audio] loaded 5.52s (16 kHz mono, 88320 samples)
+David, that's a tricky one. The answer is nine sheep left, since "all but nine run away" means nine are still there.[stats] mel 0.5ms | enc 37.5ms (72 audio tok) | prefill 151.8ms | TTFT 192.0ms | 29 tok @ 65.2 tok/s | peak 14.25 GB
+

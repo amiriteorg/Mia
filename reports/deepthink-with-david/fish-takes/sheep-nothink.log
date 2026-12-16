@@ -1,0 +1,5 @@
+[load] audio encoder (bf16) in 0.19s
+[load] language tower (4 shards) in 1.11s | active 13.97 GB
+[audio] loaded 4.70s (16 kHz mono, 75181 samples)
+Eight sheep are left.[stats] mel 2.8ms | enc 84.2ms (61 audio tok) | prefill 1557.3ms | TTFT 1646.4ms | 5 tok @ 38.1 tok/s | peak 14.23 GB
+

@@ -1,0 +1,8 @@
+[load] audio encoder (bf16) in 0.19s
+[load] language tower (4 shards) in 0.68s | active 13.97 GB
+[audio] loaded 4.70s (16 kHz mono, 75181 samples)
+We need answer riddle. "A farmer has 17 sheep, all but nine run away. How many are left?" Interpret: all but nine run away means 9 remain? Let's parse: "all but nine run away" = all except nine run away, so nine are left. Answer: 9 sheep. Need concise natural.
+</think>
+
+Nine sheep are left.[stats] mel 0.5ms | enc 32.5ms (61 audio tok) | prefill 139.0ms | TTFT 174.0ms | 79 tok @ 57.4 tok/s | peak 14.23 GB
+

@@ -1,0 +1,8 @@
+[load] audio encoder (bf16) in 0.06s
+[load] language tower (4 shards) in 0.41s | active 13.97 GB
+[audio] loaded 3.18s (16 kHz mono, 50847 samples)
+We need answer riddle. "How many times can you subtract five from twenty-five?" Classic: you can subtract 5 from 25 five times, then it's zero. But trick: after first subtraction, number is 20, not 25, so "from twenty-five" only once? Actually wording: "subtract five from twenty-five" means from the number 25. You can do it once to get 20; thereafter you're subtracting from 20, not 25. So answer: once, because after that it's no longer 25. Need respond naturally concise.
+</think>
+
+Once — because after that, you’re subtracting from 20, not from 25.[stats] mel 0.4ms | enc 31.0ms (41 audio tok) | prefill 124.2ms | TTFT 157.1ms | 153 tok @ 59.2 tok/s | peak 14.19 GB
+

@@ -1,0 +1,14 @@
+[load] audio encoder (bf16) in 0.27s
+[load] language tower (4 shards) in 0.77s | active 13.97 GB
+[audio] loaded 8.50s (16 kHz mono, 135924 samples)
+We need answer classic snail problem. Need be careful: climbs 3 m each day, slips back 2 m each night. Net per full day-night = +1 m, but on final day reaches top before slipping? Wall height 10 m. Starting at bottom? Let's solve. Daytime climb 3, then if reaches or exceeds 10, done. Night slip only if not reached. After n days of climbing and nights? Let's compute.
+
+After 7 days: net after 7 day+night cycles = 7 m (since each full day+night net 1). On day 8, starts at 7 m, climbs 3 to 10 m, reaches top. So 8 days. Check formula: Need ceil((height - daily net?)?). If start at 0. After k-1 full cycles = k-1 meters. On kth day, position +3 >= 10 => k-1+3 >=10 => k>=8. Answer 8 days.
+
+Need respond naturally concise.
+</think>
+
+It takes **8 days**.
+
+Each full day-and-night cycle gains the snail a net 1 meter (climbs 3, slips back 2). After 7 days and nights, it’s at 7 meters. On the 8th day, it climbs 3 meters from 7 meters to reach 10 meters — so it reaches the top without slipping back that night.[stats] mel 0.8ms | enc 43.7ms (110 audio tok) | prefill 118.5ms | TTFT 166.5ms | 306 tok @ 25.5 tok/s | peak 14.32 GB
+

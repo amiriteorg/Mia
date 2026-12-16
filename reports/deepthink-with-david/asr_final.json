@@ -1,0 +1,415 @@
+{
+  "text": "Welcome to Deep Think with David.  Here's the experiment.  Same model, same ears, same voice, two gears.  First gear, blurt.  The answer comes straight out.  No thinking.  And the second gear.  Thinking, and in thinking gear, he doesn't just answer, he talks to himself first.  Andrew's gonna read what's happening inside David's head, word for word.  Somebody has to narrate it.  It's dark in here.  For the record, I did not know he was in there.  Three questions.  Blurt first, then think.  Let's see what two extra seconds buys you.  Okay.  David, a farmer has seventeen sheep, all but nine run away.  How many are left?  Blurt mode.  Go.  Eight sheep are left.  Wrong, that is a very confident wrong answer.  Okay, think mode.  All but nine runaway means nine remain.  Let's parse all but nine run away.  All except nine run away.  So nine are left.  Answer nine sheep.  Nine sheep are left.  There it is, the slow version of counting.  He got there.  It took a second.  I resent the narration, but I agree with the conclusion.  Question two.  A snail climbs three meters up a wall each day and slips back two meters each night.  How many days does it take to reach the top of a ten meter wall?  Blurt mode.  It takes six days to reach the top.  Each day the snail gains a net one meter, three meters climbed, minus two meters slipped back, but on the final day it reaches eight meters and climbs the last two meters without slipping back, completing the ten meter wall in six days.  Think mode.  We need answer classic snail problem.  Need be careful.  It climbs three meters each day and slips back two each night.  Net per full day and night is one meter, but on the final day it reaches the top before slipping.  After seven days and nights, it's at seven meters.  On day eight, it starts at seven meters, climbs three to ten meters, and reaches the top.  So eight days.  It takes eight days.  Each full day and night cycle gains the snail a net one meter.  After seven days and nights, it's at seven meters.  On the eighth day, it climbs three meters from seven meters and reaches ten.  No slipping back that night.  Six days is what the wall looks like.  Eight days is what actually happens.  I'd like to thank the part of me that slowed down.  The part of you that said wait, correction after you'd already answered.  We don't talk about that part.  Last one.  How many times can you subtract five from twenty-five?  Blurt mode.  You can subtract five from twenty-five exactly five times because after each subtraction the result drops to zero, twenty-five, twenty, fifteen, ten, five, then zero.  Once it reaches zero, you cannot take away another five without going negative.  So the answer is five.  Wrong.  It's a wording problem, not a math problem.  That feels like a trick.  Think mode.  Classic.  You can subtract five from twenty-five five times, then it's zero.  But trick after the first subtraction, the number is twenty, not twenty five.  So from twenty five only once actually you can do it once to get twenty.  After that you're subtracting from twenty not from twenty five.  So the answer is once.  Sort of I'd argue I taught myself.  With an audience.  With an audience.  Blurt zero for three, think three for three.  Same model, same voice, same questions.  The only thing that changed was a couple extra seconds and a little room to think.  And a narrator.  And a narrator.  Deep think with David, same voice, more going on upstairs.",
+  "sentences": [
+    {
+      "start": 1.7599999999999998,
+      "end": 3.4400000000000004,
+      "text": " Welcome to Deep Think with David."
+    },
+    {
+      "start": 3.4399999999999995,
+      "end": 4.5600000000000005,
+      "text": " Here's the experiment."
+    },
+    {
+      "start": 4.5600000000000005,
+      "end": 7.359999999999999,
+      "text": " Same model, same ears, same voice, two gears."
+    },
+    {
+      "start": 7.359999999999999,
+      "end": 8.56,
+      "text": " First gear, blurt."
+    },
+    {
+      "start": 8.56,
+      "end": 9.76,
+      "text": " The answer comes straight out."
+    },
+    {
+      "start": 9.76,
+      "end": 10.56,
+      "text": " No thinking."
+    },
+    {
+      "start": 10.56,
+      "end": 12.0,
+      "text": " And the second gear."
+    },
+    {
+      "start": 12.0,
+      "end": 16.240000000000002,
+      "text": " Thinking, and in thinking gear, he doesn't just answer, he talks to himself first."
+    },
+    {
+      "start": 16.240000000000002,
+      "end": 19.279999999999998,
+      "text": " Andrew's gonna read what's happening inside David's head, word for word."
+    },
+    {
+      "start": 19.28,
+      "end": 20.72,
+      "text": " Somebody has to narrate it."
+    },
+    {
+      "start": 20.72,
+      "end": 21.84,
+      "text": " It's dark in here."
+    },
+    {
+      "start": 21.84,
+      "end": 23.84,
+      "text": " For the record, I did not know he was in there."
+    },
+    {
+      "start": 23.84,
+      "end": 24.64,
+      "text": " Three questions."
+    },
+    {
+      "start": 24.64,
+      "end": 26.32,
+      "text": " Blurt first, then think."
+    },
+    {
+      "start": 26.32,
+      "end": 28.8,
+      "text": " Let's see what two extra seconds buys you."
+    },
+    {
+      "start": 28.8,
+      "end": 29.44,
+      "text": " Okay."
+    },
+    {
+      "start": 29.439999999999998,
+      "end": 32.959999999999994,
+      "text": " David, a farmer has seventeen sheep, all but nine run away."
+    },
+    {
+      "start": 32.96,
+      "end": 33.68,
+      "text": " How many are left?"
+    },
+    {
+      "start": 33.92,
+      "end": 35.36,
+      "text": " Blurt mode."
+    },
+    {
+      "start": 35.36,
+      "end": 36.080000000000005,
+      "text": " Go."
+    },
+    {
+      "start": 36.08,
+      "end": 37.519999999999996,
+      "text": " Eight sheep are left."
+    },
+    {
+      "start": 38.72,
+      "end": 41.04,
+      "text": " Wrong, that is a very confident wrong answer."
+    },
+    {
+      "start": 41.04,
+      "end": 42.48,
+      "text": " Okay, think mode."
+    },
+    {
+      "start": 42.480000000000004,
+      "end": 45.92,
+      "text": " All but nine runaway means nine remain."
+    },
+    {
+      "start": 45.92,
+      "end": 47.67999999999999,
+      "text": " Let's parse all but nine run away."
+    },
+    {
+      "start": 47.68,
+      "end": 48.72,
+      "text": " All except nine run away."
+    },
+    {
+      "start": 48.72,
+      "end": 49.68,
+      "text": " So nine are left."
+    },
+    {
+      "start": 49.68,
+      "end": 52.00000000000001,
+      "text": " Answer nine sheep."
+    },
+    {
+      "start": 52.0,
+      "end": 53.68,
+      "text": " Nine sheep are left."
+    },
+    {
+      "start": 53.92,
+      "end": 55.92,
+      "text": " There it is, the slow version of counting."
+    },
+    {
+      "start": 56.24,
+      "end": 56.96,
+      "text": " He got there."
+    },
+    {
+      "start": 56.96,
+      "end": 58.0,
+      "text": " It took a second."
+    },
+    {
+      "start": 58.0,
+      "end": 61.199999999999996,
+      "text": " I resent the narration, but I agree with the conclusion."
+    },
+    {
+      "start": 61.2,
+      "end": 62.08,
+      "text": " Question two."
+    },
+    {
+      "start": 62.08,
+      "end": 66.64,
+      "text": " A snail climbs three meters up a wall each day and slips back two meters each night."
+    },
+    {
+      "start": 66.64,
+      "end": 69.67999999999999,
+      "text": " How many days does it take to reach the top of a ten meter wall?"
+    },
+    {
+      "start": 69.68,
+      "end": 70.64,
+      "text": " Blurt mode."
+    },
+    {
+      "start": 70.64,
+      "end": 72.32000000000001,
+      "text": " It takes six days to reach the top."
+    },
+    {
+      "start": 72.32,
+      "end": 83.12,
+      "text": " Each day the snail gains a net one meter, three meters climbed, minus two meters slipped back, but on the final day it reaches eight meters and climbs the last two meters without slipping back, completing the ten meter wall in six days."
+    },
+    {
+      "start": 90.16,
+      "end": 90.96,
+      "text": " Think mode."
+    },
+    {
+      "start": 90.96,
+      "end": 92.96,
+      "text": " We need answer classic snail problem."
+    },
+    {
+      "start": 92.96,
+      "end": 93.67999999999999,
+      "text": " Need be careful."
+    },
+    {
+      "start": 93.68,
+      "end": 96.8,
+      "text": " It climbs three meters each day and slips back two each night."
+    },
+    {
+      "start": 96.8,
+      "end": 101.67999999999999,
+      "text": " Net per full day and night is one meter, but on the final day it reaches the top before slipping."
+    },
+    {
+      "start": 101.68,
+      "end": 104.96,
+      "text": " After seven days and nights, it's at seven meters."
+    },
+    {
+      "start": 104.96000000000001,
+      "end": 109.2,
+      "text": " On day eight, it starts at seven meters, climbs three to ten meters, and reaches the top."
+    },
+    {
+      "start": 109.2,
+      "end": 109.92,
+      "text": " So eight days."
+    },
+    {
+      "start": 111.04,
+      "end": 112.32,
+      "text": " It takes eight days."
+    },
+    {
+      "start": 112.32,
+      "end": 115.67999999999999,
+      "text": " Each full day and night cycle gains the snail a net one meter."
+    },
+    {
+      "start": 115.68,
+      "end": 117.84,
+      "text": " After seven days and nights, it's at seven meters."
+    },
+    {
+      "start": 117.84,
+      "end": 121.12,
+      "text": " On the eighth day, it climbs three meters from seven meters and reaches ten."
+    },
+    {
+      "start": 121.12,
+      "end": 122.8,
+      "text": " No slipping back that night."
+    },
+    {
+      "start": 123.2,
+      "end": 125.03999999999999,
+      "text": " Six days is what the wall looks like."
+    },
+    {
+      "start": 125.03999999999999,
+      "end": 126.64,
+      "text": " Eight days is what actually happens."
+    },
+    {
+      "start": 126.64,
+      "end": 128.88,
+      "text": " I'd like to thank the part of me that slowed down."
+    },
+    {
+      "start": 128.88,
+      "end": 132.07999999999998,
+      "text": " The part of you that said wait, correction after you'd already answered."
+    },
+    {
+      "start": 132.08,
+      "end": 133.76,
+      "text": " We don't talk about that part."
+    },
+    {
+      "start": 133.76,
+      "end": 134.72,
+      "text": " Last one."
+    },
+    {
+      "start": 134.72,
+      "end": 137.76000000000002,
+      "text": " How many times can you subtract five from twenty-five?"
+    },
+    {
+      "start": 137.76,
+      "end": 138.72,
+      "text": " Blurt mode."
+    },
+    {
+      "start": 138.72,
+      "end": 146.56,
+      "text": " You can subtract five from twenty-five exactly five times because after each subtraction the result drops to zero, twenty-five, twenty, fifteen, ten, five, then zero."
+    },
+    {
+      "start": 146.64,
+      "end": 149.6,
+      "text": " Once it reaches zero, you cannot take away another five without going negative."
+    },
+    {
+      "start": 149.6,
+      "end": 151.04,
+      "text": " So the answer is five."
+    },
+    {
+      "start": 151.52,
+      "end": 151.92000000000002,
+      "text": " Wrong."
+    },
+    {
+      "start": 151.92,
+      "end": 154.0,
+      "text": " It's a wording problem, not a math problem."
+    },
+    {
+      "start": 154.0,
+      "end": 155.12,
+      "text": " That feels like a trick."
+    },
+    {
+      "start": 155.12,
+      "end": 156.0,
+      "text": " Think mode."
+    },
+    {
+      "start": 156.0,
+      "end": 156.64,
+      "text": " Classic."
+    },
+    {
+      "start": 156.64,
+      "end": 160.48,
+      "text": " You can subtract five from twenty-five five times, then it's zero."
+    },
+    {
+      "start": 160.48,
+      "end": 164.0,
+      "text": " But trick after the first subtraction, the number is twenty, not twenty five."
+    },
+    {
+      "start": 164.4,
+      "end": 167.36,
+      "text": " So from twenty five only once actually you can do it once to get twenty."
+    },
+    {
+      "start": 167.36,
+      "end": 169.84,
+      "text": " After that you're subtracting from twenty not from twenty five."
+    },
+    {
+      "start": 169.84,
+      "end": 171.68,
+      "text": " So the answer is once."
+    },
+    {
+      "start": 180.16,
+      "end": 182.24,
+      "text": " Sort of I'd argue I taught myself."
+    },
+    {
+      "start": 182.24,
+      "end": 183.12,
+      "text": " With an audience."
+    },
+    {
+      "start": 183.12,
+      "end": 184.56,
+      "text": " With an audience."
+    },
+    {
+      "start": 184.56,
+      "end": 187.28,
+      "text": " Blurt zero for three, think three for three."
+    },
+    {
+      "start": 187.28,
+      "end": 189.6,
+      "text": " Same model, same voice, same questions."
+    },
+    {
+      "start": 189.6,
+      "end": 193.12,
+      "text": " The only thing that changed was a couple extra seconds and a little room to think."
+    },
+    {
+      "start": 193.12,
+      "end": 194.16,
+      "text": " And a narrator."
+    },
+    {
+      "start": 194.16,
+      "end": 195.51999999999998,
+      "text": " And a narrator."
+    },
+    {
+      "start": 195.52,
+      "end": 199.52,
+      "text": " Deep think with David, same voice, more going on upstairs."
+    }
+  ]
+}

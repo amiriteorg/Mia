@@ -1,0 +1,5 @@
+[load] audio encoder (bf16) in 0.05s
+[load] language tower (4 shards) in 0.36s | active 13.97 GB
+[audio] loaded 3.44s (16 kHz mono, 55040 samples)
+You can subtract 5 from 25 exactly four times before it reaches zero: twenty, fifteen, ten, five, and then nothing.[stats] mel 0.4ms | enc 30.9ms (45 audio tok) | prefill 122.6ms | TTFT 155.5ms | 29 tok @ 60.4 tok/s | peak 14.20 GB
+

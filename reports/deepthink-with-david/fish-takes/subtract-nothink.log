@@ -1,0 +1,5 @@
+[load] audio encoder (bf16) in 0.06s
+[load] language tower (4 shards) in 0.41s | active 13.97 GB
+[audio] loaded 3.18s (16 kHz mono, 50847 samples)
+You can subtract five from twenty-five exactly five times, because after each subtraction the result drops to zero: 25, 20, 15, 10, 5, then 0. Once it reaches zero, you cannot take away another five without going negative, so the answer is five.[stats] mel 0.4ms | enc 30.8ms (41 audio tok) | prefill 127.5ms | TTFT 160.2ms | 65 tok @ 58.9 tok/s | peak 14.19 GB
+

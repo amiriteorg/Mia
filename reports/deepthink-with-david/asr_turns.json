@@ -1,0 +1,284 @@
+{
+  "0": {
+    "speaker": "Marques",
+    "gold": "Welcome to DeepThink with David. Here's the experiment. Same model, same ears, same voice — two gears. First gear: blurt. The answer comes straight out. No thinking.",
+    "heard": "Welcome to Deep Think with David.  Here's the experiment.  Same model, same ears, same voice, two gears, first gear, blurt.  The answer comes straight out.  No thinking.",
+    "word_sim": 0.939
+  },
+  "1": {
+    "speaker": "David",
+    "gold": "And the second gear?",
+    "heard": "And the second gear.",
+    "word_sim": 1.0
+  },
+  "2": {
+    "speaker": "Marques",
+    "gold": "Thinking. And in thinking gear, he doesn't just answer. He talks to himself first. Andrew is going to read what's happening inside David's head, word for word.",
+    "heard": "Thinking and in thinking gear, he doesn't just answer, he talks to himself first.  Andrew's gonna read what's happening inside David's head, word for word.",
+    "word_sim": 0.885
+  },
+  "3": {
+    "speaker": "Andrew",
+    "gold": "Somebody has to narrate it. It's dark in here.",
+    "heard": "Somebody has to narrate it.  It's dark in here.",
+    "word_sim": 1.0
+  },
+  "4": {
+    "speaker": "David",
+    "gold": "For the record, I did not know he was in there.",
+    "heard": "For the record, I did not know he was in there.",
+    "word_sim": 1.0
+  },
+  "5": {
+    "speaker": "Marques",
+    "gold": "Three questions. Blurt first. Then think. Let's see what two extra seconds buys you.",
+    "heard": "Three questions, blurt first, then think.  Let's see what two extra seconds buys you.",
+    "word_sim": 1.0
+  },
+  "6": {
+    "speaker": "Andrew",
+    "gold": "Okay, David. A farmer has seventeen sheep. All but nine run away. How many are left?",
+    "heard": "Okay, David, a farmer has seventeen sheep, all but nine run away.  How many are left?",
+    "word_sim": 1.0
+  },
+  "7": {
+    "speaker": "Marques",
+    "gold": "Blurt mode. Go.",
+    "heard": "Blurt mode.  Go",
+    "word_sim": 1.0
+  },
+  "8": {
+    "speaker": "David",
+    "gold": "Eight sheep are left.",
+    "heard": "Eight sheep are left.",
+    "word_sim": 1.0
+  },
+  "9": {
+    "speaker": "Marques",
+    "gold": "Wrong. That is a very confident wrong answer.",
+    "heard": "wrong that is a very confident wrong answer.",
+    "word_sim": 1.0
+  },
+  "10": {
+    "speaker": "David",
+    "gold": "Okay. Think mode.",
+    "heard": "Okay, think mode.",
+    "word_sim": 1.0
+  },
+  "11": {
+    "speaker": "Inner",
+    "gold": "All but nine run away means... nine remain? Let's parse. 'All but nine run away' — all except nine run away. So nine are left. Answer: nine sheep.",
+    "heard": "All but nine runaway means nine remain.  Let's parse.  All but nine run away.  All except nine run away.  So nine are left.  Answer: nine sheep.",
+    "word_sim": 0.642
+  },
+  "12": {
+    "speaker": "David",
+    "gold": "Nine sheep are left.",
+    "heard": "Nine sheep are left.",
+    "word_sim": 1.0
+  },
+  "13": {
+    "speaker": "Marques",
+    "gold": "There it is. The slow version of counting.",
+    "heard": "There it is, the slow version of counting.",
+    "word_sim": 1.0
+  },
+  "14": {
+    "speaker": "Andrew",
+    "gold": "He got there. It took a second.",
+    "heard": "He got there, it took a second.",
+    "word_sim": 1.0
+  },
+  "15": {
+    "speaker": "David",
+    "gold": "I resent the narration, but I agree with the conclusion.",
+    "heard": "I resent the narration, but I agree with the conclusion.",
+    "word_sim": 1.0
+  },
+  "16": {
+    "speaker": "Andrew",
+    "gold": "Question two. A snail climbs three meters up a wall each day, and slips back two meters each night. How many days does it take to reach the top of a ten-meter wall?",
+    "heard": "Question two A snail climbs three meters up a wall each day and slips back two meters each night.  How many days does it take to reach the top of a ten meter wall?",
+    "word_sim": 1.0
+  },
+  "17": {
+    "speaker": "Marques",
+    "gold": "Blurt mode.",
+    "heard": "Blurt mode.",
+    "word_sim": 1.0
+  },
+  "18": {
+    "speaker": "David",
+    "gold": "It takes six days to reach the top. Each day, the snail gains a net one meter. Three meters climbed, minus two meters slipped back. But on the final day, it reaches eight meters, and climbs the last two meters without slipping back, completing the ten-meter wall in six days.",
+    "heard": "It takes six days to reach the top.  Each day the snail gains a net one meter, three meters climbed, minus two meters slipped back, but on the final day it reaches eight meters and climbs the last two meters without slipping back, completing the ten meter wall in six days.",
+    "word_sim": 1.0
+  },
+  "19": {
+    "speaker": "Marques",
+    "gold": "No. And I love how sure you sounded at the end there.",
+    "heard": "No, and I love how sure you sounded at the end there.",
+    "word_sim": 1.0
+  },
+  "20": {
+    "speaker": "David",
+    "gold": "Eight meters. Last two meters. It was a whole thing.",
+    "heard": "Eight meters, last two meters, it was a whole thing.",
+    "word_sim": 1.0
+  },
+  "21": {
+    "speaker": "Andrew",
+    "gold": "Think mode.",
+    "heard": "Think mode.",
+    "word_sim": 1.0
+  },
+  "22": {
+    "speaker": "Inner",
+    "gold": "We need answer classic snail problem. Need be careful. It climbs three meters each day, and slips back two each night. Net per full day and night is one meter. But on the final day, it reaches the top before slipping.",
+    "heard": "We need answer classic snail problem.  Need be careful, it climbs three meters each day and slips back two each night.  Net per full day and night is one meter, but on the final day it reaches the top before slipping.",
+    "word_sim": 1.0
+  },
+  "23": {
+    "speaker": "Inner",
+    "gold": "After seven days and nights, it's at seven meters. On day eight, it starts at seven meters, climbs three, to ten meters. And reaches the top. So... eight days.",
+    "heard": "After seven days and nights, it's at seven meters.  On day eight, it starts at seven meters, climbs three to ten meters, and reaches the top.  So eight days.",
+    "word_sim": 1.0
+  },
+  "24": {
+    "speaker": "David",
+    "gold": "It takes eight days.",
+    "heard": "It takes eight days.",
+    "word_sim": 1.0
+  },
+  "25": {
+    "speaker": "David",
+    "gold": "Each full day and night cycle gains the snail a net one meter. After seven days and nights, it's at seven meters. On the eighth day, it climbs three meters from seven meters — and reaches ten. No slipping back that night.",
+    "heard": "Each full day and night cycle gains the snail a net one meter.  After seven days and nights it's at seven meters.  On the eighth day it climbs three meters from seven meters and reaches ten.  No slipping back that night.",
+    "word_sim": 1.0
+  },
+  "26": {
+    "speaker": "Marques",
+    "gold": "Six days is what the wall looks like. Eight days is what actually happens.",
+    "heard": "Six days is what the wall looks like.  Eight days is what actually happens.",
+    "word_sim": 1.0
+  },
+  "27": {
+    "speaker": "David",
+    "gold": "I'd like to thank the part of me that slowed down.",
+    "heard": "I'd like to thank the part of me that's slowed down.",
+    "word_sim": 0.9
+  },
+  "28": {
+    "speaker": "Andrew",
+    "gold": "The part of you that said 'wait, correction' after you'd already answered.",
+    "heard": "The part of you that said, wait, correction after you'd already answered.",
+    "word_sim": 0.818
+  },
+  "29": {
+    "speaker": "David",
+    "gold": "We don't talk about that part.",
+    "heard": "We don't talk about that part.",
+    "word_sim": 1.0
+  },
+  "30": {
+    "speaker": "Andrew",
+    "gold": "Last one. How many times can you subtract five from twenty-five?",
+    "heard": "Last one, how many times can you subtract five from twenty five?",
+    "word_sim": 1.0
+  },
+  "31": {
+    "speaker": "Marques",
+    "gold": "Blurt mode.",
+    "heard": "Blurt mode.",
+    "word_sim": 1.0
+  },
+  "32": {
+    "speaker": "David",
+    "gold": "You can subtract five from twenty-five exactly five times. Because after each subtraction, the result drops to zero: twenty-five, twenty, fifteen, ten, five, then zero. Once it reaches zero, you cannot take away another five without going negative, so the answer is five.",
+    "heard": "You can subtract five from twenty five exactly five times because after each subtraction the result drops to zero, twenty five, twenty, fifteen, ten, five, then zero.  Once it reaches zero, you cannot take away another five without going negative.  So the answer is five.",
+    "word_sim": 1.0
+  },
+  "33": {
+    "speaker": "Marques",
+    "gold": "Wrong. It's a wording problem, not a math problem.",
+    "heard": "wrong, it's a wording problem, not a math problem.",
+    "word_sim": 1.0
+  },
+  "34": {
+    "speaker": "David",
+    "gold": "That feels like a trick.",
+    "heard": "That feels like a trick.",
+    "word_sim": 1.0
+  },
+  "35": {
+    "speaker": "Andrew",
+    "gold": "Think mode.",
+    "heard": "Think mode.",
+    "word_sim": 1.0
+  },
+  "36": {
+    "speaker": "Inner",
+    "gold": "Classic: you can subtract five from twenty-five five times, then it's zero. But trick: after the first subtraction, the number is twenty, not twenty-five. So... 'from twenty-five'? Only once. Actually, you can do it once to get twenty. After that, you're subtracting from twenty, not from twenty-five. So the answer is once.",
+    "heard": "Classic, you can subtract five from twenty-five five times, then it's zero.  But trick after the first subtraction, the number is twenty, not twenty-five.  So from twenty-five only once, actually, you can do it once to get twenty.  After that, you're subtracting from twenty, not from twenty-five.  So the answer is once.",
+    "word_sim": 0.962
+  },
+  "37": {
+    "speaker": "David",
+    "gold": "Once. Because after that, you're subtracting from twenty, not from twenty-five.",
+    "heard": "once because after that you're subtracting from twenty not from twenty five.",
+    "word_sim": 1.0
+  },
+  "38": {
+    "speaker": "Marques",
+    "gold": "Once. See? He can be taught. Sort of.",
+    "heard": "Once C he can be taught sort of",
+    "word_sim": 0.875
+  },
+  "39": {
+    "speaker": "David",
+    "gold": "I'd argue I taught myself.",
+    "heard": "I'd argue I taught myself.",
+    "word_sim": 1.0
+  },
+  "40": {
+    "speaker": "Andrew",
+    "gold": "With an audience.",
+    "heard": "With an audience.",
+    "word_sim": 1.0
+  },
+  "41": {
+    "speaker": "David",
+    "gold": "With an audience.",
+    "heard": "With an audience.",
+    "word_sim": 1.0
+  },
+  "42": {
+    "speaker": "Marques",
+    "gold": "Blurt: zero for three. Think: three for three.",
+    "heard": "Blurt zero for three, think three for three.",
+    "word_sim": 1.0
+  },
+  "43": {
+    "speaker": "Andrew",
+    "gold": "Same model. Same voice. Same questions. The only thing that changed was a couple of extra seconds — and a little room to think.",
+    "heard": "Same model, same voice, same questions.  The only thing that changed was a couple of extra seconds and a little room to think.",
+    "word_sim": 1.0
+  },
+  "44": {
+    "speaker": "David",
+    "gold": "And a narrator.",
+    "heard": "And a narrator.",
+    "word_sim": 1.0
+  },
+  "45": {
+    "speaker": "Andrew",
+    "gold": "And a narrator.",
+    "heard": "And a narrator.",
+    "word_sim": 1.0
+  },
+  "46": {
+    "speaker": "Marques",
+    "gold": "DeepThink with David. Same voice. More going on upstairs.",
+    "heard": "Deep think with David, same voice, more going on upstairs.",
+    "word_sim": 0.842
+  }
+}

@@ -1,0 +1,5 @@
+[load] audio encoder (bf16) in 0.05s
+[load] language tower (4 shards) in 0.36s | active 13.97 GB
+[audio] loaded 8.80s (16 kHz mono, 140801 samples)
+It takes 8 days. Each full day-night cycle gives a net gain of 1 meter (3 meters climbed minus 2 meters slipped back), so after 7 cycles the snail has reached 7 meters. On the 8th day, it climbs 3 meters from 7 meters to reach the 10-meter top, and doesn't slip back that night.[stats] mel 0.8ms | enc 41.5ms (114 audio tok) | prefill 117.6ms | TTFT 163.1ms | 77 tok @ 67.1 tok/s | peak 14.34 GB
+

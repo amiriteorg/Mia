@@ -28,3 +28,4 @@ studio/amphion/david_ref.wav
 samples/amphion-dialogue/*.m4a
 studio/amphion/marques_ref.wav
 studio/amphion/andrew_ref.wav
+samples/fish-realtime/deepthink-with-david.m4a
