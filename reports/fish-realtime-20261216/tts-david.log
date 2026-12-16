@@ -1,0 +1,26 @@
+[load] TTS (/Users/galahad/.cache/amphion-david/models/qwen3-tts-base-1.7b-8bit, 24000 Hz) in 1.05s | active 3.10 GB
+[tts-only] first-chunk 1420ms | total 2917ms for 4.32s @ 24000Hz (1.48x RT) | active 3.21 GB | peak 5.29 GB
+[tts-only] wrote /tmp/fish/results/wav/tts-david.wav
+Generated tokenizer.json from vocab.json + merges.txt
+Loaded speech tokenizer decoder
+Loaded speaker encoder
+Loaded Qwen3-TTS model (base)
+Got audio ID: 'ObjectIdentifier(0x0000007694ccadf0)'
+        4.03 real         2.15 user         1.29 sys
+          3216146432  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              200223  page reclaims
+                 642  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1109  voluntary context switches
+               82142  involuntary context switches
+         43130785060  instructions retired
+         13843672900  cycles elapsed
+          4655402128  peak memory footprint

@@ -1,0 +1,32 @@
+[load] audio encoder (4-bit) in 0.19s
+[load] language tower (4 shards) in 2.22s | active 13.07 GB
+[audio] loaded 4.22s (16 kHz mono, 67544 samples)
+[load] TTS (/tmp/fish/models/qwen3-tts-customvoice-1.7b-4bit, 24000 Hz) in 1.49s | active 15.38 GB
+Loaded speech tokenizer decoder
+Loaded Qwen3-TTS model (custom_voice)
+The best thing about running a big AI model on a Mac Mini is its power efficiency and quiet operation.[Qwen3TTS] CustomVoice: speaker 'serena' → spkId=3066
+[Qwen3TTS] CustomVoice: codec prefix length = 7
+ The unified memory architecture lets it access all its RAM at once, making large language models run smoothly without the heat or noise of a typical desktop PC[Qwen3TTS] CustomVoice: speaker 'serena' → spkId=3066
+[Qwen3TTS] CustomVoice: codec prefix length = 7
+.[s2s] mel 1.7ms | enc 122.3ms | prefill 1484.3ms | TTFT 1610.3ms | TTFA 2675.4ms | 51 tok @ 5.6 tok/s | TTS 8052.1ms (23.28s @ 24000Hz, 3 clauses) | peak 17.32 GB -> /tmp/fish/results/wav/s2s-q4-warm.wav
+[Qwen3TTS] CustomVoice: speaker 'serena' → spkId=3066
+[Qwen3TTS] CustomVoice: codec prefix length = 7
+
+       15.09 real         7.83 user         9.06 sys
+          9840115712  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1015058  page reclaims
+                 620  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2246  voluntary context switches
+              509385  involuntary context switches
+        165081358679  instructions retired
+         68893060817  cycles elapsed
+         16848629712  peak memory footprint

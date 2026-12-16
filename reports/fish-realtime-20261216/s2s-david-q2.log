@@ -1,0 +1,30 @@
+[load] audio encoder (4-bit) in 0.19s
+[load] language tower (4 shards) in 2.79s | active 13.07 GB
+[audio] loaded 6.22s (16 kHz mono, 99582 samples)
+[load] TTS (/Users/galahad/.cache/amphion-david/models/qwen3-tts-base-1.7b-8bit, 24000 Hz) in 2.04s | active 16.17 GB
+Loaded speech tokenizer decoder
+Loaded speaker encoder
+Loaded Qwen3-TTS model (base)
+The Great Barrier Reef is the world's largest coral reef system, stretching about 2,300 kilometers (1,430 miles) along Australia's northeastern coast.Got audio ID: 'ObjectIdentifier(0x000000771ddd8300)'
+ It spans roughly 162,000 square kilometers (62,500 square miles), though its exact size varies depending on how it's measured.[s2s] mel 0.7ms | enc 164.5ms | prefill 1729.9ms | TTFT 1897.8ms | TTFA 4257.8ms | 71 tok @ 5.6 tok/s | TTS 9691.3ms (16.72s @ 24000Hz, 2 clauses) | peak 18.45 GB -> /tmp/fish/results/wav/s2s-david-q2.wav
+Got audio ID: 'ObjectIdentifier(0x000000771ddd8300)'
+Returning cached context
+
+       19.88 real         8.33 user        10.81 sys
+         11098472448  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1065687  page reclaims
+                 610  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2555  voluntary context switches
+              427817  involuntary context switches
+        146637688090  instructions retired
+         76254384677  cycles elapsed
+         17858228776  peak memory footprint

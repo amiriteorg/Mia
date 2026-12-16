@@ -1,0 +1,167 @@
+=== tts-only 22:29:22
+exit=0
+[load] TTS (/tmp/fish/models/qwen3-tts-customvoice-1.7b-4bit, 24000 Hz) in 0.24s | active 2.31 GB
+[tts-only] first-chunk 144ms | total 1884ms for 5.60s @ 24000Hz (2.97x RT) | active 2.34 GB | peak 2.94 GB
+[tts-only] wrote /tmp/fish/results/wav/tts-only.wav
+[Qwen3TTS] CustomVoice: speaker 'serena' → spkId=3066
+[Qwen3TTS] CustomVoice: codec prefix length = 6
+        2.18 real         1.77 user         1.28 sys
+          2439135232  maximum resident set size
+=== answer-q1 22:29:24
+exit=0
+[load] audio encoder (bf16) in 0.15s
+[load] language tower (4 shards) in 2.34s | active 13.97 GB
+[audio] loaded 2.05s (16 kHz mono, 32730 samples)
+        4.29 real         0.45 user         4.50 sys
+          9062006784  maximum resident set size
+=== answer-q2 22:29:28
+exit=0
+[load] audio encoder (bf16) in 0.15s
+[load] language tower (4 shards) in 1.66s | active 13.97 GB
+[audio] loaded 6.22s (16 kHz mono, 99582 samples)
+The Great Barrier Reef is the world's largest coral reef system, stretching about 2,300 kilometers (1,400 miles) along Australia's northeastern coast. It covers roughly 344,400 square kilometers (133,000 square miles), making it larger than many countries.[stats] mel 7.9ms | enc 784.5ms (81 audio tok) | prefill 968.7ms | TTFT 1763.7ms | 67 tok @ 68.2 tok/s | peak 14.30 GB
+        4.86 real         1.19 user         4.20 sys
+         11189288960  maximum resident set size
+=== answer-q3 22:29:33
+exit=0
+[load] audio encoder (bf16) in 0.15s
+[load] language tower (4 shards) in 1.60s | active 13.97 GB
+[audio] loaded 3.41s (16 kHz mono, 54499 samples)
+        3.11 real         0.52 user         3.75 sys
+         11603099648  maximum resident set size
+=== answer-q4 22:29:36
+exit=0
+[load] audio encoder (bf16) in 0.15s
+[load] language tower (4 shards) in 1.66s | active 13.97 GB
+[audio] loaded 4.22s (16 kHz mono, 67544 samples)
+        4.05 real         1.18 user         4.01 sys
+         11353210880  maximum resident set size
+=== answer-q5 22:29:40
+exit=0
+[load] audio encoder (bf16) in 0.15s
+[load] language tower (4 shards) in 1.60s | active 13.97 GB
+[audio] loaded 4.91s (16 kHz mono, 78606 samples)
+        3.64 real         0.72 user         3.94 sys
+         11182407680  maximum resident set size
+=== think-q3 22:29:44
+exit=0
+[load] audio encoder (bf16) in 0.15s
+[load] language tower (4 shards) in 1.61s | active 13.97 GB
+[audio] loaded 3.41s (16 kHz mono, 54499 samples)
+        4.08 real         0.86 user         3.92 sys
+         11425234944  maximum resident set size
+=== think-r1 22:29:48
+exit=0
+[load] audio encoder (bf16) in 0.15s
+[load] language tower (4 shards) in 1.70s | active 13.97 GB
+[audio] loaded 6.36s (16 kHz mono, 101749 samples)
+        5.74 real         2.51 user         4.68 sys
+         11228332032  maximum resident set size
+=== think-r2 22:29:54
+exit=0
+[load] audio encoder (bf16) in 0.15s
+[load] language tower (4 shards) in 1.69s | active 13.97 GB
+[audio] loaded 7.00s (16 kHz mono, 112080 samples)
+        4.98 real         1.99 user         4.27 sys
+         11128356864  maximum resident set size
+=== bench-q1 22:29:59
+exit=0
+[audio] loaded 2.05s (16 kHz mono, 32730 samples)
+[bench] warmup run...
+[bench 1] mel 0.2ms | enc 11.5ms | prefill 86.2ms | TTFT 99.0ms | 7 tok @ 52.9 tok/s | peak 14.19 GB
+[bench 2] mel 0.7ms | enc 12.6ms | prefill 86.5ms | TTFT 100.8ms | 7 tok @ 55.1 tok/s | peak 14.19 GB
+[bench 3] mel 0.2ms | enc 13.1ms | prefill 86.7ms | TTFT 101.0ms | 7 tok @ 53.2 tok/s | peak 14.19 GB
+[bench median] TTFT 100.8 ms | 53.2 tok/s | peak 14.19 GB
+        3.74 real         0.83 user         3.91 sys
+         11189190656  maximum resident set size
+=== bench-q2_pause 22:30:03
+exit=0
+[audio] loaded 6.22s (16 kHz mono, 99582 samples)
+[bench] warmup run...
+[bench 1] mel 0.5ms | enc 21.4ms | prefill 149.5ms | TTFT 173.8ms | 67 tok @ 67.1 tok/s | peak 14.30 GB
+[bench 2] mel 0.4ms | enc 21.5ms | prefill 149.5ms | TTFT 173.8ms | 67 tok @ 69.1 tok/s | peak 14.30 GB
+[bench 3] mel 0.4ms | enc 21.0ms | prefill 149.6ms | TTFT 173.4ms | 67 tok @ 69.5 tok/s | peak 14.30 GB
+[bench median] TTFT 173.8 ms | 69.1 tok/s | peak 14.30 GB
+        7.51 real         3.75 user         4.90 sys
+         11117789184  maximum resident set size
+=== bench-q3 22:30:10
+exit=0
+[audio] loaded 3.41s (16 kHz mono, 54499 samples)
+[bench] warmup run...
+[bench 1] mel 0.3ms | enc 12.8ms | prefill 107.5ms | TTFT 122.1ms | 12 tok @ 58.9 tok/s | peak 14.22 GB
+[bench 2] mel 0.2ms | enc 13.0ms | prefill 107.4ms | TTFT 122.0ms | 12 tok @ 59.5 tok/s | peak 14.22 GB
+[bench 3] mel 0.2ms | enc 12.8ms | prefill 107.2ms | TTFT 121.8ms | 12 tok @ 58.1 tok/s | peak 14.22 GB
+[bench median] TTFT 122.0 ms | 58.9 tok/s | peak 14.22 GB
+        4.03 real         1.09 user         3.96 sys
+         11700289536  maximum resident set size
+=== bench-q4 22:30:14
+exit=0
+[audio] loaded 4.22s (16 kHz mono, 67544 samples)
+[bench] warmup run...
+[bench 1] mel 0.4ms | enc 15.7ms | prefill 119.8ms | TTFT 137.7ms | 66 tok @ 68.7 tok/s | peak 14.24 GB
+[bench 2] mel 0.4ms | enc 13.9ms | prefill 119.8ms | TTFT 135.8ms | 66 tok @ 68.7 tok/s | peak 14.24 GB
+[bench 3] mel 0.5ms | enc 16.3ms | prefill 119.7ms | TTFT 138.3ms | 66 tok @ 68.1 tok/s | peak 14.24 GB
+[bench median] TTFT 137.7 ms | 68.7 tok/s | peak 14.24 GB
+        7.25 real         3.71 user         4.91 sys
+         11300290560  maximum resident set size
+=== bench-think-q3 22:30:21
+exit=0
+[audio] loaded 3.41s (16 kHz mono, 54499 samples)
+[bench] warmup run...
+[bench 1] mel 0.3ms | enc 15.0ms | prefill 106.3ms | TTFT 123.1ms | 72 tok @ 61.8 tok/s | peak 14.21 GB
+[bench 2] mel 0.4ms | enc 15.3ms | prefill 106.1ms | TTFT 123.3ms | 33 tok @ 63.0 tok/s | peak 14.21 GB
+[bench 3] mel 0.2ms | enc 12.9ms | prefill 105.5ms | TTFT 120.2ms | 79 tok @ 64.6 tok/s | peak 14.21 GB
+[bench median] TTFT 123.1 ms | 63.0 tok/s | peak 14.21 GB
+        6.77 real         3.36 user         4.85 sys
+         11444174848  maximum resident set size
+=== bench-think-r1 22:30:28
+exit=0
+[audio] loaded 6.36s (16 kHz mono, 101749 samples)
+[bench] warmup run...
+[bench 1] mel 0.5ms | enc 21.5ms | prefill 149.9ms | TTFT 174.4ms | 44 tok @ 66.0 tok/s | peak 14.30 GB
+[bench 2] mel 0.4ms | enc 21.1ms | prefill 149.8ms | TTFT 173.7ms | 70 tok @ 67.4 tok/s | peak 14.30 GB
+[bench 3] mel 0.4ms | enc 21.3ms | prefill 149.9ms | TTFT 174.0ms | 131 tok @ 68.3 tok/s | peak 14.30 GB
+[bench median] TTFT 174.0 ms | 67.4 tok/s | peak 14.30 GB
+        9.73 real         5.62 user         5.64 sys
+         11206737920  maximum resident set size
+=== bench-think-r2 22:30:38
+exit=0
+[audio] loaded 7.00s (16 kHz mono, 112080 samples)
+[bench] warmup run...
+[bench 1] mel 0.6ms | enc 21.5ms | prefill 157.9ms | TTFT 182.6ms | 93 tok @ 68.5 tok/s | peak 14.32 GB
+[bench 2] mel 0.4ms | enc 21.9ms | prefill 158.1ms | TTFT 182.9ms | 89 tok @ 68.3 tok/s | peak 14.32 GB
+[bench 3] mel 0.5ms | enc 21.8ms | prefill 158.9ms | TTFT 183.8ms | 84 tok @ 68.1 tok/s | peak 14.32 GB
+[bench median] TTFT 182.9 ms | 68.3 tok/s | peak 14.32 GB
+        8.70 real         4.76 user         5.49 sys
+         11519557632  maximum resident set size
+=== s2s-q1 22:30:47
+exit=0
+[load] audio encoder (4-bit) in 0.29s
+[load] language tower (4 shards) in 1.44s | active 13.07 GB
+[audio] loaded 2.05s (16 kHz mono, 32730 samples)
+[load] TTS (/tmp/fish/models/qwen3-tts-customvoice-1.7b-4bit, 24000 Hz) in 1.37s | active 15.38 GB
+[Qwen3TTS] CustomVoice: speaker 'serena' → spkId=3066
+[Qwen3TTS] CustomVoice: codec prefix length = 7
+        6.99 real         1.92 user         5.66 sys
+         11077042176  maximum resident set size
+=== s2s-r1-think 22:30:54
+exit=0
+[load] audio encoder (4-bit) in 0.19s
+[load] language tower (4 shards) in 2.27s | active 13.07 GB
+[audio] loaded 6.36s (16 kHz mono, 101749 samples)
+[load] TTS (/tmp/fish/models/qwen3-tts-customvoice-1.7b-4bit, 24000 Hz) in 1.64s | active 15.38 GB
+[Qwen3TTS] CustomVoice: speaker 'ryan' → spkId=3061
+[Qwen3TTS] CustomVoice: codec prefix length = 7
+        9.18 real         2.82 user         7.07 sys
+         10008117248  maximum resident set size
+=== duet2 22:31:03
+exit=0
+[mood: sarcastic and amused] Oh, so the cloud’s the brain and my laptop’s just a cute little doggy paddle? Cute, but I’ll take my tail-chasing over your server farm’s electricity bill any day.
+[duet] saved 23.82s @ 24000 Hz -> /tmp/fish/results/wav/duet2.wav | peak 17.40 GB
+[Qwen3TTS] CustomVoice: speaker 'serena' → spkId=3066
+[Qwen3TTS] CustomVoice: codec prefix length = 7
+[Qwen3TTS] CustomVoice: speaker 'ryan' → spkId=3061
+[Qwen3TTS] CustomVoice: codec prefix length = 7
+       20.61 real        11.41 user        10.51 sys
+          8872558592  maximum resident set size
+=== all done 22:31:23

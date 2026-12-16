@@ -1,0 +1,34 @@
+[load] audio encoder (4-bit) in 0.27s
+[load] language tower (4 shards) in 5.17s | active 13.07 GB
+[audio] loaded 6.36s (16 kHz mono, 101749 samples)
+[load] TTS (/Users/galahad/.cache/amphion-david/models/qwen3-tts-base-1.7b-8bit, 24000 Hz) in 5.03s | active 16.17 GB
+Loaded speech tokenizer decoder
+Loaded speaker encoder
+Loaded Qwen3-TTS model (base)
+We need answer. Need think through: 3:15 + 2h40 = 5:55. Need maybe mention if AM/PM? "3:15" likely afternoon? Train leaves at 3:15, takes 2 hours 40 minutes, arrives 5:55. If 3:15 PM then 5:55 PM. Concise.
+</think>
+
+It would arrive at 5:55.Got audio ID: 'ObjectIdentifier(0x0000007a5d418c90)'
+  
+(3:15 + 2 hours 40 minutes = 5:55.)[s2s] mel 25.8ms | enc 1270.0ms | prefill 4062.5ms | TTFT 5363.0ms | TTFA 15947.5ms | 120 tok @ 8.0 tok/s | TTS 10281.6ms (5.36s @ 24000Hz, 2 clauses) | peak 18.45 GB -> /tmp/fish/results/wav/s2s-david-r1-think.wav
+Got audio ID: 'ObjectIdentifier(0x0000007a5d418c90)'
+Returning cached context
+
+       31.48 real         6.82 user        10.59 sys
+          7575093248  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1074670  page reclaims
+                 747  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2582  voluntary context switches
+              258244  involuntary context switches
+        102368695331  instructions retired
+         67725870116  cycles elapsed
+         17852674480  peak memory footprint

@@ -1,0 +1,23 @@
+[load] audio encoder (bf16) in 0.15s
+[load] language tower (4 shards) in 1.66s | active 13.97 GB
+[audio] loaded 6.22s (16 kHz mono, 99582 samples)
+The Great Barrier Reef is the world's largest coral reef system, stretching about 2,300 kilometers (1,400 miles) along Australia's northeastern coast. It covers roughly 344,400 square kilometers (133,000 square miles), making it larger than many countries.[stats] mel 7.9ms | enc 784.5ms (81 audio tok) | prefill 968.7ms | TTFT 1763.7ms | 67 tok @ 68.2 tok/s | peak 14.30 GB
+
+        4.86 real         1.19 user         4.20 sys
+         11189288960  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              868818  page reclaims
+                 646  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1893  voluntary context switches
+              100217  involuntary context switches
+         39312814591  instructions retired
+         22176229296  cycles elapsed
+         14701783888  peak memory footprint

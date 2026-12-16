@@ -1,0 +1,26 @@
+[load] audio encoder (bf16) in 0.15s
+[load] language tower (4 shards) in 1.65s | active 13.97 GB
+[audio] loaded 2.05s (16 kHz mono, 32730 samples)
+[bench] warmup run...
+[bench 1] mel 0.2ms | enc 11.5ms | prefill 86.2ms | TTFT 99.0ms | 7 tok @ 52.9 tok/s | peak 14.19 GB
+[bench 2] mel 0.7ms | enc 12.6ms | prefill 86.5ms | TTFT 100.8ms | 7 tok @ 55.1 tok/s | peak 14.19 GB
+[bench 3] mel 0.2ms | enc 13.1ms | prefill 86.7ms | TTFT 101.0ms | 7 tok @ 53.2 tok/s | peak 14.19 GB
+[bench median] TTFT 100.8 ms | 53.2 tok/s | peak 14.19 GB
+        3.74 real         0.83 user         3.91 sys
+         11189190656  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              868643  page reclaims
+                 602  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 840  voluntary context switches
+               65837  involuntary context switches
+         33558591737  instructions retired
+         19255011514  cycles elapsed
+         14498589448  peak memory footprint

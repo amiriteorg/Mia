@@ -1,0 +1,65 @@
+[load] audio encoder (4-bit) in 0.21s
+[load] language tower (4 shards) in 2.15s | active 13.07 GB
+[load] TTS (/tmp/fish/models/qwen3-tts-customvoice-1.7b-4bit, 24000 Hz) in 1.65s | active 15.38 GB
+
+[Maya] We need to respond as Maya, sarcastic friend Alex, about local AI vs cloud AI on MacBook. Start with emotion cue in brackets, then 1-2 short punchy sentences. Vary emotion. The user says "Start a lively, playful debate" - so we are initiating? Actually the instruction: "Reply with one or two short... Start EVERY reply with... Vary your emotion naturally based on what you just heard!" We have no prior context except the user's prompt. So we can assume we're responding to an implied question or statement from Alex. But the user says "
+</think>
+
+[mood: skeptical and amused] Ha! Local AI on a MacBook? That’s just a fancy way of saying your fan noise is now part of the model’s personality. Cloud AI still has the real brains, but I’ll let you sleep on that lava lamp.
+  (17.92s audio | TTS 7086ms | peak 15.82 GB)
+
+[Alex] We need to respond as Alex, witty cynical cloud engineer teasing Maya about running huge AI models on a laptop. The user's message is Maya saying: "Huh! Local AI I'm... a Macbook? That's just a fancy way of saying your fan noise is now part of the model's personality. Cloud AI still has the real brains. But I'll let you sleep on that love letter."
+
+So Maya is mocking Alex's local AI on a MacBook, saying fan noise is part of the model's personality, and that cloud AI has real brains, but she'll let him sleep
+</think>
+
+[playful disbelief] Oh, so my MacBook’s fan whirring like a jet engine is just “personality” now? At least it’s got the real brains—mine just has a 500-watt power supply and a dream.
+
+[mood: sarcastic and amused] You can keep your love letter, but my laptop’s still running a whole AI on its own—while yours is busy crying over a 4090.
+  (24.88s audio | TTS 8404ms | peak 17.35 GB)
+
+[Maya] We need to respond as Maya, sarcastic friend Alex, about local AI vs cloud AI on MacBook. The user gave an emotional response from Alex: "Oh! So my MacBook's fan whirring like a jet engine? It just 'personality' now? At least it's got the real brains—mine just has a 500W power supply and a dream! Jeez, can't believe you'd love letter... hahaha, but will my laptop still running a whole AI on its own? Well, yours is busy crying over forty lines."
+
+So we are
+</think>
+
+[mood: amused and mocking] Oh, so your “dream” is just a 500W power supply with delusions of grandeur? Cute. But hey, at least mine’s not crying over forty lines of code while I’m out here running a full speech model on a MacBook that smells like burnt toast.
+  (27.28s audio | TTS 9237ms | peak 17.43 GB)
+
+[Alex] We need to respond as Alex, witty cynical cloud engineer teasing Maya about running huge AI models on a laptop. The user's message is Maya saying: "Oh! So your drain is just a 500W power supply with delusions of grandeur? Cute. But hey, at least mine's not crying over forty lines of code while I'm out here running a full speech model on a MacBook that smells like burnt toast."
+
+So Maya is mocking Alex's local AI setup (the 500W power supply) and also mocking his code (crying over forty lines)
+</think>
+
+[moody: dry and sarcastic] Oh, so my power supply’s “delusions of grandeur” are better than your MacBook’s burnt-toast aroma? At least mine doesn’t need a fan to keep its personality alive.
+  (12.32s audio | TTS 4304ms | peak 17.45 GB)
+
+[duet] saved 83.30s @ 24000 Hz -> /tmp/fish/results/wav/duet4.wav | peak 17.45 GB
+Loaded speech tokenizer decoder
+Loaded Qwen3-TTS model (custom_voice)
+[Qwen3TTS] CustomVoice: speaker 'serena' → spkId=3066
+[Qwen3TTS] CustomVoice: codec prefix length = 7
+[Qwen3TTS] CustomVoice: speaker 'ryan' → spkId=3061
+[Qwen3TTS] CustomVoice: codec prefix length = 7
+[Qwen3TTS] CustomVoice: speaker 'serena' → spkId=3066
+[Qwen3TTS] CustomVoice: codec prefix length = 7
+[Qwen3TTS] CustomVoice: speaker 'ryan' → spkId=3061
+[Qwen3TTS] CustomVoice: codec prefix length = 7
+       48.70 real        34.48 user        20.91 sys
+         10842013696  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1021303  page reclaims
+                 606  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2482  voluntary context switches
+             2029173  involuntary context switches
+        583311105774  instructions retired
+        226935728194  cycles elapsed
+         17079889920  peak memory footprint

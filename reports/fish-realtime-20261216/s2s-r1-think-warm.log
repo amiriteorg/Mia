@@ -1,0 +1,33 @@
+[load] audio encoder (4-bit) in 0.19s
+[load] language tower (4 shards) in 2.23s | active 13.07 GB
+[audio] loaded 6.36s (16 kHz mono, 101749 samples)
+[load] TTS (/tmp/fish/models/qwen3-tts-customvoice-1.7b-4bit, 24000 Hz) in 1.48s | active 15.38 GB
+Loaded speech tokenizer decoder
+Loaded Qwen3-TTS model (custom_voice)
+We need answer. Need think through but concise. Train leaves 3:15, duration 2h40m. Add: 3:15 + 2h = 5:15, +40m = 5:55. If 24-hour? likely 5:55 PM if 3:15 PM? Ambiguous AM/PM. We can say 5:55 (assuming 3:15 in the afternoon). Need respond naturally.
+</think>
+
+It arrives at 5:55 — assuming 3:15 is in the afternoon.[Qwen3TTS] CustomVoice: speaker 'ryan' → spkId=3061
+[Qwen3TTS] CustomVoice: codec prefix length = 7
+ Two hours and forty minutes later would be 5:55 PM.[s2s] mel 3.0ms | enc 115.1ms | prefill 1351.1ms | TTFT 1471.9ms | TTFA 4001.9ms | 143 tok @ 17.7 tok/s | TTS 5409.4ms (15.44s @ 24000Hz, 2 clauses) | peak 17.32 GB -> /tmp/fish/results/wav/s2s-r1-think-warm.wav
+[Qwen3TTS] CustomVoice: speaker 'ryan' → spkId=3061
+[Qwen3TTS] CustomVoice: codec prefix length = 7
+
+       13.77 real         6.77 user         8.51 sys
+         10956636160  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1014916  page reclaims
+                 618  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                6254  voluntary context switches
+              450543  involuntary context switches
+        142656089102  instructions retired
+         61929848536  cycles elapsed
+         16872419256  peak memory footprint

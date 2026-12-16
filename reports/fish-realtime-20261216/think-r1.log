@@ -1,0 +1,26 @@
+[load] audio encoder (bf16) in 0.15s
+[load] language tower (4 shards) in 1.70s | active 13.97 GB
+[audio] loaded 6.36s (16 kHz mono, 101749 samples)
+We need answer. Need think through. Train leaves 3:15, duration 2h40m. Add: 3:15 + 2h = 5:15, +40min = 5:55. Arrive 5:55 PM? Assuming same day, if 3:15 PM then 5:55 PM. If 24-hour? "three fifteen" likely 3:15. Need respond naturally concise. Mention if using 12-hour clock, arrives at 5:55. Could say 5:55 PM. Let's craft.
+</think>
+
+It arrives at 5:55 — adding two hours to 3:15 gives 5:15, plus 40 minutes makes 5:55.[stats] mel 0.7ms | enc 78.0ms (83 audio tok) | prefill 971.0ms | TTFT 1052.7ms | 173 tok @ 68.2 tok/s | peak 14.27 GB
+
+        5.74 real         2.51 user         4.68 sys
+         11228332032  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              868869  page reclaims
+                 603  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1292  voluntary context switches
+              200351  involuntary context switches
+         59513835739  instructions retired
+         29097825517  cycles elapsed
+         14684728144  peak memory footprint

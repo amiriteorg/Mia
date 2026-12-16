@@ -1,0 +1,23 @@
+[load] audio encoder (bf16) in 0.15s
+[load] language tower (4 shards) in 1.60s | active 13.97 GB
+[audio] loaded 4.91s (16 kHz mono, 78606 samples)
+I can hear the pause, and the last thing you said before pausing was "What was the last thing I said before I paused?"[stats] mel 0.9ms | enc 267.3ms (64 audio tok) | prefill 890.5ms | TTFT 1160.8ms | 28 tok @ 65.5 tok/s | peak 14.26 GB
+
+        3.64 real         0.72 user         3.94 sys
+         11182407680  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              868683  page reclaims
+                 618  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1518  voluntary context switches
+               62690  involuntary context switches
+         31524612025  instructions retired
+         18847615777  cycles elapsed
+         14619896632  peak memory footprint

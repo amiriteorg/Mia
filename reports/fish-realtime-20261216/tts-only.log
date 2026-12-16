@@ -1,0 +1,25 @@
+[load] TTS (/tmp/fish/models/qwen3-tts-customvoice-1.7b-4bit, 24000 Hz) in 0.24s | active 2.31 GB
+[tts-only] first-chunk 144ms | total 1884ms for 5.60s @ 24000Hz (2.97x RT) | active 2.34 GB | peak 2.94 GB
+[tts-only] wrote /tmp/fish/results/wav/tts-only.wav
+Loaded speech tokenizer decoder
+Loaded Qwen3-TTS model (custom_voice)
+[Qwen3TTS] CustomVoice: speaker 'serena' → spkId=3066
+[Qwen3TTS] CustomVoice: codec prefix length = 6
+        2.18 real         1.77 user         1.28 sys
+          2439135232  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              149620  page reclaims
+                 600  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   1  voluntary context switches
+              100877  involuntary context switches
+         32641833659  instructions retired
+         12823562280  cycles elapsed
+          3151645240  peak memory footprint

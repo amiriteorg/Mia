@@ -1,0 +1,10 @@
+{
+  "tts-david": {
+    "text": "The capital of Australia is Canberra.  And honestly, that is one of my favorite pub quiz facts.",
+    "asr_s": 1.8
+  },
+  "s2s-david-q2": {
+    "text": "The Great Barrier Reef is the world's largest coral reef system, stretching about two thousand three hundred kilometers, one thousand four hundred thirty miles along Australia's northeastern coast.  It spans roughly one hundred and sixty two thousand square kilometers, uh sixty two thousand five hundred square miles, though its exact size varies depending on how it's measured.",
+    "asr_s": 0.7
+  }
+}

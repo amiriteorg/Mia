@@ -1,0 +1,26 @@
+[load] audio encoder (bf16) in 0.15s
+[load] language tower (4 shards) in 1.61s | active 13.97 GB
+[audio] loaded 3.41s (16 kHz mono, 54499 samples)
+We need answer. Need compute 17*24=408. Natural concise.
+</think>
+
+You're welcome! Seventeen times twenty-four is four hundred eight.[stats] mel 0.6ms | enc 66.0ms (44 audio tok) | prefill 1334.2ms | TTFT 1402.7ms | 37 tok @ 60.2 tok/s | peak 14.20 GB
+
+        4.08 real         0.86 user         3.92 sys
+         11425234944  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              868768  page reclaims
+                 628  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                3216  voluntary context switches
+               71327  involuntary context switches
+         33229695353  instructions retired
+         19505409313  cycles elapsed
+         14540516080  peak memory footprint

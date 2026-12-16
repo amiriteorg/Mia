@@ -1,0 +1,10 @@
+[load] audio encoder (4-bit) in 0.21s
+[load] language tower (4 shards) in 3.75s | active 13.07 GB
+[load] TTS (/tmp/fish/models/qwen3-tts-customvoice-1.7b-4bit, 24000 Hz) in 1.44s | active 15.38 GB
+[load] SileroVAD (mlx-community/silero-vad) in 0.01s
+[load] SmartTurn (mlx-community/smart-turn-v3) in 0.03s
+
+=== Fish Realtime1-Mini Full-Duplex Speech-to-Speech ===
+Speak naturally — hands-free VAD + SmartTurn + streaming TTS + barge-in active. Press Ctrl-C to quit.
+
+[listening...]

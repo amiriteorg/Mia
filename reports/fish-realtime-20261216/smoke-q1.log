@@ -1,0 +1,23 @@
+[load] audio encoder (bf16) in 0.15s
+[load] language tower (4 shards) in 2.60s | active 13.97 GB
+[audio] loaded 2.05s (16 kHz mono, 32730 samples)
+The capital of Australia is Canberra.[stats] mel 0.6ms | enc 1210.3ms (27 audio tok) | prefill 3631.1ms | TTFT 4843.1ms | 7 tok @ 14.7 tok/s | peak 14.19 GB
+
+        8.31 real         0.47 user         4.11 sys
+         11618729984  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              868986  page reclaims
+                 778  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1685  voluntary context switches
+               83784  involuntary context switches
+         30341383588  instructions retired
+         17659423499  cycles elapsed
+         14491347768  peak memory footprint

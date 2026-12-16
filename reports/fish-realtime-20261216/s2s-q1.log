@@ -1,0 +1,28 @@
+[load] audio encoder (4-bit) in 0.29s
+[load] language tower (4 shards) in 1.44s | active 13.07 GB
+[audio] loaded 2.05s (16 kHz mono, 32730 samples)
+[load] TTS (/tmp/fish/models/qwen3-tts-customvoice-1.7b-4bit, 24000 Hz) in 1.37s | active 15.38 GB
+Loaded speech tokenizer decoder
+Loaded Qwen3-TTS model (custom_voice)
+The capital of Australia is Canberra.[s2s] mel 0.8ms | enc 66.8ms | prefill 1195.3ms | TTFT 1264.0ms | TTFA 2364.6ms | 7 tok @ 2.7 tok/s | TTS 1931.9ms (3.92s @ 24000Hz, 1 clauses) | peak 17.31 GB -> /tmp/fish/results/wav/s2s-q1.wav
+[Qwen3TTS] CustomVoice: speaker 'serena' → spkId=3066
+[Qwen3TTS] CustomVoice: codec prefix length = 7
+
+        6.99 real         1.92 user         5.66 sys
+         11077042176  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1014452  page reclaims
+                 616  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                3291  voluntary context switches
+              116071  involuntary context switches
+         57523063300  instructions retired
+         29805493834  cycles elapsed
+         16802525136  peak memory footprint

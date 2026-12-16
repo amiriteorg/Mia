@@ -1,0 +1,23 @@
+[load] audio encoder (bf16) in 0.15s
+[load] language tower (4 shards) in 1.66s | active 13.97 GB
+[audio] loaded 4.22s (16 kHz mono, 67544 samples)
+The best part is the unified memory architecture, which lets you run models with far more parameters on a single Mac Mini than on a typical PC with a discrete GPU. Because the CPU and GPU share the same high-bandwidth memory pool, you don't have to split your budget between separate graphics cards or worry about VRAM limits.[stats] mel 0.5ms | enc 64.9ms (55 audio tok) | prefill 899.6ms | TTFT 967.1ms | 66 tok @ 68.3 tok/s | peak 14.24 GB
+
+        4.05 real         1.18 user         4.01 sys
+         11353210880  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              868652  page reclaims
+                 618  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2551  voluntary context switches
+              100028  involuntary context switches
+         38212475054  instructions retired
+         21111912594  cycles elapsed
+         14591732536  peak memory footprint

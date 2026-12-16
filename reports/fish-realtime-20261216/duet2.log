@@ -1,0 +1,41 @@
+[load] audio encoder (4-bit) in 0.19s
+[load] language tower (4 shards) in 2.66s | active 13.07 GB
+[load] TTS (/tmp/fish/models/qwen3-tts-customvoice-1.7b-4bit, 24000 Hz) in 1.36s | active 15.38 GB
+
+[Maya] We need to respond as Maya, sarcastic friend Alex, about local AI vs cloud AI on MacBook. Need one or two short punchy sentences, start with emotion cue in brackets. Vary emotion. We just heard? Actually user says "Start a lively, playful debate..." So we are initiating. Need to react with genuine emotion. Let's craft: [mood: excited and laughing] "Local AI on a MacBook? That thing sounds like a dying hamster sneezing into a microphone—cloud AI is still the real star!" But need to be natural. Or maybe more playful
+</think>
+
+[mood: playful and teasing] Oh please, that little MacBook is running your AI like it’s chasing its own tail—cloud AI still has the real brains!
+  (11.52s audio | TTS 4109ms | peak 15.82 GB)
+
+[Alex] We need to respond as Alex, witty, playful cynical cloud engineer teasing Maya. She says: "Oh please, that little MacBook is running your AI like it's chasing its own tail. Cloud AI still has the real brains." So she's mocking the idea that the local MacBook can run AI, saying cloud AI has real brains. We need to fire back with one or two short funny natural spoken sentences, no markdown, no quotes. Start with emotion/delivery cue in brackets, then space and spoken words. Vary emotion naturally based on what just heard. We should be sarcastic/te
+</think>
+
+[mood: sarcastic and amused] Oh, so the cloud’s the brain and my laptop’s just a cute little doggy paddle? Cute, but I’ll take my tail-chasing over your server farm’s electricity bill any day.
+  (12.00s audio | TTS 4112ms | peak 17.32 GB)
+
+[duet] saved 23.82s @ 24000 Hz -> /tmp/fish/results/wav/duet2.wav | peak 17.40 GB
+Loaded speech tokenizer decoder
+Loaded Qwen3-TTS model (custom_voice)
+[Qwen3TTS] CustomVoice: speaker 'serena' → spkId=3066
+[Qwen3TTS] CustomVoice: codec prefix length = 7
+[Qwen3TTS] CustomVoice: speaker 'ryan' → spkId=3061
+[Qwen3TTS] CustomVoice: codec prefix length = 7
+       20.61 real        11.41 user        10.51 sys
+          8872558592  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1015790  page reclaims
+                 648  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                4215  voluntary context switches
+              737076  involuntary context switches
+        216467889209  instructions retired
+         88991711596  cycles elapsed
+         17090555856  peak memory footprint

@@ -1,0 +1,31 @@
+[load] audio encoder (4-bit) in 0.19s
+[load] language tower (4 shards) in 2.27s | active 13.07 GB
+[audio] loaded 6.36s (16 kHz mono, 101749 samples)
+[load] TTS (/tmp/fish/models/qwen3-tts-customvoice-1.7b-4bit, 24000 Hz) in 1.64s | active 15.38 GB
+Loaded speech tokenizer decoder
+Loaded Qwen3-TTS model (custom_voice)
+We need answer. Need think through: 3:15 + 2h40 = 5:55? 3:15 + 2 hours = 5:15, +40 min = 5:55. If 24-hour? 3:15 maybe 3:15 PM? Arrive 5:55 PM. Natural concise.
+</think>
+
+It arrives at 5:55.[s2s] mel 2.7ms | enc 150.1ms | prefill 1379.1ms | TTFT 1534.5ms | TTFA 3768.7ms | 96 tok @ 29.8 tok/s | TTS 1479.8ms (3.04s @ 24000Hz, 1 clauses) | peak 17.31 GB -> /tmp/fish/results/wav/s2s-r1-think.wav
+[Qwen3TTS] CustomVoice: speaker 'ryan' → spkId=3061
+[Qwen3TTS] CustomVoice: codec prefix length = 7
+
+        9.18 real         2.82 user         7.07 sys
+         10008117248  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1014528  page reclaims
+                 611  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2196  voluntary context switches
+              219948  involuntary context switches
+         75334732134  instructions retired
+         38100763190  cycles elapsed
+         16677384120  peak memory footprint

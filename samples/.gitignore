@@ -29,3 +29,6 @@
 
 !amphion-dialogue/
 !amphion-dialogue/*.m4a
+
+!fish-realtime/
+!fish-realtime/*.m4a

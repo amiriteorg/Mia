@@ -1,0 +1,93 @@
+{
+  "duet4": {
+    "text": "Ha local AI I'm a macro.  That's just a fancy way of saying your fan noise is now part of the model's personality.  Cloud AI still has the real brains.  But I'll let you sleep on this lava lamp.  Oh, so my MacBooks fan worrin like a jet engine?  It just personality now.  At least it's got the real brains.  Mine just has a five hundred watt power supply and a dream.  She can keep your love letter.  Haha But will my laptop still running a whole AI on its own.  Well yours is busy crying over a forty mine.  Oh so your drain is just a five hundred W power supply with dilutions of grandeur?  Cute.  But hey, Elise mind's not crying over forty lines of code while I'm out here browning a full speech model on the MacBook that smells like burnt toast.  Oh, so my power supplies?  Delusions of grandier are better than your MacBook's burnt toast aroma?  At least mine doesn't need a fan to keep its personality alive.",
+    "asr_s": 1.6,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 3.84,
+        "text": " Ha local AI I'm a macro."
+      },
+      {
+        "start": 3.84,
+        "end": 10.96,
+        "text": " That's just a fancy way of saying your fan noise is now part of the model's personality."
+      },
+      {
+        "start": 10.96,
+        "end": 14.879999999999999,
+        "text": " Cloud AI still has the real brains."
+      },
+      {
+        "start": 14.879999999999999,
+        "end": 18.32,
+        "text": " But I'll let you sleep on this lava lamp."
+      },
+      {
+        "start": 18.32,
+        "end": 22.4,
+        "text": " Oh, so my MacBooks fan worrin like a jet engine?"
+      },
+      {
+        "start": 22.4,
+        "end": 24.8,
+        "text": " It just personality now."
+      },
+      {
+        "start": 24.8,
+        "end": 27.2,
+        "text": " At least it's got the real brains."
+      },
+      {
+        "start": 27.200000000000003,
+        "end": 33.04,
+        "text": " Mine just has a five hundred watt power supply and a dream."
+      },
+      {
+        "start": 33.120000000000005,
+        "end": 35.12,
+        "text": " She can keep your love letter."
+      },
+      {
+        "start": 35.120000000000005,
+        "end": 40.0,
+        "text": " Haha But will my laptop still running a whole AI on its own."
+      },
+      {
+        "start": 40.0,
+        "end": 43.52,
+        "text": " Well yours is busy crying over a forty mine."
+      },
+      {
+        "start": 43.519999999999996,
+        "end": 54.800000000000004,
+        "text": " Oh so your drain is just a five hundred W power supply with dilutions of grandeur?"
+      },
+      {
+        "start": 54.8,
+        "end": 56.0,
+        "text": " Cute."
+      },
+      {
+        "start": 56.0,
+        "end": 71.03999999999999,
+        "text": " But hey, Elise mind's not crying over forty lines of code while I'm out here browning a full speech model on the MacBook that smells like burnt toast."
+      },
+      {
+        "start": 71.03999999999999,
+        "end": 73.83999999999999,
+        "text": " Oh, so my power supplies?"
+      },
+      {
+        "start": 73.84,
+        "end": 78.88,
+        "text": " Delusions of grandier are better than your MacBook's burnt toast aroma?"
+      },
+      {
+        "start": 79.28,
+        "end": 83.2,
+        "text": " At least mine doesn't need a fan to keep its personality alive."
+      }
+    ]
+  }
+}

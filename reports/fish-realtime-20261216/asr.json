@@ -1,0 +1,66 @@
+{
+  "duet2": {
+    "text": "Oh please, that little MacBook is running your AI like it's chasing its own tail.  Cloud AI still has the real brains.  Oh so cloud's the brain and my laptop's is the cute little doggy paddle?  Cute.  But I'll take my tail chasing over your server farm's electricity bill any day.",
+    "asr_s": 1.7,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 8.08,
+        "text": " Oh please, that little MacBook is running your AI like it's chasing its own tail."
+      },
+      {
+        "start": 8.08,
+        "end": 11.92,
+        "text": " Cloud AI still has the real brains."
+      },
+      {
+        "start": 11.92,
+        "end": 18.080000000000002,
+        "text": " Oh so cloud's the brain and my laptop's is the cute little doggy paddle?"
+      },
+      {
+        "start": 18.080000000000002,
+        "end": 18.880000000000003,
+        "text": " Cute."
+      },
+      {
+        "start": 18.88,
+        "end": 23.759999999999998,
+        "text": " But I'll take my tail chasing over your server farm's electricity bill any day."
+      }
+    ]
+  },
+  "s2s-q1": {
+    "text": "The capital of Australia is Compari.",
+    "asr_s": 0.1,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 3.84,
+        "text": " The capital of Australia is Compari."
+      }
+    ]
+  },
+  "s2s-r1-think": {
+    "text": "It arrives at five fifty-five.",
+    "asr_s": 0.1,
+    "segments": [
+      {
+        "start": 0.16,
+        "end": 3.04,
+        "text": " It arrives at five fifty-five."
+      }
+    ]
+  },
+  "tts-only": {
+    "text": "Hello, this is Kul Three T T S speaking locally on Mac Mini.",
+    "asr_s": 0.1,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 5.6000000000000005,
+        "text": " Hello, this is Kul Three T T S speaking locally on Mac Mini."
+      }
+    ]
+  }
+}

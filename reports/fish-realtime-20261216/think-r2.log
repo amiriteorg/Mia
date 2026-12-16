@@ -1,0 +1,27 @@
+[load] audio encoder (bf16) in 0.15s
+[load] language tower (4 shards) in 1.69s | active 13.97 GB
+[audio] loaded 7.00s (16 kHz mono, 112080 samples)
+We need answer. Need solve. Let's parse: "My sister has three more apples than me, and together we have eleven. How many apples does each of us have? Work it out." Need respond naturally concise. Solve: let my apples = x, sister = x+3. Together 2x+3=11 => 2x=8 => x=4, sister 7. So I have 4, sister has 7. Need maybe mention.
+</think>
+
+You have 4 apples, and your sister has 7.  
+Together that’s 11, and she has 3 more than you.[stats] mel 0.8ms | enc 76.7ms (91 audio tok) | prefill 827.5ms | TTFT 908.1ms | 131 tok @ 68.0 tok/s | peak 14.29 GB
+
+        4.98 real         1.99 user         4.27 sys
+         11128356864  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              868901  page reclaims
+                 636  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1642  voluntary context switches
+              159175  involuntary context switches
+         50949426773  instructions retired
+         25630836889  cycles elapsed
+         14714760016  peak memory footprint
