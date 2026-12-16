@@ -4,13 +4,29 @@
     .venv/bin/python studio/fish/build_show.py studio/fish/deepthink-with-david.json \
         --out /tmp/deepthink-raw.wav --work /tmp/deepthink-work
 
-Each turn is synthesized in the speaker's Waveform clone (Qwen3-TTS 1.7B Base
-8-bit, ICL mode with the Amphion references).  Turns from the "Inner" speaker
-use Andrew's reference with a dark, low-passed, roomy "inside the head" effect.
-Turns can trigger a synthesized game-show buzzer or ding after the line.
+Each turn is synthesized with Qwen3-TTS 1.7B Base 8-bit (ICL mode).  Per-turn
+optional fields:
 
-Per-turn raw takes are cached in --work/raw keyed by speaker + text + seed, so
-iterating on the mix or one bad line does not re-render the whole show.
+    speaker     Marques | Andrew | David | Inner
+    text        spoken text
+    ref         amphion (default) | refa | refb   -- which host reference to clone
+    seed        sampling seed (default: --seed + turn index * 7)
+    tone        neutral | bright | warm | deadpan | soft
+    gain_db     per-line level offset in dB
+    dyn         short-term dynamics expander (1.0 = off, default 1.12 for voices)
+    sfx_after   buzzer | ding
+    sfx_delay   seconds after line end before SFX (default 0.04)
+    gap_before  overlap timeline: seconds from the previous event to this line;
+                negative values start this line during the previous tail
+    pause_after legacy timeline: pause after this line / its SFX
+
+Turns from "Inner" use Andrew's reference with a dark, low-passed, roomy
+"inside the head" effect.  With `"timeline": "overlap"` at the top of the
+script, turns are placed at exact times (including overlaps); otherwise the
+original sequential `pause_after` timeline is used.
+
+Per-turn raw takes are cached in --work/raw keyed by voice + ref + seed + text,
+so iterating on the acting, mix or one bad line does not re-render the show.
 """
 from __future__ import annotations
 
@@ -29,17 +45,18 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 AMPHION = ROOT / "studio" / "amphion"
 SR = 24000
-VOICES = {
-    "Marques": "marques_ref",
-    "Andrew": "andrew_ref",
-    "David": "david_ref",
-    "Inner": "andrew_ref",  # Andrew narrates the inside of David's head
+VOICE_BASE = {
+    "Marques": "marques",
+    "Andrew": "andrew",
+    "David": "david",
+    "Inner": "andrew",  # Andrew narrates the inside of David's head
 }
 INNER_SPEAKERS = {"Inner"}
+TONE_CHOICES = {"neutral", "bright", "warm", "deadpan", "soft"}
 
 
 # --------------------------------------------------------------------------- #
-# helpers
+# text / trimming helpers
 # --------------------------------------------------------------------------- #
 def clean_for_tts(text: str) -> str:
     text = text.replace("**", "").replace("`", "")
@@ -50,10 +67,11 @@ def clean_for_tts(text: str) -> str:
 def trim_audio(y: np.ndarray, sr: int) -> np.ndarray:
     """Trim silence and stray leading clicks, keeping short margins.
 
-    TTS takes sometimes start with a 20-30 ms click followed by a pause before
-    the first word.  Start at the first sustained speech (3 active 10 ms
-    frames out of 4), then step back over any immediately preceding active
-    frames so soft initial consonants survive.
+    TTS takes sometimes start with a 20-30 ms click or low-level pre-noise
+    followed by a pause before the first word.  Start at the first sustained
+    strong speech (two consecutive 10 ms frames above 25% of normal speech
+    RMS), then step back over immediately preceding low-gate frames so soft
+    initial consonants survive while stray leading sounds are dropped.
     """
     y = np.asarray(y, dtype=np.float32).reshape(-1)
     if y.size == 0:
@@ -66,10 +84,6 @@ def trim_audio(y: np.ndarray, sr: int) -> np.ndarray:
     active_ref = float(np.percentile(rms, 90))
     low_gate = max(1e-4, 0.04 * active_ref)
     active_low = rms > low_gate
-    # Find where speech really starts: two consecutive strong frames (>25% of
-    # normal speech RMS).  Then step back over immediately preceding low-gate
-    # frames so soft initial consonants stay, while leading clicks/breath
-    # separated from speech by silence are dropped.
     onset = None
     for i in range(frames - 1):
         if rms[i] > 0.25 * active_ref and rms[i + 1] > 0.25 * active_ref:
@@ -110,8 +124,58 @@ def to_stereo(mono: np.ndarray) -> np.ndarray:
 
 
 # --------------------------------------------------------------------------- #
-# "inside David's head" voice treatment
+# performance treatment: dynamics, tone, inner voice, SFX, music
 # --------------------------------------------------------------------------- #
+def expand(y: np.ndarray, amount: float, sr: int = SR, smooth: float = 0.04) -> np.ndarray:
+    """Widen the short-term level span inside a line, without a compressor.
+
+    Measures a 20 ms RMS envelope in dB, scales its distance from the line's
+    own median by `amount`, smooths the gain curve and applies it, so stressed
+    syllables lean and the rest drop while the waveform/timbre is untouched.
+    """
+    if amount <= 0:
+        return y
+    hop = max(1, int(0.02 * sr))
+    n = len(y) // hop
+    if n < 4:
+        return y
+    rms = np.sqrt((y[: n * hop].reshape(-1, hop) ** 2).mean(1) + 1e-12)
+    lvl = 20.0 * np.log10(np.maximum(rms, 1e-7))
+    med = float(np.median(lvl[lvl > lvl.max() - 30.0]))
+    want = med + (lvl - med) * amount
+    gain = 10.0 ** ((want - lvl) / 20.0)
+    gain = np.clip(gain, 0.35, 2.5)
+    k = max(1, int(smooth * sr / hop))
+    gain = np.convolve(gain, np.ones(k) / k, mode="same")
+    curve = np.repeat(gain, hop)[: len(y)]
+    if len(curve) < len(y):
+        curve = np.pad(curve, (0, len(y) - len(curve)), mode="edge")
+    return (y * curve.astype(np.float32)).astype(np.float32)
+
+
+def _band(y: np.ndarray, lo: float, hi: float, sr: int = SR, order: int = 2) -> np.ndarray:
+    from scipy.signal import butter, sosfilt
+
+    nyq = sr / 2.0
+    lo = max(20.0, lo)
+    hi = min(nyq * 0.96, hi)
+    sos = butter(order, [lo / nyq, hi / nyq], btype="bandpass", output="sos")
+    return sosfilt(sos, y).astype(np.float32)
+
+
+def apply_tone(mono: np.ndarray, tone: str, sr: int = SR) -> np.ndarray:
+    """Subtle spectral colour, not an effect: bright / warm / deadpan / soft."""
+    if tone == "bright":
+        return (mono + 0.24 * _band(mono, 2500, 6500, sr) - 0.08 * _band(mono, 50, 110, sr)).astype(np.float32)
+    if tone == "warm":
+        return (mono + 0.20 * _band(mono, 80, 180, sr) - 0.11 * _band(mono, 2300, 4800, sr)).astype(np.float32)
+    if tone == "deadpan":
+        return (mono - 0.13 * _band(mono, 2500, 6000, sr)).astype(np.float32)
+    if tone == "soft":
+        return (mono - 0.08 * _band(mono, 2500, 5500, sr)).astype(np.float32)
+    return mono
+
+
 def inner_fx(mono: np.ndarray, sr: int, seed: int = 7) -> np.ndarray:
     """Darken Andrew's voice and put it in a small, soft, wide room."""
     from scipy.signal import butter, fftconvolve, sosfilt
@@ -132,26 +196,21 @@ def inner_fx(mono: np.ndarray, sr: int, seed: int = 7) -> np.ndarray:
         irs.append(noise)
 
     wet = [fftconvolve(dry, ir).astype(np.float32) for ir in irs]
-    # tiny Haas offset keeps the inner voice close, while the reverb opens it up
     delay = int(0.012 * sr)
     n = max(len(dry), delay + max(len(w) for w in wet))
     out = np.zeros((n, 2), dtype=np.float32)
     out[: len(dry)] += dry[:, None]
     for ch, w in enumerate(wet):
         out[delay : delay + len(w), ch] += 0.17 * w
-    # soften the very top end once more for an "in the head" feel
     sos_lp = butter(2, 6200.0, btype="lowpass", fs=sr, output="sos")
     out = sosfilt(sos_lp, out, axis=0).astype(np.float32)
     return out
 
 
-# --------------------------------------------------------------------------- #
-# synthesized SFX and music bed
-# --------------------------------------------------------------------------- #
 def make_buzzer(sr: int) -> np.ndarray:
     from scipy.signal import butter, sosfilt
 
-    dur = 0.46
+    dur = 0.42
     t = np.arange(int(dur * sr)) / sr
     saw = lambda f: 2.0 * ((t * f) % 1.0) - 1.0
     wave = 0.55 * saw(123.0) + 0.45 * saw(131.0) + 0.35 * np.sin(2 * np.pi * 246.0 * t)
@@ -162,21 +221,21 @@ def make_buzzer(sr: int) -> np.ndarray:
     env[:a] = np.linspace(0, 1, a)
     env[-r:] = np.linspace(1, 0, r)
     wave = wave * env
-    wave = wave / (np.max(np.abs(wave)) + 1e-9) * 0.34
+    wave = wave / (np.max(np.abs(wave)) + 1e-9) * 0.27
     return to_stereo(wave)
 
 
 def make_ding(sr: int) -> np.ndarray:
-    dur = 0.95
+    dur = 0.72
     t = np.arange(int(dur * sr)) / sr
-    partials = [(1046.5, 1.0, 0.30), (1568.0, 0.55, 0.22), (2093.0, 0.32, 0.16), (3136.0, 0.16, 0.10)]
+    partials = [(1046.5, 1.0, 0.26), (1568.0, 0.55, 0.19), (2093.0, 0.32, 0.14), (3136.0, 0.16, 0.09)]
     wave = np.zeros_like(t)
     for f, amp, tau in partials:
         wave += amp * np.sin(2 * np.pi * f * t) * np.exp(-t / tau)
     a = int(0.003 * sr)
     wave[:a] *= np.linspace(0, 1, a)
     wave[-int(0.08 * sr):] *= np.linspace(1, 0, int(0.08 * sr))
-    wave = wave / (np.max(np.abs(wave)) + 1e-9) * 0.32
+    wave = wave / (np.max(np.abs(wave)) + 1e-9) * 0.22
     return to_stereo(wave.astype(np.float32))
 
 
@@ -188,19 +247,18 @@ def _pad_note(freq: float, n: int, sr: int, rng: np.random.Generator, pan: float
         wave += np.sin(2 * np.pi * f * t + phase)
         wave += 0.22 * np.sin(2 * np.pi * 2 * f * t + 0.4 + phase)
         wave += 0.07 * np.sin(2 * np.pi * 3 * f * t + 1.1 + phase)
-    # slow, gentle swell
     wave *= 1.0 + 0.07 * np.sin(2 * np.pi * 0.35 * t + rng.uniform(0, 6.28))
     left = math.sqrt((1.0 - pan) * 0.5)
     right = math.sqrt((1.0 + pan) * 0.5)
     return np.stack([wave * left, wave * right], axis=1).astype(np.float32)
 
 
-def make_pad(chords: list[tuple[list[float], float]], sr: int, seed: int, xfade: float = 0.28, peak: float = 0.16) -> np.ndarray:
+def make_pad(chords: list[tuple[list[float], float]], sr: int, seed: int, xfade: float = 0.28, peak: float = 0.12) -> np.ndarray:
     """Warm stereo pad moving through chords with crossfades."""
     rng = np.random.default_rng(seed)
     pieces = []
     pans = [-0.28, 0.22, -0.12, 0.3, -0.2, 0.14, 0.0]
-    for ci, (freqs, dur) in enumerate(chords):
+    for freqs, dur in chords:
         n = int(dur * sr)
         chord = np.zeros((n, 2), dtype=np.float32)
         for k, f in enumerate(freqs):
@@ -217,14 +275,12 @@ def make_pad(chords: list[tuple[list[float], float]], sr: int, seed: int, xfade:
             pos = n
         else:
             start = pos - xf
-            # fade in the next chord over the previous tail
             ramp = np.linspace(0.0, 1.0, xf, dtype=np.float32)[:, None]
             out[start:pos] *= (1.0 - ramp)
             end = min(total, start + n)
             m = end - start
             out[start:end] += chord[:m] * np.linspace(0.0, 1.0, m, dtype=np.float32)[:, None]
             pos = end
-    # global attack / release and level
     a = int(0.28 * sr)
     r = int(0.75 * sr)
     out[:a] *= np.linspace(0.0, 1.0, a, dtype=np.float32)[:, None]
@@ -237,17 +293,17 @@ def make_music_bed(sr: int) -> tuple[np.ndarray, np.ndarray]:
     """Intro and outro sting in C / F major."""
     c_maj9 = [130.81, 261.63, 329.63, 392.00, 493.88, 587.33]
     f_maj9 = [174.61, 220.00, 261.63, 329.63, 392.00, 523.25]
-    intro = make_pad([(c_maj9, 0.95), (f_maj9, 0.95)], sr, seed=11, peak=0.15)
-    outro = make_pad([(f_maj9, 1.05), (c_maj9, 1.65)], sr, seed=12, peak=0.16)
-    # little bell motif over the intro and resolve at the end
-    def bell(freq, dur=1.0, amp=0.09):
+    intro = make_pad([(c_maj9, 0.95), (f_maj9, 0.95)], sr, seed=11, peak=0.12)
+    outro = make_pad([(f_maj9, 1.05), (c_maj9, 1.65)], sr, seed=12, peak=0.13)
+
+    def bell(freq: float, dur: float = 1.0, amp: float = 0.065) -> np.ndarray:
         t = np.arange(int(dur * sr)) / sr
         w = (np.sin(2 * np.pi * freq * t) + 0.25 * np.sin(2 * np.pi * 2 * freq * t)) * np.exp(-t / 0.28)
         w[: int(0.004 * sr)] *= np.linspace(0, 1, int(0.004 * sr))
         w /= np.max(np.abs(w)) + 1e-9
         return to_stereo(w.astype(np.float32) * amp)
 
-    intro_full = np.concatenate([intro, np.zeros((int(0.45 * sr), 2), dtype=np.float32)], axis=0)
+    intro_full = np.concatenate([intro, np.zeros((int(0.35 * sr), 2), dtype=np.float32)], axis=0)
     for t0, f in [(0.08, 783.99), (0.46, 1046.5), (0.84, 1318.5)]:
         b = bell(f)
         s = int(t0 * sr)
@@ -261,14 +317,18 @@ def make_music_bed(sr: int) -> tuple[np.ndarray, np.ndarray]:
 
 
 # --------------------------------------------------------------------------- #
-# TTS rendering
+# TTS
 # --------------------------------------------------------------------------- #
-def render_turn(model, turn: dict, ref: tuple[str, str], seed: int) -> np.ndarray:
+def render_take(model, text: str, ref: tuple[str, str], seed: int) -> np.ndarray:
     import mlx.core as mx
 
     mx.random.seed(seed)
-    text = clean_for_tts(turn["text"])
+    words = len(text.split())
+    # Long reference clips can occasionally send ICL sampling into a loop.
+    # A normal take is 2-5 words/s; stop anything wildly longer than that.
+    cap_s = max(12.0, words * 1.2 + 6.0)
     chunks = []
+    total_s = 0.0
     for res in model.generate(
         text=text,
         ref_audio=ref[0],
@@ -279,17 +339,32 @@ def render_turn(model, turn: dict, ref: tuple[str, str], seed: int) -> np.ndarra
         top_p=0.9,
         repetition_penalty=1.5,
     ):
-        chunks.append(np.asarray(res.audio, dtype=np.float32).reshape(-1))
+        chunk = np.asarray(res.audio, dtype=np.float32).reshape(-1)
+        total_s += len(chunk) / SR
+        if total_s > cap_s:
+            raise RuntimeError(
+                f"TTS take ran past {cap_s:.0f}s for {words} words (ref={ref[0]}); "
+                "likely an ICL loop - change seed or use a shorter reference"
+            )
+        chunks.append(chunk)
     if not chunks:
-        raise RuntimeError(f"TTS returned no audio for turn: {text[:60]}")
+        raise RuntimeError(f"TTS returned no audio for: {text[:60]}")
     return trim_audio(np.concatenate(chunks), SR)
 
 
-def append_silence(out: np.ndarray, seconds: float, sr: int) -> np.ndarray:
-    n = int(round(seconds * sr))
-    if n <= 0:
-        return out
-    return np.concatenate([out, np.zeros((n, 2), dtype=np.float32)], axis=0)
+def resolve_ref(speaker: str, refname: str, refs_dir: str | None) -> tuple[str, str]:
+    voice = VOICE_BASE[speaker]
+    if refname == "amphion":
+        base = pathlib.Path(refs_dir) if refs_dir else AMPHION
+        wav, txt = base / f"{voice}_ref.wav", base / f"{voice}_ref.txt"
+    elif refname in ("refa", "refb"):
+        base = ROOT / "data" / "refs" / voice
+        wav, txt = base / f"{refname}.wav", base / f"{refname}.txt"
+    else:
+        raise SystemExit(f"unknown ref {refname!r} for {speaker} (use amphion, refa or refb)")
+    if not wav.exists() or not txt.exists():
+        raise SystemExit(f"missing reference {wav} / {txt}")
+    return str(wav), txt.read_text().strip()
 
 
 def main() -> int:
@@ -298,21 +373,29 @@ def main() -> int:
     ap.add_argument("--out", required=True, help="raw stereo WAV output (24 kHz)")
     ap.add_argument("--work", default=None, help="working dir for cached takes, processed clips and timeline.json")
     ap.add_argument("--model", default=str(pathlib.Path.home() / ".cache/amphion-david/models/qwen3-tts-base-1.7b-8bit"))
-    ap.add_argument("--refs-dir", default=str(AMPHION), help="directory holding <voice>_ref.wav/.txt")
+    ap.add_argument("--refs-dir", default=None, help="directory holding the Amphion <voice>_ref.wav/.txt files")
     ap.add_argument("--seed", type=int, default=17)
     ap.add_argument("--no-music", action="store_true")
     args = ap.parse_args()
 
     script_path = pathlib.Path(args.script).resolve()
     show = json.loads(script_path.read_text())
-    turns = show.get("turns", show if isinstance(show, list) else [])
+    if not isinstance(show, dict) or "turns" not in show:
+        raise SystemExit("script must be a JSON object with a 'turns' list")
+    turns = show["turns"]
     if not turns:
         raise SystemExit("script has no turns")
+    overlap_mode = show.get("timeline") == "overlap"
     for i, t in enumerate(turns):
-        if t["speaker"] not in VOICES:
-            raise SystemExit(f"turn {i}: unknown speaker {t['speaker']!r}")
+        if t.get("speaker") not in VOICE_BASE:
+            raise SystemExit(f"turn {i}: unknown speaker {t.get('speaker')!r}")
         if not str(t.get("text", "")).strip():
             raise SystemExit(f"turn {i}: empty text")
+        tone = t.get("tone", "neutral")
+        if tone not in TONE_CHOICES:
+            raise SystemExit(f"turn {i}: unknown tone {tone!r}")
+        if t.get("sfx_after") not in (None, "buzzer", "ding"):
+            raise SystemExit(f"turn {i}: unknown sfx {t.get('sfx_after')!r}")
 
     work = pathlib.Path(args.work) if args.work else None
     raw_dir = work / "raw" if work else None
@@ -321,25 +404,31 @@ def main() -> int:
         if d:
             d.mkdir(parents=True, exist_ok=True)
 
-    refs_dir = pathlib.Path(args.refs_dir)
-    refs = {}
-    for spk, base in VOICES.items():
-        audio = refs_dir / f"{base}.wav"
-        text = (refs_dir / f"{base}.txt").read_text().strip()
-        if not audio.exists():
-            raise SystemExit(f"missing reference clip {audio}")
-        refs[spk] = (str(audio), text)
+    # Resolve only the references actually requested.
+    ref_cache: dict[tuple[str, str], tuple[str, str]] = {}
+    turn_ref_names = []
+    for i, t in enumerate(turns):
+        refname = t.get("ref", "amphion")
+        turn_ref_names.append(refname)
+        key = (t["speaker"], refname)
+        if key not in ref_cache:
+            ref_cache[key] = resolve_ref(t["speaker"], refname, args.refs_dir)
 
-    # figure out which turns need the TTS model
-    todo = []
-    cache_paths = {}
-    for i, turn in enumerate(turns):
-        seed = int(turn.get("seed", args.seed + i * 7))
-        key = hashlib.sha1(f"{turn['speaker']}|{seed}|{clean_for_tts(turn['text'])}".encode()).hexdigest()[:10]
-        path = raw_dir / f"{i:02d}-{turn['speaker']}-{seed}-{key}.wav" if raw_dir else None
+    # Cache paths + missing takes.
+    seeds, texts, cache_paths, todo = [], [], {}, []
+    for i, t in enumerate(turns):
+        spk = t["speaker"]
+        refname = turn_ref_names[i]
+        seed = int(t.get("seed", args.seed + i * 7))
+        text = clean_for_tts(t["text"])
+        key = hashlib.sha1(f"{spk}|{refname}|{seed}|{text}".encode()).hexdigest()[:10]
+        path = raw_dir / f"{i:02d}-{spk}-{refname}-{seed}-{key}.wav" if raw_dir else None
+        seeds.append(seed)
+        texts.append(text)
         cache_paths[i] = path
         if path is None or not path.exists():
             todo.append(i)
+
     model = None
     if todo:
         print(f"loading {args.model} for {len(todo)} takes ...", flush=True)
@@ -349,89 +438,133 @@ def main() -> int:
         model = load_model(args.model)
         print(f"loaded in {time.perf_counter() - t0:.1f}s", flush=True)
 
-    timeline = []
-    cursor = 0.0
-    intro, outro = (None, None) if args.no_music else make_music_bed(SR)
-    out = np.zeros((0, 2), dtype=np.float32)
-    if intro is not None:
-        out = np.concatenate([out, intro], axis=0)
-        cursor = len(out) / SR
-    else:
-        out = append_silence(out, 0.35, SR)
-        cursor = len(out) / SR
-
-    sfx_bank = {"buzzer": make_buzzer(SR), "ding": make_ding(SR)}
-    for i, turn in enumerate(turns):
-        spk = turn["speaker"]
-        seed = int(turn.get("seed", args.seed + i * 7))
-        text = clean_for_tts(turn["text"])
+    # Render/load raw takes, then apply acting treatment (tone, dynamics, gain).
+    clips: list[np.ndarray] = []
+    meta: list[dict] = []
+    for i, t in enumerate(turns):
+        spk = t["speaker"]
+        refname = turn_ref_names[i]
+        seed = seeds[i]
         raw_path = cache_paths[i]
+        gen_s = None
         if raw_path is not None and raw_path.exists():
             mono, sr_read = sf.read(raw_path, dtype="float32")
             if sr_read != SR:
                 raise SystemExit(f"{raw_path}: sample rate {sr_read} != {SR}")
-            cached = True
+            label = "cached"
         else:
             if model is None:
-                raise SystemExit(f"internal error: cache miss for turn {i} after TTS load check")
+                raise SystemExit(f"internal error: cache miss for turn {i} after TTS load")
             t1 = time.perf_counter()
-            mono = render_turn(model, turn, refs[spk], seed)
+            mono = render_take(model, texts[i], ref_cache[(spk, refname)], seed)
             gen_s = time.perf_counter() - t1
             if raw_path is not None:
                 sf.write(raw_path, mono, SR, subtype="PCM_16")
-            cached = False
+            label = f"gen {gen_s:4.1f}s"
         mono = np.asarray(mono, dtype=np.float32).reshape(-1)
+        default_dyn = 1.0 if spk in INNER_SPEAKERS else 1.12
+        dyn = float(t.get("dyn", default_dyn))
+        tone = t.get("tone", "neutral")
+        gain_db = float(t.get("gain_db", 0.0))
         if spk in INNER_SPEAKERS:
             clip = inner_fx(mono, SR, seed=seed + 1000)
         else:
-            clip = to_stereo(mono)
+            y = expand(mono, dyn, SR) if dyn > 0 else mono
+            y = apply_tone(y, tone, SR)
+            clip = to_stereo(y)
         clip = fade(clip, SR, ms_in=6, ms_out=16)
+        if abs(gain_db) > 1e-6:
+            clip = (clip * np.float32(10.0 ** (gain_db / 20.0))).astype(np.float32)
+        clips.append(clip)
         if clip_dir is not None:
             sf.write(clip_dir / f"{i:02d}-{spk}.wav", clip, SR, subtype="PCM_16")
-        start_s = cursor
-        out = np.concatenate([out, clip], axis=0)
-        cursor = len(out) / SR
-        entry = {
-            "turn": i,
-            "speaker": spk,
-            "style": "inner" if spk in INNER_SPEAKERS else "voice",
-            "text": turn["text"],
-            "start": round(start_s, 3),
-            "end": round(cursor, 3),
-            "audio_s": round(len(clip) / SR, 3),
-            "seed": seed,
-            "cached": cached,
-            "words": len(text.split()),
-        }
-        gap = float(turn.get("pause_after", 0.14))
-        sfx_name = turn.get("sfx_after")
-        if sfx_name:
-            if sfx_name not in sfx_bank:
-                raise SystemExit(f"turn {i}: unknown sfx {sfx_name!r}")
-            sfx = sfx_bank[sfx_name]
-            out = append_silence(out, 0.10, SR)
-            sfx_start = len(out) / SR
-            out = np.concatenate([out, sfx], axis=0)
-            entry["sfx_after"] = sfx_name
-            entry["sfx_start"] = round(sfx_start, 3)
-            entry["sfx_end"] = round(len(out) / SR, 3)
-            remaining = max(0.0, gap - 0.10 - len(sfx) / SR)
-            out = append_silence(out, remaining, SR)
-        else:
-            out = append_silence(out, gap, SR)
-        cursor = len(out) / SR
-        timeline.append(entry)
-        if not cached:
-            print(f"  {i:02d} {spk:8} {len(clip)/SR:5.2f}s  gen {gen_s:4.1f}s  {text[:58]}", flush=True)
-        else:
-            print(f"  {i:02d} {spk:8} {len(clip)/SR:5.2f}s  cached        {text[:58]}", flush=True)
+        meta.append({
+            "turn": i, "speaker": spk, "text": t["text"], "ref": refname, "tone": tone,
+            "gain_db": round(gain_db, 2), "dyn": round(dyn, 2), "seed": seed,
+            "words": len(texts[i].split()), "audio_s": round(len(clip) / SR, 3),
+        })
+        if gen_s is not None:
+            print(f"  {i:02d} {spk:7} {refname:7} {len(clip)/SR:5.2f}s  {label}  {texts[i][:52]}", flush=True)
 
-    if outro is not None:
-        out = np.concatenate([out, outro], axis=0)
+    intro, outro = (None, None) if args.no_music else make_music_bed(SR)
+    bank = {"buzzer": make_buzzer(SR), "ding": make_ding(SR)}
+    timeline: list[dict] = []
+
+    if overlap_mode:
+        # Absolute placement: gaps are from the previous event (line end, or
+        # its SFX end if one fired).  Negative gap_before overlaps the tail of
+        # the previous event's line or SFX.
+        placements: list[tuple[float, np.ndarray, list[dict]]] = []
+        if intro is not None:
+            placements.append((0.0, intro, [{"kind": "intro", "start": 0.0, "end": len(intro) / SR}]))
+            prev_anchor = len(intro) / SR
+        else:
+            prev_anchor = 0.25
+        for i, (t, clip, m) in enumerate(zip(turns, clips, meta)):
+            gap_before = float(t.get("gap_before", 0.30 if i == 0 else 0.14))
+            start = prev_anchor + gap_before
+            if start < 0:
+                raise SystemExit(f"turn {i}: negative start time ({start:.3f}s); check gap_before")
+            end = start + len(clip) / SR
+            placements.append((start, clip, []))
+            entry = dict(m)
+            entry.update({"start": round(start, 3), "end": round(end, 3), "gap_before": round(gap_before, 3)})
+            sfx_name = t.get("sfx_after")
+            anchor = end
+            if sfx_name:
+                sfx = bank[sfx_name]
+                delay = float(t.get("sfx_delay", 0.04))
+                sfx_start = end + delay
+                sfx_end = sfx_start + len(sfx) / SR
+                placements.append((sfx_start, sfx, []))
+                entry.update({"sfx_after": sfx_name, "sfx_start": round(sfx_start, 3), "sfx_end": round(sfx_end, 3)})
+                anchor = sfx_end
+            prev_anchor = anchor
+            timeline.append(entry)
+        last_event = prev_anchor
+        outro_start = last_event + float(show.get("outro_gap", 0.40))
+        if outro is not None:
+            placements.append((outro_start, outro, [{"kind": "outro", "start": round(outro_start, 3), "end": round(outro_start + len(outro) / SR, 3)}]))
+        total_s = max(start + len(buf) / SR for start, buf, _ in placements)
+        out = np.zeros((int(math.ceil(total_s * SR)) + 8, 2), dtype=np.float32)
+        for start, buf, _ in placements:
+            s = int(round(start * SR))
+            out[s : s + len(buf)] += buf
     else:
-        out = append_silence(out, 0.8, SR)
+        out = np.zeros((0, 2), dtype=np.float32)
+        if intro is not None:
+            out = np.concatenate([out, intro], axis=0)
+        else:
+            out = np.concatenate([out, np.zeros((int(0.35 * SR), 2), dtype=np.float32)], axis=0)
+        for i, (t, clip, m) in enumerate(zip(turns, clips, meta)):
+            start = len(out) / SR
+            out = np.concatenate([out, clip], axis=0)
+            end = len(out) / SR
+            entry = dict(m)
+            entry.update({"start": round(start, 3), "end": round(end, 3)})
+            gap = float(t.get("pause_after", 0.14))
+            sfx_name = t.get("sfx_after")
+            if sfx_name:
+                sfx = bank[sfx_name]
+                pre = 0.10
+                out = np.concatenate([out, np.zeros((int(round(pre * SR)), 2), dtype=np.float32)], axis=0)
+                sfx_start = len(out) / SR
+                out = np.concatenate([out, sfx], axis=0)
+                entry.update({"sfx_after": sfx_name, "sfx_start": round(sfx_start, 3), "sfx_end": round(len(out) / SR, 3)})
+                remaining = max(0.0, gap - pre - len(sfx) / SR)
+                n = int(round(remaining * SR))
+                if n > 0:
+                    out = np.concatenate([out, np.zeros((n, 2), dtype=np.float32)], axis=0)
+            else:
+                n = int(round(gap * SR))
+                if n > 0:
+                    out = np.concatenate([out, np.zeros((n, 2), dtype=np.float32)], axis=0)
+            timeline.append(entry)
+        if outro is not None:
+            out = np.concatenate([out, outro], axis=0)
+        else:
+            out = np.concatenate([out, np.zeros((int(0.8 * SR), 2), dtype=np.float32)], axis=0)
 
-    # master headroom (the final loudnorm pass sets the delivery level)
     out = fade(out, SR, ms_in=20, ms_out=30)
     peak = float(np.max(np.abs(out)))
     if peak > 0.97:
@@ -447,6 +580,7 @@ def main() -> int:
             "title": show.get("title", ""),
             "script": str(script_path),
             "model": args.model,
+            "timeline": "overlap" if overlap_mode else "sequential",
             "duration_s": round(dur, 3),
             "words": total_words,
             "turns": timeline,

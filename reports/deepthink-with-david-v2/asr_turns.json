@@ -1,0 +1,524 @@
+{
+  "0": {
+    "speaker": "Marques",
+    "ref": "amphion",
+    "tone": "neutral",
+    "gold": "Okay, so—new experiment. Same brain, same ears, same voice. Two gears.",
+    "heard": "Okay, so new experiment, same brain, same ears, same voice, two gears.",
+    "word_sim": 1.0,
+    "audio_s": 3.91
+  },
+  "1": {
+    "speaker": "David",
+    "ref": "amphion",
+    "tone": "soft",
+    "gold": "Fast and careful.",
+    "heard": "fast and careful.",
+    "word_sim": 1.0,
+    "audio_s": 1.5
+  },
+  "2": {
+    "speaker": "Marques",
+    "ref": "amphion",
+    "tone": "neutral",
+    "gold": "Fast and careful. Fast doesn't think.",
+    "heard": "fast and careful, fast doesn't think",
+    "word_sim": 1.0,
+    "audio_s": 1.75
+  },
+  "3": {
+    "speaker": "Andrew",
+    "ref": "refb",
+    "tone": "deadpan",
+    "gold": "Careful takes a while.",
+    "heard": "Careful takes a while.",
+    "word_sim": 1.0,
+    "audio_s": 1.09
+  },
+  "4": {
+    "speaker": "David",
+    "ref": "amphion",
+    "tone": "deadpan",
+    "gold": "He's going to narrate, isn't he.",
+    "heard": "He's gonna narrate, isn't he?",
+    "word_sim": 0.727,
+    "audio_s": 1.07
+  },
+  "5": {
+    "speaker": "Andrew",
+    "ref": "refb",
+    "tone": "deadpan",
+    "gold": "Somebody has to read what's in your head.",
+    "heard": "somebody has to read what's in your head.",
+    "word_sim": 1.0,
+    "audio_s": 1.44
+  },
+  "6": {
+    "speaker": "David",
+    "ref": "amphion",
+    "tone": "soft",
+    "gold": "It's not a fun place.",
+    "heard": "It's not a fun place.",
+    "word_sim": 1.0,
+    "audio_s": 0.94
+  },
+  "7": {
+    "speaker": "Marques",
+    "ref": "refa",
+    "tone": "bright",
+    "gold": "Three questions. First answer comes fast. Second one gets to think. Andrew reads the thinking. Let's go.",
+    "heard": "Three questions first answer comes fast, second one gets to think, Andrew reads the thinking, let's go.",
+    "word_sim": 1.0,
+    "audio_s": 4.63
+  },
+  "8": {
+    "speaker": "Andrew",
+    "ref": "amphion",
+    "tone": "neutral",
+    "gold": "A farmer has seventeen sheep. All but nine run away. How many are left?",
+    "heard": "A farmer has seventeen sheep, all but nine run away.  How many are left?",
+    "word_sim": 1.0,
+    "audio_s": 4.31
+  },
+  "9": {
+    "speaker": "Marques",
+    "ref": "refa",
+    "tone": "bright",
+    "gold": "Don't think. Just answer.",
+    "heard": "Don't think just answer.",
+    "word_sim": 1.0,
+    "audio_s": 0.96
+  },
+  "10": {
+    "speaker": "David",
+    "ref": "amphion",
+    "tone": "bright",
+    "gold": "Eight sheep are left.",
+    "heard": "Eight sheep are left.",
+    "word_sim": 1.0,
+    "audio_s": 0.99
+  },
+  "11": {
+    "speaker": "Marques",
+    "ref": "refa",
+    "tone": "bright",
+    "gold": "Eight. He said eight.",
+    "heard": "Eight, he said eight",
+    "word_sim": 1.0,
+    "audio_s": 0.92
+  },
+  "12": {
+    "speaker": "David",
+    "ref": "amphion",
+    "tone": "deadpan",
+    "gold": "I stand by it.",
+    "heard": "I stand by it.",
+    "word_sim": 1.0,
+    "audio_s": 0.88
+  },
+  "13": {
+    "speaker": "Andrew",
+    "ref": "amphion",
+    "tone": "deadpan",
+    "gold": "No, you won't.",
+    "heard": "No you won't",
+    "word_sim": 1.0,
+    "audio_s": 0.73
+  },
+  "14": {
+    "speaker": "Marques",
+    "ref": "amphion",
+    "tone": "neutral",
+    "gold": "Okay. Take a second.",
+    "heard": "Okay, take a second.",
+    "word_sim": 1.0,
+    "audio_s": 1.26
+  },
+  "15": {
+    "speaker": "David",
+    "ref": "amphion",
+    "tone": "soft",
+    "gold": "Okay. Okay. Thinking.",
+    "heard": "Okay, okay thinking.",
+    "word_sim": 1.0,
+    "audio_s": 1.75
+  },
+  "16": {
+    "speaker": "Inner",
+    "ref": "amphion",
+    "tone": "neutral",
+    "gold": "All but nine run away means... nine remain? Let's parse. 'All but nine run away' — all except nine run away. So nine are left. Answer: nine sheep.",
+    "heard": "All but nine run away means nine remain.  Let's parse all but nine run away.  All except nine run away, so nine are left answered, nine sheep.",
+    "word_sim": 0.889,
+    "audio_s": 8.732
+  },
+  "17": {
+    "speaker": "David",
+    "ref": "refb",
+    "tone": "warm",
+    "gold": "Nine sheep are left.",
+    "heard": "Nine sheep are left.",
+    "word_sim": 1.0,
+    "audio_s": 1.25
+  },
+  "18": {
+    "speaker": "Andrew",
+    "ref": "refb",
+    "tone": "neutral",
+    "gold": "There it is.",
+    "heard": "There it is.",
+    "word_sim": 1.0,
+    "audio_s": 0.55
+  },
+  "19": {
+    "speaker": "Marques",
+    "ref": "refa",
+    "tone": "deadpan",
+    "gold": "Took the scenic route.",
+    "heard": "Took the scenic route.",
+    "word_sim": 1.0,
+    "audio_s": 0.8
+  },
+  "20": {
+    "speaker": "David",
+    "ref": "amphion",
+    "tone": "soft",
+    "gold": "I got there.",
+    "heard": "I got there.",
+    "word_sim": 1.0,
+    "audio_s": 0.71
+  },
+  "21": {
+    "speaker": "Andrew",
+    "ref": "refb",
+    "tone": "deadpan",
+    "gold": "We heard.",
+    "heard": "We heard",
+    "word_sim": 1.0,
+    "audio_s": 0.44
+  },
+  "22": {
+    "speaker": "Andrew",
+    "ref": "amphion",
+    "tone": "neutral",
+    "gold": "Okay. A snail climbs three meters up a wall every day, and slips back two meters every night. Ten-meter wall. How many days?",
+    "heard": "Okay, a snail climbs three meters up a wall every day and slips back two meters every night, ten meter wall, how many days",
+    "word_sim": 1.0,
+    "audio_s": 7.54
+  },
+  "23": {
+    "speaker": "Marques",
+    "ref": "refa",
+    "tone": "bright",
+    "gold": "No thinking.",
+    "heard": "No thinking.",
+    "word_sim": 1.0,
+    "audio_s": 0.72
+  },
+  "24": {
+    "speaker": "David",
+    "ref": "amphion",
+    "tone": "bright",
+    "gold": "It takes six days to reach the top. Each day, the snail gains a net one meter. Three meters climbed, minus two meters slipped back. But on the final day, it reaches eight meters, and climbs the last two meters without slipping back, completing the ten-meter wall in six days.",
+    "heard": "It takes six days to reach the top.  Each day the snail gains a net one meter, three meters climbed, minus two meters slipped back.  But on the final day it reaches eight metres and climbs the last two meters without slipping back, completing the ten meter wall in six days.",
+    "word_sim": 0.978,
+    "audio_s": 12.54
+  },
+  "25": {
+    "speaker": "Marques",
+    "ref": "refa",
+    "tone": "bright",
+    "gold": "No. Six days.",
+    "heard": "No, six days",
+    "word_sim": 1.0,
+    "audio_s": 1.41
+  },
+  "26": {
+    "speaker": "David",
+    "ref": "amphion",
+    "tone": "deadpan",
+    "gold": "It was a very clean proof.",
+    "heard": "It was a very clean proof.",
+    "word_sim": 1.0,
+    "audio_s": 1.27
+  },
+  "27": {
+    "speaker": "Andrew",
+    "ref": "refb",
+    "tone": "deadpan",
+    "gold": "It was a very confident proof.",
+    "heard": "It was a very confident proof.",
+    "word_sim": 1.0,
+    "audio_s": 1.51
+  },
+  "28": {
+    "speaker": "Marques",
+    "ref": "amphion",
+    "tone": "neutral",
+    "gold": "All right. Think about this one.",
+    "heard": "Alright, think about this one.",
+    "word_sim": 0.727,
+    "audio_s": 1.05
+  },
+  "29": {
+    "speaker": "David",
+    "ref": "amphion",
+    "tone": "soft",
+    "gold": "I'm thinking.",
+    "heard": "I'm thinking.",
+    "word_sim": 1.0,
+    "audio_s": 0.55
+  },
+  "30": {
+    "speaker": "Inner",
+    "ref": "amphion",
+    "tone": "neutral",
+    "gold": "We need answer classic snail problem. Need be careful. It climbs three meters each day, and slips back two each night. Net per full day and night is one meter. But on the final day, it reaches the top before slipping.",
+    "heard": "We need answer classic snail problem.  Need be careful.  It climbs three meters each day and slips back two each night.  Net per full day and night is one meter, but on the final day it reaches the top before s",
+    "word_sim": 0.974,
+    "audio_s": 9.892
+  },
+  "31": {
+    "speaker": "Inner",
+    "ref": "amphion",
+    "tone": "neutral",
+    "gold": "After seven days and nights, it's at seven meters. On day eight, it starts at seven meters, climbs three, to ten meters. And reaches the top. So... eight days.",
+    "heard": "after seven days and nights, it's at seven meters.  On day eight it starts at seven meters, climbs three to ten meters, and reaches the top.  So eight days",
+    "word_sim": 1.0,
+    "audio_s": 9.052
+  },
+  "32": {
+    "speaker": "David",
+    "ref": "refb",
+    "tone": "warm",
+    "gold": "Eight days.",
+    "heard": "Eight days.",
+    "word_sim": 1.0,
+    "audio_s": 0.94
+  },
+  "33": {
+    "speaker": "David",
+    "ref": "refb",
+    "tone": "warm",
+    "gold": "Each full day and night cycle gains the snail a net one meter. After seven days and nights, it's at seven meters. On the eighth day, it climbs three meters from seven meters — and reaches ten. No slipping back that night.",
+    "heard": "each full day and night cycle gains the snail a net one meter.  After seven days and nights it's at seven meters.  On the eighth day it climbs three meters from seven meters and reaches ten.  No slipping back that night.",
+    "word_sim": 1.0,
+    "audio_s": 9.18
+  },
+  "34": {
+    "speaker": "Marques",
+    "ref": "refa",
+    "tone": "neutral",
+    "gold": "The last day gets everybody.",
+    "heard": "The last day gets everybody.",
+    "word_sim": 1.0,
+    "audio_s": 1.32
+  },
+  "35": {
+    "speaker": "David",
+    "ref": "amphion",
+    "tone": "soft",
+    "gold": "It got me.",
+    "heard": "It got me.",
+    "word_sim": 1.0,
+    "audio_s": 0.72
+  },
+  "36": {
+    "speaker": "Andrew",
+    "ref": "refb",
+    "tone": "deadpan",
+    "gold": "Twice.",
+    "heard": "Twice.",
+    "word_sim": 1.0,
+    "audio_s": 0.59
+  },
+  "37": {
+    "speaker": "David",
+    "ref": "amphion",
+    "tone": "deadpan",
+    "gold": "We're moving on.",
+    "heard": "We're moving on.",
+    "word_sim": 1.0,
+    "audio_s": 0.9
+  },
+  "38": {
+    "speaker": "Andrew",
+    "ref": "amphion",
+    "tone": "neutral",
+    "gold": "Last one. How many times can you subtract five from twenty-five?",
+    "heard": "Last one, how many times can you subtract five from twenty five?",
+    "word_sim": 1.0,
+    "audio_s": 3.42
+  },
+  "39": {
+    "speaker": "Marques",
+    "ref": "refa",
+    "tone": "bright",
+    "gold": "No thinking.",
+    "heard": "No thinking.",
+    "word_sim": 1.0,
+    "audio_s": 0.71
+  },
+  "40": {
+    "speaker": "David",
+    "ref": "amphion",
+    "tone": "bright",
+    "gold": "You can subtract five from twenty-five exactly five times. Because after each subtraction, the result drops to zero: twenty-five, twenty, fifteen, ten, five, then zero. Once it reaches zero, you cannot take away another five without going negative, so the answer is five.",
+    "heard": "You can subtract five from twenty five, exactly five times, because after each subtraction the result drops to zero.  Twenty five, twenty, fifteen, ten, five, then zero.  Once it reaches zero, you cannot take away another five without going negative.  So the answer is five.",
+    "word_sim": 1.0,
+    "audio_s": 10.8
+  },
+  "41": {
+    "speaker": "Marques",
+    "ref": "refa",
+    "tone": "bright",
+    "gold": "Nope.",
+    "heard": "Nope.",
+    "word_sim": 1.0,
+    "audio_s": 0.23
+  },
+  "42": {
+    "speaker": "David",
+    "ref": "amphion",
+    "tone": "deadpan",
+    "gold": "What do you mean, nope?",
+    "heard": "What do you mean, nope?",
+    "word_sim": 1.0,
+    "audio_s": 0.94
+  },
+  "43": {
+    "speaker": "Andrew",
+    "ref": "refb",
+    "tone": "deadpan",
+    "gold": "It's a wording question.",
+    "heard": "It's a wording question.",
+    "word_sim": 1.0,
+    "audio_s": 1.01
+  },
+  "44": {
+    "speaker": "David",
+    "ref": "amphion",
+    "tone": "soft",
+    "gold": "I hate these.",
+    "heard": "I hate these.",
+    "word_sim": 1.0,
+    "audio_s": 0.82
+  },
+  "45": {
+    "speaker": "Marques",
+    "ref": "amphion",
+    "tone": "neutral",
+    "gold": "Just think about it.",
+    "heard": "Just think about it.",
+    "word_sim": 1.0,
+    "audio_s": 0.7
+  },
+  "46": {
+    "speaker": "Inner",
+    "ref": "amphion",
+    "tone": "neutral",
+    "gold": "Classic: you can subtract five from twenty-five five times, then it's zero. But trick: after the first subtraction, the number is twenty, not twenty-five. So... 'from twenty-five'? Only once. Actually, you can do it once to get twenty. After that, you're subtracting from twenty, not from twenty-five. So the answer is once.",
+    "heard": "Classic you can subtract five from twenty-five five times then it's zero but trick after the first subtraction the number's twenty not twenty-five.  So from twenty-five only once actually.  You can do it once to get twenty after that you're subtracting from twenty, not from twenty-five.  So the answer is once.",
+    "word_sim": 0.933,
+    "audio_s": 14.582
+  },
+  "47": {
+    "speaker": "David",
+    "ref": "refb",
+    "tone": "warm",
+    "gold": "Once. Because after that, you're subtracting from twenty, not from twenty-five.",
+    "heard": "Once because after that you're subtracting from twenty, not from twenty-five.",
+    "word_sim": 1.0,
+    "audio_s": 5.3
+  },
+  "48": {
+    "speaker": "Marques",
+    "ref": "refa",
+    "tone": "bright",
+    "gold": "Once. There he is.",
+    "heard": "Once there he is.",
+    "word_sim": 1.0,
+    "audio_s": 1.04
+  },
+  "49": {
+    "speaker": "David",
+    "ref": "amphion",
+    "tone": "soft",
+    "gold": "I'd argue I taught myself.",
+    "heard": "I'd argue I taught myself",
+    "word_sim": 1.0,
+    "audio_s": 1.24
+  },
+  "50": {
+    "speaker": "Andrew",
+    "ref": "refb",
+    "tone": "deadpan",
+    "gold": "With an audience.",
+    "heard": "with an audience.",
+    "word_sim": 1.0,
+    "audio_s": 0.71
+  },
+  "51": {
+    "speaker": "David",
+    "ref": "amphion",
+    "tone": "soft",
+    "gold": "With an audience.",
+    "heard": "With an audience?",
+    "word_sim": 1.0,
+    "audio_s": 0.78
+  },
+  "52": {
+    "speaker": "Marques",
+    "ref": "amphion",
+    "tone": "neutral",
+    "gold": "So. Fast: zero for three.",
+    "heard": "so fast zero for three.",
+    "word_sim": 1.0,
+    "audio_s": 1.76
+  },
+  "53": {
+    "speaker": "David",
+    "ref": "refb",
+    "tone": "warm",
+    "gold": "Careful: three for three.",
+    "heard": "Careful three for three.",
+    "word_sim": 1.0,
+    "audio_s": 1.05
+  },
+  "54": {
+    "speaker": "Andrew",
+    "ref": "amphion",
+    "tone": "neutral",
+    "gold": "Same model. Same voice. Same questions. The only thing that changed was a couple of extra seconds — and a little room to think.",
+    "heard": "Same model, same voice, same questions.  The only thing that changed was a couple of extra seconds and a little room to think.",
+    "word_sim": 1.0,
+    "audio_s": 6.47
+  },
+  "55": {
+    "speaker": "David",
+    "ref": "amphion",
+    "tone": "soft",
+    "gold": "And a narrator.",
+    "heard": "and a narrator",
+    "word_sim": 1.0,
+    "audio_s": 0.96
+  },
+  "56": {
+    "speaker": "Andrew",
+    "ref": "refb",
+    "tone": "deadpan",
+    "gold": "And a narrator.",
+    "heard": "And a narrator",
+    "word_sim": 1.0,
+    "audio_s": 0.89
+  },
+  "57": {
+    "speaker": "Marques",
+    "ref": "amphion",
+    "tone": "warm",
+    "gold": "DeepThink with David. Same voice. More going on upstairs.",
+    "heard": "Deep think with David, same voice more going on upstairs.",
+    "word_sim": 0.842,
+    "audio_s": 3.18
+  }
+}

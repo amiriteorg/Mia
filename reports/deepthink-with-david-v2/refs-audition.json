@@ -1,0 +1,74 @@
+{
+  "Marques-amphion": {
+    "dur": 2.32,
+    "f0_med": 91.4,
+    "f0_span_st": 4.8,
+    "rms_dyn_db": 15.2,
+    "wps": 3.45,
+    "gen_s": 0.9
+  },
+  "Marques-refa": {
+    "dur": 1.84,
+    "f0_med": 96.1,
+    "f0_span_st": 4.2,
+    "rms_dyn_db": 15.1,
+    "wps": 4.35,
+    "gen_s": 1.1
+  },
+  "Marques-refb": {
+    "dur": 3.04,
+    "f0_med": 100.5,
+    "f0_span_st": 5.9,
+    "rms_dyn_db": 11.5,
+    "wps": 2.63,
+    "gen_s": 1.6
+  },
+  "Andrew-amphion": {
+    "dur": 3.52,
+    "f0_med": 114.7,
+    "f0_span_st": 3.5,
+    "rms_dyn_db": 12.6,
+    "wps": 3.12,
+    "gen_s": 1.3
+  },
+  "Andrew-refa": {
+    "dur": 3.84,
+    "f0_med": 113.1,
+    "f0_span_st": 6.1,
+    "rms_dyn_db": 12.2,
+    "wps": 2.86,
+    "gen_s": 1.8
+  },
+  "Andrew-refb": {
+    "dur": 3.2,
+    "f0_med": 112.7,
+    "f0_span_st": 4.9,
+    "rms_dyn_db": 11.0,
+    "wps": 3.44,
+    "gen_s": 1.7
+  },
+  "David-amphion": {
+    "dur": 10.56,
+    "f0_med": 81.4,
+    "f0_span_st": 3.9,
+    "rms_dyn_db": 13.5,
+    "wps": 3.98,
+    "gen_s": 3.5
+  },
+  "David-refa": {
+    "dur": 9.44,
+    "f0_med": 79.1,
+    "f0_span_st": 6.6,
+    "rms_dyn_db": 12.4,
+    "wps": 4.45,
+    "gen_s": 3.9
+  },
+  "David-refb": {
+    "dur": 9.6,
+    "f0_med": 78.5,
+    "f0_span_st": 6.3,
+    "rms_dyn_db": 12.0,
+    "wps": 4.38,
+    "gen_s": 3.5
+  }
+}
