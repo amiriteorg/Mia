@@ -1,0 +1,5 @@
+(version 1)
+; Only constrain direct IP egress. Leave local IPC and Metal services alone.
+(allow default)
+(deny network-outbound (remote ip "*:*"))
+(allow network-outbound (remote ip "localhost:*"))

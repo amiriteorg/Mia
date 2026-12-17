@@ -36,14 +36,32 @@ to delete its stored key.
 
 ## Network access
 
-Mia makes outbound network requests only when you ask it to:
+The ordinary gateway supports outbound connections for these features.
 
 - **Web tools** you trigger (`web_search`, `web_news`, `web_fetch`, `wiki`,
   `weather`) — these query public endpoints and send only your query.
 - **Model downloads** at install time from Hugging Face.
 - **Configured providers**, as described above.
 
-Mia does not phone home.
+The ordinary launcher does not enforce network isolation. During the
+Mac presence audit we also observed an unexplained HTTPS socket at
+startup, before any speech. We could not determine its purpose or
+contents. Offline model environment variables alone did not prevent it.
+
+## Mac menu bar
+
+The shortcut opens microphone capture only during an explicit hold.
+Mia sends 16 kHz audio to the local gateway and stores the conversation
+ID in app preferences. The server persists transcripts in its usual
+conversation database. The native client requires confirmation that
+the gateway will ignore configured remote providers and disable tools
+on its socket. That routing check does not constrain other processes.
+
+For the stronger boundary use `macos/serve-local.sh`. The macOS sandbox
+denies non-loopback outbound IP connections for that gateway and its
+child processes. This also disables network features for other clients
+of the same gateway. The sandbox profile does not restrict local IPC,
+proxies running on loopback or unrelated system services.
 
 ## Access control
 
@@ -60,3 +78,25 @@ models live under `models/` and can be deleted the same way.
 ## Questions
 
 Open an issue in the repository.
+
+## Evidence
+
+17 December 2026, Apple silicon. The first audit with offline model
+flags but no OS network restriction **failed**. An HTTPS socket was
+visible on the gateway in all 62 samples. A repeat startup showed an
+external socket before speech. These observations contain no packet
+contents and cannot establish what was exchanged.
+
+After restarting via `macos/serve-local.sh`, the policy check allowed a
+TCP connection to the gateway and returned EPERM for UDP connects to
+reserved documentation addresses in both IP families. Then
+`tests/orb_egress.py` sampled nettop for MiaOrb, the gateway PID and
+fish-sidecar during four recorded turns. **74 snapshots, 70 with the
+native process, 140 connected loopback rows, zero other rows.** Rows
+repeat across snapshots. The listener is excluded. No microphone,
+screen, destination list or payload capture was required.
+
+This is sampled socket evidence for one build and launcher, not proof
+of zero egress across other launches, OS services or devices. Short
+connections can fall between samples. See [the report](reports/mac-presence.md)
+for test conditions and the unresolved ordinary-launcher finding.

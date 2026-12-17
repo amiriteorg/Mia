@@ -1,9 +1,15 @@
 # Mia in the menu bar
 
 This is the N1 local build for Apple silicon, macOS 14 or newer and a Swift
-6 toolchain. Start the updated gateway on 127.0.0.1 port 8899 with the
-models installed. Fish setup lives in [the sidecar guide](../studio/fish/sidecar/README.md).
-From the repository root, run these in a second terminal.
+6 toolchain. Install the models first. Fish setup lives in the
+[sidecar guide](../studio/fish/sidecar/README.md). For the tested local
+configuration start the gateway with `macos/serve-local.sh` from the
+repository root. Run only one server on port 8899. This launcher requires
+the macOS sandbox utility and denies direct external IP connections for
+the entire server and Fish. Web tools, downloads and remote providers
+will be unavailable. See [network evidence](../PRIVACY.md#evidence).
+
+In a second terminal, from the repository root, run
 
 ```sh
 macos/build.sh
@@ -59,3 +65,10 @@ The egress probe needs a running gateway with Fish loaded. It generates
 a local sample with macOS speech synthesis, schedules muted responses on
 the actual output device, samples socket metadata and deletes its own
 test conversation. It does not exercise a physical mic or press keys.
+
+To check IPv4 and IPv6 denial without sending packets, run the following
+with the local server listening.
+
+```sh
+/usr/bin/sandbox-exec -f macos/local-server.sb .venv/bin/python tests/check_orb_sandbox.py
+```
