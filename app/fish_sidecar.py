@@ -147,8 +147,9 @@ class FishSidecar:
     def reset(self, timeout: float = 15.0) -> None:
         self.ensure_started()
         with self._req_lock:
-            self._send({"id": self._next_id(), "action": "reset"})
-            self._read_until_done(timeout=timeout)
+            reset_id = self._next_id()
+            self._send({"id": reset_id, "action": "reset"})
+            self._read_until_done(reset_id, timeout=timeout)
             self._conv_id = None
 
     def _send(self, obj: dict) -> None:
@@ -176,10 +177,18 @@ class FishSidecar:
         except queue.Empty:
             raise FishUnavailable(f"fish-sidecar timed out after {timeout:.0f}s")
 
-    def _read_until_done(self, timeout: float = 120.0) -> dict:
+    @staticmethod
+    def _matches(msg: dict, rid: str) -> bool:
+        # Interrupting a generator leaves unread lines in the persistent pipe.
+        # Only fatal process errors are unscoped in the Swift protocol.
+        return msg.get("id") == rid or (msg.get("type") == "error" and "id" not in msg)
+
+    def _read_until_done(self, rid: str, timeout: float = 120.0) -> dict:
         deadline = time.time() + timeout
         full = ""
         while True:
+            if time.time() >= deadline:
+                raise FishUnavailable("fish-sidecar reset timed out")
             line = self._readline(max(0.5, deadline - time.time()))
             if not line:
                 self.last_error = "fish-sidecar exited"
@@ -188,6 +197,8 @@ class FishSidecar:
             try:
                 msg = json.loads(line)
             except Exception:
+                continue
+            if not self._matches(msg, rid):
                 continue
             kind = msg.get("type")
             if kind == "delta":
@@ -215,8 +226,9 @@ class FishSidecar:
         self.ensure_started()
         with self._req_lock:
             if conv_id and self._conv_id and conv_id != self._conv_id:
-                self._send({"id": self._next_id(), "action": "reset"})
-                self._read_until_done(timeout=20)
+                reset_id = self._next_id()
+                self._send({"id": reset_id, "action": "reset"})
+                self._read_until_done(reset_id, timeout=20)
             if conv_id:
                 self._conv_id = conv_id
             rid = self._next_id()
@@ -245,6 +257,8 @@ class FishSidecar:
                 try:
                     msg = json.loads(line)
                 except Exception:
+                    continue
+                if not self._matches(msg, rid):
                     continue
                 kind = msg.get("type")
                 if kind == "delta":
