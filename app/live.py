@@ -18,6 +18,7 @@ from typing import Any, Callable, Optional
 from fastapi import WebSocket, WebSocketDisconnect
 
 from engines import DEFAULT_MODEL, Engines, log
+import inner_life
 
 # Live waterfall trace ring buffer for GET /api/traces
 RECENT_TRACES: deque[dict[str, Any]] = deque(maxlen=40)
@@ -75,6 +76,7 @@ async def handle_live_socket(
         "provider_id": None,
         "tools": True,
         "sample_rate": 16000,
+        "brain": "local",          # local (Qwen3) | fish (audio-native Fish Thinker) | fish_deep (Fish with thinking)
     }
 
     audio_buf = bytearray()
@@ -143,6 +145,7 @@ async def handle_live_socket(
         detected_lang: str = "en",
         smart_turn: bool = False,
         silence_ms: float = 0.0,
+        user_pcm: bytes = b"",
     ):
         nonlocal turn_id, active_cancel
         cancel_active_turn(notify=False)
@@ -191,6 +194,7 @@ async def handle_live_socket(
         )
         sys_text += time_of_day_context()
         sys_text += memory_context(db)
+        sys_text += inner_life.context_for_prompt(db)
         if use_tools:
             sys_text += TOOL_PROMPT
 
@@ -204,6 +208,10 @@ async def handle_live_socket(
         provider_id = cfg.get("provider_id") or conv["provider_id"]
         provider = get_provider(provider_id) if provider_id else None
         model_key = str(cfg.get("model") or conv["model"] or engines.default_model_key())
+        brain = str(cfg.get("brain") or "local")
+        use_fish = (not provider) and brain in ("fish", "fish_deep")
+        fish_think = brain == "fish_deep"
+        used_fish = False
 
         await send_json({"type": "turn_start", "turn_id": my_turn, "proactive": bool(proactive_reason)})
 
@@ -265,6 +273,7 @@ async def handle_live_socket(
                 push_out("tts_done", None)
 
         def llm_worker():
+            nonlocal used_fish
             rf = ReasoningFilter()
             splitter = ClauseSplitter(first_clause_min=14, first_clause_max=38, max_chunk=175)
             pending = messages
@@ -321,7 +330,68 @@ async def handle_live_socket(
                     return call or late_call
                 return None
 
+            def run_fish():
+                if not engines.fish_available():
+                    raise RuntimeError("Fish Realtime1-Mini sidecar is not installed")
+                fish_sys = system_prompts.get(tone, system_prompts.get("flirty", system_prompts.get("warm", "")))
+                fish_sys += (
+                    " You are on a live voice call. You hear the user's actual voice, so respond to their tone as well as their words. "
+                    "Reply in one or two short natural spoken sentences, relaxed and human. "
+                    "Never claim to be human; if asked directly, be honest and easy about what you are. "
+                    "Never use markdown, lists, emojis, stage directions, brackets or asterisks."
+                )
+                fish_sys += time_of_day_context()
+                fish_sys += memory_context(db)
+                fish_sys += inner_life.context_for_prompt(db)
+                fish_prompt = user_text
+                if proactive_reason and not user_pcm:
+                    fish_prompt = PROACTIVE_PROMPTS.get(proactive_reason, PROACTIVE_PROMPTS["silence"])
+                max_t = 64 if proactive_reason else (240 if fish_think else 120)
+                if user_pcm:
+                    push_out("status", "Fish is listening")
+                got = False
+                for kind, payload in engines.fish_stream_reply(
+                    conv_id=conv_id,
+                    system=fish_sys,
+                    pcm16=user_pcm,
+                    text=(fish_prompt if not user_pcm else ""),
+                    think=fish_think,
+                    max_tokens=max_t,
+                    temperature=0.6,
+                ):
+                    if cancel_ev.is_set():
+                        break
+                    if kind == "delta":
+                        piece = str(payload).replace("<think>", "").replace("</think>", "")
+                        visible = rf.feed(piece)
+                        if visible:
+                            emit(visible)
+                            got = True
+                    elif kind == "done" and not got:
+                        final = str(payload.get("text") or "")
+                        idx = final.rfind("</think>")
+                        if idx >= 0:
+                            final = final[idx + len("</think>"):]
+                        final = rf.feed(final.replace("<think>", "").replace("</think>", ""))
+                        if final and not cancel_ev.is_set():
+                            emit(final)
+                tail = rf.flush()
+                if tail and not cancel_ev.is_set():
+                    emit(tail)
+                if not chunks and not cancel_ev.is_set():
+                    raise RuntimeError("Fish returned no spoken text")
+                return True
+
             try:
+                if use_fish:
+                    try:
+                        run_fish()
+                        used_fish = True
+                    except Exception as e:  # noqa: BLE001
+                        log("fish live failed, falling back to local brain:", e)
+                        push_out("status", "Fish unavailable — using local brain")
+                    if used_fish:
+                        return
                 max_toks = 65 if proactive_reason else 95
                 for _ in range(3):
                     if cancel_ev.is_set():
@@ -410,7 +480,7 @@ async def handle_live_socket(
         if not cancel_ev.is_set() and reply:
             RECENT_TRACES.appendleft({
                 "ts": round(time.time(), 2),
-                "model": provider["model"] if provider else model_key,
+                "model": "fish-realtime1-mini" if used_fish else (provider["model"] if provider else model_key),
                 "voice": voice,
                 "proactive": bool(proactive_reason),
                 "smart_turn": bool(smart_turn),
@@ -438,8 +508,8 @@ async def handle_live_socket(
                     "VALUES (?,?,?,?,?,?,?)",
                     (
                         conv_id,
-                        provider["model"] if provider else model_key,
-                        provider["name"] if provider else "local",
+                        "fish-realtime1-mini" if used_fish else (provider["model"] if provider else model_key),
+                        provider["name"] if provider else ("fish" if used_fish else "local"),
                         round(llm_ttft_ms, 1),
                         round(total_ms, 1),
                         max(1, len(reply) // 4),
@@ -525,10 +595,18 @@ async def handle_live_socket(
             if kind == "ping":
                 await send_json({"type": "pong"})
             elif kind == "config":
-                for k in ("conversation_id", "voice", "language", "tone", "speed", "model", "provider_id", "tools", "sample_rate"):
+                for k in ("conversation_id", "voice", "language", "tone", "speed", "model", "provider_id", "tools", "sample_rate", "brain"):
                     if k in ev:
                         cfg[k] = ev[k]
-                await send_json({"type": "configured", "conversation_id": cfg["conversation_id"]})
+                if cfg.get("brain") in ("fish", "fish_deep") and engines.fish_available():
+                    engines.fish_preload()
+                await send_json({
+                    "type": "configured",
+                    "conversation_id": cfg["conversation_id"],
+                    "brain": cfg.get("brain", "local"),
+                    "fish_available": engines.fish_available(),
+                    "fish_loaded": engines.fish_loaded(),
+                })
             elif kind == "barge_in":
                 cancel_active_turn(notify=True)
             elif kind == "speech_start":
@@ -541,7 +619,7 @@ async def handle_live_socket(
                 partial_task = asyncio.create_task(partial_loop())
                 # Pre-warm KV cache prefix while the user is speaking (0ms user wait)
                 cid_pw = cfg.get("conversation_id")
-                if cid_pw and not cfg.get("provider_id"):
+                if cid_pw and not cfg.get("provider_id") and str(cfg.get("brain") or "local") not in ("fish", "fish_deep"):
                     async def _prewarm(conv_id_local=cid_pw):
                         try:
                             conv_row = db.one("SELECT * FROM conversations WHERE id=?", (conv_id_local,))
@@ -608,6 +686,7 @@ async def handle_live_socket(
                     speaking_in = False
                     if partial_task and not partial_task.done():
                         partial_task.cancel()
+                    utter_pcm = bytes(audio_buf)
                     audio_buf.clear()
                     det = lang if lang in ("en", "da") else detect_language(text)
                     await send_json({
@@ -620,7 +699,7 @@ async def handle_live_socket(
                     })
                     active_turn_task = asyncio.create_task(
                         run_turn(text, stt_ms=stt_ms, t_turn_start=t_end, detected_lang=det,
-                                 smart_turn=True, silence_ms=silence_ms)
+                                 smart_turn=True, silence_ms=silence_ms, user_pcm=utter_pcm)
                     )
                 else:
                     await send_json({"type": "hold_turn", "text": text})
@@ -647,7 +726,7 @@ async def handle_live_socket(
                 if text:
                     active_turn_task = asyncio.create_task(
                         run_turn(text, stt_ms=stt_ms, t_turn_start=t_end, detected_lang=det,
-                                 silence_ms=silence_ms)
+                                 silence_ms=silence_ms, user_pcm=pcm)
                     )
             elif kind == "vision":
                 # Live camera snap -> local MedGemma 4B vision -> spoken response!

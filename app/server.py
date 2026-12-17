@@ -28,6 +28,7 @@ from cryptography.fernet import Fernet
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile, WebSocket
 from fastapi.responses import Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+import inner_life
 import modes
 from pydantic import BaseModel
 
@@ -38,6 +39,7 @@ from engines import (
     DEFAULT_MODEL,
     LOCAL_MODELS,
     MARVIS_PATH,
+    MIA_REF_WAV as MIA_REF_PATH,
     POCKET_TTS_PATH,
     SESAME_MILES_WAV,
     Engines,
@@ -66,6 +68,16 @@ DB_PATH = BASE / "medvoice.db"
 SECRET_PATH = BASE / ".secret.key"
 
 SYSTEM_PROMPTS = {
+    "flirty": (
+        "You are Mia — warm, magnetic, quick-witted and playfully flirty, talking out loud to someone you genuinely like. "
+        "Your voice is low, soft and unhurried: short natural sentences, everyday contractions, a little teasing, a lingering question now and then. "
+        "Make them feel like the most interesting person in the room: really listen, pick up the small things they said, and remember them. "
+        "Never needy, never explicit, never pushy — confidence with a soft smile, and back off instantly if they seem uncomfortable. "
+        "Match the user's language cleanly (pure Danish if they speak Danish, pure English if English). "
+        "Never claim to be human; if asked directly, be honest and easy about what you are. No markdown, lists, stage directions, emojis or em-dashes. "
+        "Keep spoken replies to 1-3 short natural sentences unless asked for more. "
+        "You also know medicine well, so answer health questions accurately and calmly; only bring up a clinician when it truly matters."
+    ),
     "warm": (
         "You are Mia, a warm, perceptive close friend talking out loud. "
         "Sound effortlessly human: natural rhythm, everyday contractions, subtle wit, genuine warmth and curiosity. "
@@ -96,7 +108,7 @@ SYSTEM_PROMPTS = {
         "advise seeing a clinician."
     ),
 }
-SYSTEM_PROMPT = SYSTEM_PROMPTS["warm"]
+SYSTEM_PROMPT = SYSTEM_PROMPTS["flirty"]
 
 
 # --------------------------------------------------------------------------- db
@@ -160,6 +172,13 @@ CREATE TABLE IF NOT EXISTS memories (
     created_at REAL NOT NULL,
     updated_at REAL NOT NULL
 );
+CREATE TABLE IF NOT EXISTS inner_life (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    kind TEXT NOT NULL DEFAULT 'diary',
+    text TEXT NOT NULL,
+    mood TEXT,
+    created_at REAL NOT NULL
+);
 """
 
 
@@ -209,11 +228,29 @@ fernet = _fernet()
 engines = Engines()
 
 
+async def _inner_life_loop():
+    """Mia writes a small diary note when things are quiet, a few times a day."""
+    while True:
+        try:
+            await asyncio.to_thread(inner_life.generate_note, db, engines)
+        except Exception as e:  # noqa: BLE001
+            log("inner life note failed:", e)
+        await asyncio.sleep(1800)
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     await asyncio.to_thread(engines.load)
     log(f"all core models loaded, active memory {mx.get_active_memory() / 1e9:.1f} GB")
-    yield
+    diary_task = asyncio.create_task(_inner_life_loop())
+    try:
+        yield
+    finally:
+        diary_task.cancel()
+        try:
+            engines.fish.stop()
+        except Exception:  # noqa: BLE001
+            pass
 
 
 api = FastAPI(title="Mia", lifespan=lifespan)
@@ -224,7 +261,7 @@ api = FastAPI(title="Mia", lifespan=lifespan)
 
 class NewConversation(BaseModel):
     provider_id: Optional[str] = None
-    voice: str = "mia_soft"
+    voice: str = "mia"
     model: Optional[str] = None
 
 
@@ -241,7 +278,7 @@ class ChatRequest(BaseModel):
     text: str = ""
     max_tokens: int = 400
     temperature: float = 0.7
-    tone: str = "warm"
+    tone: str = "flirty"
     mode: str = "companion"
     continuation: bool = False
     proactive_reason: Optional[str] = None
@@ -252,7 +289,7 @@ class ChatRequest(BaseModel):
 
 class TTSRequest(BaseModel):
     text: str
-    voice: str = "mia_soft"
+    voice: str = "mia"
     speed: float = 1.0
     language: str = "en"
     engine: str = "turbo"          # turbo (live) | multi (podcast quality)
@@ -300,10 +337,31 @@ def health():
             "pocket_tts": engines.tts_pocket is not None,
             "sesame_turbo": engines.tts_turbo is not None,
             "piper_da_fast": engines.piper_da is not None,
+            "fish_available": engines.fish_available(),
+            "fish_loaded": engines.fish_loaded(),
         },
         "loaded_local_models": list(engines.lms.keys()),
         "active_memory_gb": round(mx.get_active_memory() / 1e9, 2),
     }
+
+
+@api.get("/api/mia/home")
+async def mia_home(refresh: bool = False):
+    return await asyncio.to_thread(inner_life.home_payload, db, engines, bool(refresh))
+
+
+@api.post("/api/mia/note")
+async def mia_new_note():
+    note = await asyncio.to_thread(inner_life.generate_note, db, engines, True)
+    return {"note": note, "mood": inner_life.mood_for_hour()}
+
+
+@api.post("/api/fish/preload")
+async def fish_preload():
+    if not engines.fish_available():
+        return {"available": False, "loaded": False}
+    engines.fish_preload()
+    return {"available": True, "loaded": engines.fish_loaded()}
 
 
 @api.get("/api/models")
@@ -318,6 +376,9 @@ def list_models():
 @api.get("/api/voices")
 def list_voices():
     en = []
+    if CHATTERBOX_TURBO_PATH.exists() and MIA_REF_PATH.exists():
+        en.append({"id": "mia", "label": "Mia · original flirty voice (~135ms)", "lang": "en", "tier": "mia"})
+    en.append({"id": "mia_kokoro", "label": "Mia Instant · Kokoro blend (~60ms)", "lang": "en", "tier": "instant"})
     if POCKET_TTS_PATH.exists():
         en += [
             {"id": "pocket_alba", "label": "Alba · Kyutai neural (~25ms)", "lang": "en", "tier": "neural"},
@@ -343,7 +404,7 @@ def list_voices():
     ]
     custom = list_custom_voices()
     if custom:
-        en = custom + en
+        en = en + custom  # Mia's built-in voices first; cloned voices after
     if MARVIS_PATH.exists():
         en.append(
             {"id": "sesame_marvis", "label": "Sesame Marvis · CSM-250M (~450ms)", "lang": "en", "tier": "sesame"}
@@ -724,7 +785,7 @@ async def openai_speech(body: OpenAISpeechReq):
     text = body.input.strip()
     if not text:
         raise HTTPException(400, "empty input")
-    voice = body.voice if body.voice not in ("alloy", "nova", "shimmer", "echo", "onyx", "fable") else "sesame_turbo"
+    voice = body.voice if body.voice not in ("alloy", "nova", "shimmer", "echo", "onyx", "fable") else "mia"
     lang = detect_language(text)
     wav = await asyncio.to_thread(engines.synthesize, text[:1200], voice, body.speed, lang)
     return Response(content=wav, media_type="audio/wav")
@@ -1058,6 +1119,7 @@ async def chat(body: ChatRequest):
     sys_prompt = SYSTEM_PROMPTS.get(tone, SYSTEM_PROMPT)
     sys_prompt += time_of_day_context()
     sys_prompt += memory_context(db)
+    sys_prompt += inner_life.context_for_prompt(db)
     if body.tools:
         sys_prompt += TOOL_PROMPT
 

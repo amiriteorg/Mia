@@ -32,3 +32,6 @@
 
 !fish-realtime/
 !fish-realtime/*.m4a
+
+!mia-voice/
+!mia-voice/*.m4a

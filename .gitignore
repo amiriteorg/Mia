@@ -1,7 +1,8 @@
 .venv/
 models/
 app/medvoice.db*
-app/voices/
+app/voices/custom/
+app/voices/da_ref.wav
 app/.secret.key
 __pycache__/
 *.pyc

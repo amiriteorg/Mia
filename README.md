@@ -1,16 +1,32 @@
 # Mia
 
-A private, local, ultra-low-latency voice companion for Apple silicon.
-Talk out loud, interrupt her mid-sentence, or just chat — everything runs on
-your Mac with [MLX](https://github.com/ml-explore/mlx). No account, no cloud,
-no data collected.
+A private, local companion for Apple silicon — her own voice, her own inner
+life, and a full-duplex audio-native mind. Talk out loud, interrupt her
+mid-sentence, or just sit with her — everything runs on your Mac with
+[MLX](https://github.com/ml-explore/mlx). No account, no cloud, no data
+collected.
 
-- **Live voice** over WebSocket: ~250–310 ms from the end of your sentence to
-  Mia's first spoken audio, with instant barge-in.
-- **Grokbot-style chat**: tools (web search, news, fetch, wiki, weather, math,
-  timers), long-term memory, custom voice cloning, photo vision.
-- **Bring your own model**: local MLX brains by default, or any
+- **Mia's own voice + persona:** an original, synthetic, warm and flirty female
+  voice (`voice="mia"`, Chatterbox-Turbo cast from a designed reference) with
+  the `flirty` default persona and softer alternatives. No celebrity cloning.
+- **Companion home — "Mia's space":** opens into her breathing orb, a diary
+  thought she wrote for you (`inner_life`), recent threads, voice/mind chips,
+  and one-tap Live.
+- **Fish Realtime1-Mini Thinker live brain (full-duplex):** `brain="fish"`
+  sends your actual 16 kHz voice to the 35B-A3B audio-native Thinker in a
+  warm Swift/MLX sidecar, streams its reply into Mia's streaming TTS, and
+  keeps Mia's WebSocket loop for barge-in, smart end-of-turn and proactive
+  turns. `fish_deep` turns thinking on; `local` falls back to Qwen3 4B.
+- **Fast local path still there:** ~250–310 ms from speech end to first audio
+  on Kokoro/Pocket + Qwen3, tools (web, news, weather, math, timers), local
+  memory, photo vision, podcast studio, voice cloning, OpenAI-compatible API.
+- **Bring your own brain:** local MLX models by default, or any
   OpenAI-compatible provider with your own key.
+
+New here? Read [docs/mia-companion.md](docs/mia-companion.md) for the
+companion architecture & charter map and
+[reports/mia-voice.md](reports/mia-voice.md) for the voice R&D + Fish
+live measurements. Audition clips are in `samples/mia-voice/`.
 
 ## Install
 

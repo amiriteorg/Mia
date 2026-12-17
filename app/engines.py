@@ -21,6 +21,7 @@ import mlx.core as mx
 import numpy as np
 
 from text_utils import normalize_messages
+from fish_sidecar import FishSidecar, FishUnavailable
 
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parent
@@ -69,12 +70,21 @@ DEFAULT_MODEL = "qwen3-4b-instruct-4bit" if QWEN3_4B_PATH.exists() else "medgemm
 
 # Friendly voice aliases -> Kokoro voice blends (comma-separated blends averaged natively in Kokoro)
 KOKORO_VOICE_MAP = {
+    # Mia Instant: the designed "Mia" blend — low-mid, breathy, playful (af_nicole + af_sky + af_bella).
+    "mia": "af_nicole,af_sky,af_bella",
+    "mia_kokoro": "af_nicole,af_sky,af_bella",
+    "mia_instant": "af_nicole,af_sky,af_bella",
     "mia_soft": "af_heart,af_nicole",
     "mia_warm": "af_heart",
     "mia_bright": "af_heart,af_sky",
     "mia_expressive": "af_heart,af_bella",
     "mia_velvet": "af_nicole,af_sarah",
 }
+
+# Mia's own designed voice: a warm, low, playful female reference (synthetic,
+# designed from Kokoro voices) performed by Chatterbox-Turbo streaming (~135ms).
+MIA_REF_WAV = BASE / "voices" / "mia_designed.wav"
+MIA_VOICE = "mia"
 
 POCKET_VOICE_MAP = {
     "pocket_alba": "alba",
@@ -83,7 +93,7 @@ POCKET_VOICE_MAP = {
     "pocket_marius": "marius",
 }
 
-SESAME_VOICES = {"sesame_turbo", "sesame_miles", "sesame_marvis", "sesame"}
+SESAME_VOICES = {"sesame_turbo", "sesame_miles", "sesame_marvis", "sesame", "mia", "mia_flirty"}
 
 
 def log(*a):
@@ -302,6 +312,7 @@ class Engines:
         self.csm = None          # Sesame CSM-1B (optional)
         self.csm_ref_text: Optional[str] = None
         self.vlm = None          # Lazy-loaded mlx-vlm (MedGemma 1.5 4B vision)
+        self.fish = FishSidecar()  # Fish Realtime1-Mini Thinker audio-native live brain
 
         self.lm_lock = threading.Lock()
         self.audio_lock = threading.Lock()
@@ -496,6 +507,9 @@ class Engines:
         if CHATTERBOX_TURBO_PATH.exists():
             try:
                 self._ensure_turbo()
+                if MIA_REF_WAV.exists():
+                    self._ensure_turbo(ref_key="mia", ref_path=MIA_REF_WAV)
+                    log("  Mia voice (original, Turbo-cast) ready")
             except Exception as e:  # noqa: BLE001
                 log("  Sesame Turbo preload failed:", e)
 
@@ -536,7 +550,28 @@ class Engines:
         except Exception as e:  # noqa: BLE001
             log("  LLM warmup failed:", e)
 
+        # Fish Realtime1-Mini Thinker loads in the background on the external
+        # runtime; it never blocks the fast local path and stays warm for live calls.
+        if self.fish.available():
+            self.fish.preload_async()
+            log("  Fish Realtime1-Mini Thinker warming in background")
         log(f"startup ready in {time.time() - t0:.1f}s (default={default_key})")
+
+    # -- Fish Realtime1-Mini Thinker sidecar (audio-native live brain) ------
+    def fish_available(self) -> bool:
+        return self.fish.available()
+
+    def fish_loaded(self) -> bool:
+        return self.fish.loaded()
+
+    def fish_preload(self) -> None:
+        self.fish.preload_async()
+
+    def fish_stream_reply(self, **kwargs):
+        return self.fish.stream_reply(**kwargs)
+
+    def fish_reset(self) -> None:
+        self.fish.reset()
 
     def evict_conversation(self, conv_id: str):
         suffix = f":{conv_id}"
@@ -868,11 +903,20 @@ class Engines:
                         yield pcm, sr
             return
 
-        # 3. Custom cloned voice OR Sesame Turbo Maya/Miles (Chatterbox-Turbo 4-bit streaming: ~133ms first audio!)
-        if voice in ("sesame_turbo", "sesame_miles") or voice.startswith("custom:"):
+        # 3. Mia's own voice, custom clones OR Sesame Turbo Maya/Miles
+        #    (Chatterbox-Turbo 4-bit streaming: ~133ms first audio!)
+        if (voice in ("sesame_turbo", "sesame_miles", "mia", "mia_flirty")
+                or voice.startswith("custom:")):
             ref_key = "sesame"
             ref_path = SESAME_PROMPT_WAV
-            if voice == "sesame_miles" and SESAME_MILES_WAV.exists():
+            use_turbo = True
+            if voice in ("mia", "mia_flirty"):
+                if MIA_REF_WAV.exists():
+                    ref_key = "mia"
+                    ref_path = MIA_REF_WAV
+                else:
+                    use_turbo = False  # fall through to Kokoro's af_nicole,af_sky,af_bella blend
+            elif voice == "sesame_miles" and SESAME_MILES_WAV.exists():
                 ref_key = "sesame_miles"
                 ref_path = SESAME_MILES_WAV
             elif voice.startswith("custom:"):
@@ -881,17 +925,18 @@ class Engines:
                 if cand.exists():
                     ref_key = voice
                     ref_path = cand
-            with self.audio_lock:
-                model = self._ensure_turbo(ref_key=ref_key, ref_path=ref_path)
-                if model is not None:
-                    for r in model.generate(text, stream=True, streaming_interval=0.25):
-                        if cancel_event is not None and cancel_event.is_set():
-                            return
-                        pcm = _float_to_pcm16(np.array(r.audio))
-                        sr = int(getattr(r, "sample_rate", 24000) or 24000)
-                        if pcm:
-                            yield pcm, sr
-            return
+            if use_turbo:
+                with self.audio_lock:
+                    model = self._ensure_turbo(ref_key=ref_key, ref_path=ref_path)
+                    if model is not None:
+                        for r in model.generate(text, stream=True, streaming_interval=0.25):
+                            if cancel_event is not None and cancel_event.is_set():
+                                return
+                            pcm = _float_to_pcm16(np.array(r.audio))
+                            sr = int(getattr(r, "sample_rate", 24000) or 24000)
+                            if pcm:
+                                yield pcm, sr
+                return
 
         # 3. Marvis 250M 8-bit (distilled Sesame CSM streaming: ~447ms first audio)
         if voice == "sesame_marvis":
@@ -951,7 +996,9 @@ class Engines:
         if engine == "multi" and (voice.startswith("custom:") or voice in SESAME_VOICES
                                   or voice in ("sesame_turbo", "sesame_miles")):
             ref_key, ref_path = "sesame", SESAME_PROMPT_WAV
-            if voice.startswith("custom:"):
+            if voice in ("mia", "mia_flirty") and MIA_REF_WAV.exists():
+                ref_key, ref_path = "mia", MIA_REF_WAV
+            elif voice.startswith("custom:"):
                 vid = voice.split(":", 1)[1]
                 cand = CUSTOM_VOICES_DIR / f"{vid}.wav"
                 if cand.exists():

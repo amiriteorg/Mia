@@ -23,10 +23,10 @@ const SLASH_COMMANDS = [
 
 const FALLBACK_VOICES = {
   en: [
+    { id: "mia", label: "Mia · original flirty voice (~135ms)" },
+    { id: "mia_kokoro", label: "Mia Instant · Kokoro blend (~60ms)" },
     { id: "pocket_alba", label: "Alba · Kyutai neural (~25ms)" },
     { id: "sesame_turbo", label: "Sesame Maya · human breaths (~135ms)" },
-    { id: "mia_soft", label: "Mia Soft · Kokoro blend (~60ms)" },
-    { id: "mia_warm", label: "Mia Warm · friendly (~60ms)" },
   ],
   da: [
     { id: "da_fast", label: "Danish · instant (~25ms Piper)" },
@@ -66,12 +66,16 @@ const state = {
   cloneRec: null,
   cloneChunks: [],
   cloneStream: null,
+  home: null,
+  homeAt: 0,
+  homeLoading: false,
+  fish: { available: false, loaded: false },
   settings: loadSettings(),
 };
 
 function loadSettings() {
   const defaults = {
-    voice: "sesame_turbo",
+    voice: "mia",
     speed: 1,
     speak: true,
     autoSend: true,
@@ -79,15 +83,25 @@ function loadSettings() {
     studioEq: true,
     theme: "dark",
     language: "auto",
-    tone: "warm",
+    tone: "flirty",
     mode: "companion",
+    brain: "fish",
     ambience: "off",
     ambienceVol: 0.12,
   };
   try {
     const saved = JSON.parse(localStorage.getItem("medvoice.settings") || "{}");
-    const merged = Object.assign(defaults, saved);
-    if (merged.voice === "af_heart" || merged.voice === "pocket_alba") merged.voice = "sesame_turbo";
+    const merged = Object.assign({}, defaults, saved);
+    // One-time migration to the companion edition: Mia's original voice,
+    // Flirty default, Fish Live brain. Later user choices are respected.
+    if (!localStorage.getItem("medvoice.v2")) {
+      merged.voice = defaults.voice;
+      merged.tone = defaults.tone;
+      merged.brain = defaults.brain;
+      localStorage.setItem("medvoice.v2", "1");
+    }
+    if (merged.voice === "af_heart" || merged.voice === "pocket_alba") merged.voice = "mia";
+    if (!merged.brain) merged.brain = "fish";
     return merged;
   } catch {
     return defaults;
@@ -129,6 +143,8 @@ async function boot() {
   renderVoiceOptions();
   if (state.convs.length) await openConversation(state.convs[0].id);
   else await newConversation();
+  if (!state.conv || !(state.conv.messages || []).length) loadMiaHome();
+  updateBrainIndicators();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
 }
 
@@ -136,6 +152,7 @@ async function loadVoices() {
   try {
     const v = await api("/api/voices");
     if (v && v.en && v.da) state.voices = v;
+    updateBrainIndicators();
   } catch {}
 }
 
@@ -143,18 +160,21 @@ async function checkHealth() {
   try {
     const h = await api("/api/health");
     const ready = h.models && h.models.medgemma && h.models.asr && h.models.tts;
+    state.fish = { available: !!h.models?.fish_available, loaded: !!h.models?.fish_loaded };
     $("#statusDot").className = "dot " + (ready ? "ok" : "bad");
     const extras = [];
     if (h.models?.asr_fast) extras.push("52ms ASR");
-    if (h.models?.pocket_tts) extras.push("25ms TTS");
-    else if (h.models?.sesame_turbo) extras.push("Sesame");
+    if (h.models?.sesame_turbo) extras.push("Mia voice");
+    const fishNote = state.fish.loaded ? " · fish live" : (state.fish.available ? " · fish warming…" : "");
     $("#statusText").textContent = ready
-      ? `ready · ${h.active_memory_gb} GB${extras.length ? " · " + extras.join(" · ") : ""}`
-      : "loading models…";
+      ? `here for you · ${h.active_memory_gb} GB${extras.length ? " · " + extras.join(" · ") : ""}${fishNote}`
+      : "waking Mia…";
     $("#aboutStatus").textContent = ready
-      ? `MLX active memory: ${h.active_memory_gb} GB · Loaded: ${(h.loaded_local_models || []).join(", ")}`
+      ? `MLX active memory: ${h.active_memory_gb} GB · Loaded: ${(h.loaded_local_models || []).join(", ")} · Fish: ${state.fish.loaded ? "live" : (state.fish.available ? "warming" : "not installed")}`
       : "Models still loading…";
+    updateBrainIndicators();
     if (!ready) setTimeout(checkHealth, 2500);
+    else if (state.fish.available && !state.fish.loaded) setTimeout(checkHealth, 4000);
   } catch {
     $("#statusDot").className = "dot bad";
     $("#statusText").textContent = "server unreachable";
@@ -162,10 +182,106 @@ async function checkHealth() {
   }
 }
 
+/* ------------------------------------------------------------ Mia's space */
+
+function timeGreeting() {
+  const h = new Date().getHours();
+  if (h >= 5 && h < 12) return "Good morning, you.";
+  if (h >= 12 && h < 17) return "Hey, you.";
+  if (h >= 17 && h < 22) return "Hey, you.";
+  return "Hey, night owl.";
+}
+
+function brainLabel(brain) {
+  if (brain === "fish_deep") return "Fish Deep";
+  if (brain === "fish") return "Fish Live";
+  return "Local fast";
+}
+
+function updateBrainIndicators() {
+  const brain = state.settings.brain || "fish";
+  const fish = state.fish || { available: false, loaded: false };
+  const brainName = brainLabel(brain);
+  const badge = $("#liveBrainBadge");
+  if (badge) badge.textContent = brain === "local" ? "Local" : brainName;
+  const ls = $("#liveBrainSelect");
+  if (ls) ls.value = brain;
+  const bs = $("#brainSelect");
+  if (bs) bs.value = brain;
+  const chip = $("#homeBrainChip");
+  if (chip) {
+    chip.textContent = brain === "local" ? "Local · instant" : (fish.available && !fish.loaded ? `${brainName} · warming` : brainName);
+  }
+  const note = $("#homeBrainNote");
+  if (note) {
+    note.textContent = brain === "local"
+      ? "Local brain · Qwen3 · instant"
+      : (fish.available && !fish.loaded ? "Fish is waking up — first reply may take a few seconds" : (brain === "fish_deep" ? "Fish Deep · listens, thinks, replies" : "Fish Live · audio-native"));
+  }
+  const voiceChip = $("#homeVoiceChip");
+  if (voiceChip) {
+    const v = (state.voices.en || []).concat(state.voices.da || []).find((x) => x.id === state.settings.voice);
+    voiceChip.textContent = v ? v.label.split("·")[0].trim() + " · original voice" : "Mia · original voice";
+  }
+  const kicker = document.querySelector(".mia-kicker");
+  if (kicker) kicker.classList.toggle("warming", brain !== "local" && fish.available && !fish.loaded);
+  const kickerMood = $("#homeMoodLabel");
+  if (kickerMood && state.home && state.home.mood) kickerMood.textContent = state.home.mood;
+}
+
+function renderHomeNote(note) {
+  if (!note) return;
+  const el = $("#homeNote");
+  if (el) el.textContent = note.text || "";
+  const mood = $("#homeMoodLabel");
+  if (mood) mood.textContent = note.mood || (state.home && state.home.mood) || "warm";
+  const t = $("#homeNoteTime");
+  if (t) {
+    const d = new Date((note.created_at || Date.now() / 1000) * 1000);
+    t.textContent = "written by Mia · " + d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+  const greeting = $("#homeGreeting");
+  if (greeting && !greeting.dataset.locked) greeting.textContent = timeGreeting();
+}
+
+function renderHomeThreads(threads) {
+  const box = $("#homeThreads");
+  if (!box) return;
+  const rows = (threads || []).slice(0, 3);
+  if (!rows.length) { box.innerHTML = ""; return; }
+  box.innerHTML = `<span class="thread-label">threads we&rsquo;re holding</span>`;
+  rows.forEach((t) => {
+    const b = document.createElement("button");
+    b.className = "thread-chip";
+    b.type = "button";
+    b.textContent = t.title || "A chat";
+    b.addEventListener("click", () => openConversation(t.id));
+    box.appendChild(b);
+  });
+}
+
+async function loadMiaHome(force = false) {
+  if (state.homeLoading) return;
+  if (!force && state.home && Date.now() - state.homeAt < 20000) { renderHomeNote(state.home.note); renderHomeThreads(state.home.threads); return; }
+  state.homeLoading = true;
+  try {
+    if (force) await api("/api/mia/note", { method: "POST" });
+    const data = await api("/api/mia/home");
+    state.home = data;
+    renderHomeNote(data.note);
+    renderHomeThreads(data.threads);
+    const mood = $("#homeMoodLabel");
+    if (mood && data.mood) mood.textContent = data.mood;
+    state.homeAt = Date.now();
+  } catch {}
+  state.homeLoading = false;
+  updateBrainIndicators();
+}
+
 
 /* ------------------------------------------------------------- voice lab */
 
-const VOICE_SAMPLE = "Hey, I've been thinking about you. How was your day, really?";
+const VOICE_SAMPLE = "Hey you. I was just thinking about you. What took you so long?";
 const voicePreview = { ctx: null, node: null, id: null };
 
 async function renderVoiceLab() {
@@ -439,6 +555,7 @@ function renderMessages() {
   box.innerHTML = "";
   const msgs = (state.conv && state.conv.messages) || [];
   $("#empty").style.display = msgs.length ? "none" : "";
+  if (!msgs.length) { loadMiaHome(); updateBrainIndicators(); }
   msgs.forEach((m, i) => {
     if (m.role === "user") {
       const el = addMessage("user", m.content, m.id);
@@ -1083,6 +1200,7 @@ function sendLiveConfig() {
     speed: state.settings.mode === "sleep" ? Math.min(Number(state.settings.speed), 0.85) : Number(state.settings.speed),
     model: state.conv.model || state.defaultModel,
     provider_id: state.conv.provider_id || null,
+    brain: state.settings.brain || "fish",
     tools: true,
     sample_rate: 16000,
   });
@@ -1229,6 +1347,11 @@ async function startLiveCall() {
   $("#liveAmbBtn").classList.toggle("on", state.settings.ambience !== "off");
   $("#liveAmbBtn").textContent = state.settings.ambience === "off" ? "ambience" : state.settings.ambience;
   $("#liveToneSelect").value = state.settings.tone;
+  $("#liveBrainSelect").value = state.settings.brain || "fish";
+  updateBrainIndicators();
+  if ((state.settings.brain || "fish") !== "local") {
+    fetch("/api/fish/preload", { method: "POST" }).then(checkHealth).catch(() => {});
+  }
   renderLiveVoiceOptions();
   setLiveStatus("connecting", "Connecting…");
   acquireWakeLock();
@@ -1454,6 +1577,16 @@ async function startLiveCall() {
           setLiveStatus("listening", "Listening…");
           scheduleProactiveCheck();
         }
+      } else if (msg.type === "configured") {
+        if (msg.brain) {
+          const b = $("#liveBrainBadge");
+          if (b) b.textContent = msg.brain === "local" ? "Local" : brainLabel(msg.brain);
+          if (msg.fish_available !== undefined) state.fish = { available: !!msg.fish_available, loaded: !!msg.fish_loaded };
+          if (msg.brain !== "local" && msg.fish_available && !msg.fish_loaded) {
+            setLiveStatus("thinking", "Waking Fish…");
+          }
+          updateBrainIndicators();
+        }
       } else if (msg.type === "turn_start") {
         live.currentTurnId = msg.turn_id;
         live.curMiaText = "";
@@ -1463,6 +1596,7 @@ async function startLiveCall() {
       } else if (msg.type === "status") {
         $("#liveToolPill").textContent = msg.label + "…";
         $("#liveToolPill").hidden = false;
+        if (msg.label && msg.label.toLowerCase().includes("fish")) setLiveStatus("thinking", msg.label + "…");
       } else if (msg.type === "timer") {
         startTimer(msg.seconds, msg.label);
       } else if (msg.type === "memory_saved") {
@@ -2123,6 +2257,8 @@ function openSettings() {
   $("#studioEqCheck").checked = state.settings.studioEq !== false;
   $("#langSelect").value = state.settings.language;
   $("#toneSelect").value = state.settings.tone;
+  const brainSel = $("#brainSelect");
+  if (brainSel) brainSel.value = state.settings.brain || "fish";
   renderVoiceOptions();
   renderCustomVoices();
   renderProviders();
@@ -2212,7 +2348,7 @@ async function previewVoice() {
   const isDa = state.settings.language === "da" || state.settings.voice.startsWith("da_");
   const sample = isDa
     ? "Hej! Jeg er Mia. Hvordan går det med dig i dag?"
-    : "Hey, I'm Mia. Ready whenever you want to talk.";
+    : "Hey you. I was just thinking about you. What took you so long?";
   const res = await fetch("/api/tts", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -2394,7 +2530,38 @@ function bindUI() {
     toast(state.settings.theme === "light" ? "Light theme" : "Dark theme");
   });
   $("#emptyGlyph").addEventListener("click", startLiveCall);
+  $("#emptyGlyph").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); startLiveCall(); }
+  });
   $("#callToggle").addEventListener("click", startLiveCall);
+  $("#homeLiveBtn")?.addEventListener("click", startLiveCall);
+  $("#homePreviewBtn")?.addEventListener("click", previewVoice);
+  $("#homeSettingsBtn")?.addEventListener("click", openSettings);
+  $("#homeGreeting")?.addEventListener("click", () => {
+    const g = $("#homeGreeting");
+    if (g) { g.dataset.locked = g.dataset.locked ? "" : "1"; g.textContent = g.dataset.locked ? "Hey, you." : timeGreeting(); }
+  });
+  $("#newNoteBtn")?.addEventListener("click", async () => {
+    const btn = $("#newNoteBtn");
+    if (!btn || btn.disabled) return;
+    btn.disabled = true;
+    const old = btn.textContent;
+    btn.textContent = "thinking…";
+    try {
+      await loadMiaHome(true);
+      toast("A fresh thought from Mia");
+    } catch { toast("Couldn't think right now"); }
+    btn.disabled = false;
+    btn.textContent = old;
+  });
+  $("#liveBrainSelect")?.addEventListener("change", (e) => {
+    state.settings.brain = e.target.value;
+    saveSettings();
+    sendLiveConfig();
+    updateBrainIndicators();
+    if (state.settings.brain !== "local") fetch("/api/fish/preload", { method: "POST" }).then(checkHealth).catch(() => {});
+    toast(`Mind: ${brainLabel(state.settings.brain)}`);
+  });
 
   // Live Call Stage controls
   $("#liveCloseBtn").addEventListener("click", stopLiveCall);
@@ -2467,6 +2634,9 @@ function bindUI() {
     b.addEventListener("click", () => {
       state.settings.tone = b.dataset.tone;
       saveSettings();
+      const ts = $("#toneSelect"); if (ts) ts.value = state.settings.tone;
+      const lt = $("#liveToneSelect"); if (lt) lt.value = state.settings.tone;
+      if (live.active) sendLiveConfig();
       toast(`Persona: ${b.textContent}`);
     });
   });
@@ -2573,8 +2743,16 @@ function bindUI() {
     saveSettings();
     renderVoiceOptions();
   });
-  $("#toneSelect").addEventListener("change", (e) => { state.settings.tone = e.target.value; saveSettings(); });
-  $("#voiceSelect").addEventListener("change", (e) => { state.settings.voice = e.target.value; saveSettings(); });
+  $("#toneSelect").addEventListener("change", (e) => { state.settings.tone = e.target.value; saveSettings(); if (live.active) sendLiveConfig(); });
+  $("#brainSelect")?.addEventListener("change", (e) => {
+    state.settings.brain = e.target.value;
+    saveSettings();
+    updateBrainIndicators();
+    if (state.settings.brain !== "local") fetch("/api/fish/preload", { method: "POST" }).then(checkHealth).catch(() => {});
+    if (live.active) sendLiveConfig();
+    toast(`Live mind: ${brainLabel(state.settings.brain)}`);
+  });
+  $("#voiceSelect").addEventListener("change", (e) => { state.settings.voice = e.target.value; saveSettings(); updateBrainIndicators(); if (live.active) sendLiveConfig(); });
   $("#previewVoice").addEventListener("click", previewVoice);
   $("#speedRange").addEventListener("input", (e) => { state.settings.speed = Number(e.target.value); saveSettings(); });
   $("#speakCheck").addEventListener("change", (e) => { state.settings.speak = e.target.checked; saveSettings(); });
@@ -2664,7 +2842,7 @@ function setMode(mode) {
     state.settings.tone = "sleep";
     saveSettings();
   } else if (mode === "companion" && state.settings.tone === "sleep") {
-    state.settings.tone = "warm";
+    state.settings.tone = "flirty";
     saveSettings();
   }
   if (live.active) sendLiveConfig();
@@ -2790,6 +2968,7 @@ function syncChips() {
   chip.textContent = state.settings.speak ? "voice on" : "voice off";
   $$(".persona-pill").forEach((b) => b.classList.toggle("on", b.dataset.tone === state.settings.tone));
   updateAmbienceChip();
+  updateBrainIndicators();
 }
 
 function closeSidebar() {
