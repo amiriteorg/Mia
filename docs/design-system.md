@@ -8,9 +8,10 @@ language. A spoken exchange must never force a transcript into view.
 
 Use warm obsidian (#0C0B0E) with warm white text (#FAF6F1). Build
 rectangular glass from 4–8% white and a 1px fading inner highlight.
-Champagne (#E8C8B8) is the only accent, including status. No dashed
-borders. Reserve a round silhouette for the light itself and the primary
-action. Prefer native menus and system contrast on OS-owned surfaces.
+The light is the source of color. Flow from lagoon cyan (#36F3FF)
+through indigo (#5945FF) and violet (#B058FF) into coral (#FF677C)
+with peach highlights. Give the tiny icon a dark edge in daylight.
+Keep the surrounding controls neutral, with native contrast and spacing.
 
 In her room use local Newsreader for Mia’s words, including diary and
 note text, at 20–26px. Use Geist at 14–16px for structure in sentence
@@ -20,18 +21,24 @@ has at most seven visible controls above the fold.
 
 ## One motion system
 
-Draw the orb as overlapping folds of light around a luminous core. Scale
-the detail to the surface. In the menu bar, simplify the mesh to a few
-curves that survive at 18 points. In the room it occupies roughly half
-the hero. Only the orb breathes. Reduce Motion freezes phase while
-preserving distinct silhouettes. Never rely on hue or motion alone.
+At 22pt use the full silhouette. Keep its central mark readable
+even when resized or desaturated. Clicking opens a single native menu
+with a larger view of the same light. Show layered currents, fine
+filaments, reflected color and a soft halo against a still night sky.
+The menu needs no window, transcript or new permission.
+
+Use a continuous clock. Let the surface swell on a change of state,
+with no delay to the microphone or playback indicators. In active states
+a quick attack and slower fall follow voice level. Derive levels only
+from existing voice buffers. Reduce Motion stops both movement and
+metering effects. The unavailable state is a still, slashed light.
 
 | State | Light | Truth condition |
 | --- | --- | --- |
-| Resting | Small pearl, slow breath | Microphone closed, no pending reply. Dim and mark unavailable on failure. |
-| Here | Bright open halo and core | Explicit held shortcut only. Light the indicator before opening input and keep it through teardown. |
-| Thinking | Three folded lights | Released, audio submitted or awaiting reply, no playback. |
-| Speaking | Radiating lobes | Reply audio is playing. Remain lit through the last queued buffer even after server completion. |
+| Resting | Slow violet and cyan tide | Microphone closed, no pending reply. |
+| Here | Mint aperture with a bright core, widening on input | Explicit held shortcut only. Light the indicator before opening input and keep it through teardown. |
+| Thinking | Three violet lights chasing one another | Released, audio submitted or awaiting reply, no playback. |
+| Speaking | Coral waves following output amplitude | Reply audio is playing. Remain lit through the last queued buffer even after server completion. |
 
 Expose state and failure in words to VoiceOver and the menu. A new press
 interrupts playback. Never open the microphone from launch, a retry,
