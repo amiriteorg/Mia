@@ -84,7 +84,52 @@ targets:
       - target: Mia
       - package: Orb
         product: Presence
+  Wrist:
+    type: application
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources: [Wrist, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.amirite.mia.wrist
+        TARGETED_DEVICE_FAMILY: 4
+    info:
+      path: Generated/Wrist.plist
+      properties:
+        WKApplication: true
+        WKWatchOnly: true
+        NSMicrophoneUsageDescription: Speak to Mia when you tap the light.
+    entitlements:
+      path: Generated/Wrist.entitlements
+      properties:
+        com.apple.security.application-groups: [group.org.amirite.mia]
+    dependencies:
+      - package: Orb
+        product: Presence
+      - target: Light
+  Light:
+    type: app-extension
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources: [Complication, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.amirite.mia.wrist.light
+        TARGETED_DEVICE_FAMILY: 4
+    info:
+      path: Generated/Light.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Generated/Light.entitlements
+      properties:
+        com.apple.security.application-groups: [group.org.amirite.mia]
 schemes:
+  Wrist:
+    build:
+      targets:
+        Wrist: all
   Mia:
     build:
       targets:

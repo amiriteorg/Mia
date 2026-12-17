@@ -16,22 +16,30 @@ final class Attachment: UNNotificationServiceExtension {
     if let output { callback?(output) }
   }
 
-  override func didReceive(_ request: UNNotificationRequest,
-    withContentHandler handler: @escaping (UNNotificationContent) -> Void) {
+  override func didReceive(
+    _ request: UNNotificationRequest,
+    withContentHandler handler: @escaping (UNNotificationContent) -> Void
+  ) {
     finish = handler
     original = request.content
     guard let content = request.content.mutableCopy() as? UNMutableNotificationContent,
       let id = content.userInfo["note"] as? String, UUID(uuidString: id) != nil,
       let host = UserDefaults(suiteName: "group.org.amirite.mia")?.string(forKey: "host"),
       let url = URL(string: host), url.scheme == "https", Gateway.accepts(url)
-    else { deliver(); return }
+    else {
+      deliver()
+      return
+    }
     task = Task { @MainActor in
       do {
         let gateway = Gateway(base: url)
-        guard await gateway.ready(), gateway.noteID == id else { deliver(); return }
+        guard await gateway.ready(), gateway.noteID == id else {
+          deliver()
+          return
+        }
         let audio = try await gateway.note(id)
         try Task.checkCancellation()
-        let path = FileManager.default.temporaryDirectory.appendingPathComponent(id+".wav")
+        let path = FileManager.default.temporaryDirectory.appendingPathComponent(id + ".wav")
         try audio.write(to: path, options: [.atomic, .completeFileProtection])
         content.attachments = [try UNNotificationAttachment(identifier: id, url: path)]
         deliver(content)

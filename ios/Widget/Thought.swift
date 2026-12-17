@@ -1,5 +1,5 @@
-import WidgetKit
 import SwiftUI
+import WidgetKit
 
 struct Thought: TimelineEntry {
   var date = Date()
@@ -19,12 +19,14 @@ struct Schedule: TimelineProvider {
     let next = now < noon ? noon : Calendar.current.date(byAdding: .day, value: 1, to: day)!
     let slot = (now < noon ? day : noon).timeIntervalSince1970
     if store.double(forKey: "slot") < slot {
-      let recent = now.timeIntervalSince1970 - store.double(forKey: "sampled") < 12*3600
+      let recent = now.timeIntervalSince1970 - store.double(forKey: "sampled") < 12 * 3600
       store.set(recent ? store.string(forKey: "thought") : nil, forKey: "line")
       store.set(slot, forKey: "slot")
     }
-    completion(Timeline(entries: [Thought(line: store.string(forKey: "line") ?? "Call Mia")],
-                        policy: .after(next)))
+    completion(
+      Timeline(
+        entries: [Thought(line: store.string(forKey: "line") ?? "Call Mia")],
+        policy: .after(next)))
   }
 }
 
@@ -45,8 +47,11 @@ struct LightView: View {
   var body: some View {
     Button(intent: Talk()) {
       HStack {
-        Circle().fill(.radialGradient(colors: [.white, .white.opacity(0.1)], center: .center,
-          startRadius: 2, endRadius: 16)).frame(width: 32, height: 32)
+        Circle().fill(
+          .radialGradient(
+            colors: [.white, .white.opacity(0.1)], center: .center,
+            startRadius: 2, endRadius: 16)
+        ).frame(width: 32, height: 32)
         if family == .accessoryRectangular {
           Text(entry.line).font(.system(.caption, design: .serif)).lineLimit(2).privacySensitive()
         }
