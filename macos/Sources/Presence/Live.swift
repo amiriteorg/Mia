@@ -1,0 +1,269 @@
+import Foundation
+
+public enum Light: String, CaseIterable {
+  case resting, here, thinking, speaking
+}
+
+enum LiveError: Error, LocalizedError {
+  case offline, incompatible, invalidAudio, failed, silence, timeout, overloaded
+  var errorDescription: String? {
+    switch self {
+    case .offline: "Local server unavailable"
+    case .incompatible: "Update Mia’s local server before talking"
+    case .invalidAudio: "Audio device or format unavailable"
+    case .failed: "Reply interrupted"
+    case .silence: "No speech detected"
+    case .timeout: "Turn timed out"
+    case .overloaded: "Audio stream fell behind"
+    }
+  }
+}
+
+struct Event: Decodable {
+  let type: String
+  let conversation_id: String?
+  let local_only: Bool?
+  let turn_id: UInt32?
+  let channels: Int?
+  let sample_rate: Double?
+  let text: String?
+  let label: String?
+
+  func confirms(_ id: String) -> Bool {
+    type == "configured" && conversation_id == id && local_only == true
+  }
+}
+
+// One socket per press. The server's turn IDs are only unique within a socket.
+struct Reply {
+  var turn: UInt32?
+  var rate: Double?
+  var queued = 0
+  var done = false
+  var receivedAudio = false
+  var drained: Bool { done && queued == 0 }
+
+  mutating func receive(_ event: Event) throws {
+    if event.type == "error" || event.type == "cancelled" { throw LiveError.failed }
+    if event.type == "transcript", event.text?.isEmpty == true { throw LiveError.silence }
+    if event.type == "turn_start" { turn = event.turn_id }
+    guard let turn, event.turn_id == turn else { return }
+    if event.type == "audio_meta" {
+      guard event.channels == 1, let hz = event.sample_rate, (8000...96000).contains(hz)
+      else { throw LiveError.invalidAudio }
+      rate = hz
+    }
+    if event.type == "turn_done" {
+      guard receivedAudio else { throw LiveError.failed }
+      done = true
+    }
+  }
+
+  mutating func accept(_ data: Data) throws -> Double? {
+    guard data.count > 4, data.count.isMultiple(of: 2) else { throw LiveError.invalidAudio }
+    let id = data.withUnsafeBytes { UInt32(littleEndian: $0.loadUnaligned(as: UInt32.self)) }
+    guard !done, id == turn else { return nil }
+    guard let rate else { throw LiveError.invalidAudio }
+    receivedAudio = true
+    queued += 1
+    return rate
+  }
+}
+
+private final class Loopback: NSObject, URLSessionTaskDelegate {
+  // Don't follow an HTTP redirect off the loopback endpoint.
+  func urlSession(
+    _ session: URLSession, task: URLSessionTask,
+    willPerformHTTPRedirection response: HTTPURLResponse,
+    newRequest request: URLRequest
+  ) async -> URLRequest? { nil }
+}
+
+@MainActor
+public final class Gateway {
+  private let session: URLSession
+  private let root = URL(string: "http://127.0.0.1:8899/api/conversations")!
+  private let key = "MiaOrb.conversation"
+  private struct Conversation: Decodable {
+    let id: String
+    let provider_id: String?
+  }
+
+  public init() {
+    let config = URLSessionConfiguration.ephemeral
+    config.connectionProxyDictionary = [:]
+    config.timeoutIntervalForRequest = 10
+    config.httpShouldSetCookies = false
+    session = URLSession(configuration: config, delegate: Loopback(), delegateQueue: nil)
+  }
+
+  public func ready() async -> Bool {
+    let endpoint = URL(string: "http://127.0.0.1:8899/api/health")!
+    guard let (data, response) = try? await session.data(from: endpoint),
+      (response as? HTTPURLResponse)?.statusCode == 200,
+      let health = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+      let models = health["models"] as? [String: Bool]
+    else { return false }
+    return models["tts"] == true && (models["asr_fast"] == true || models["asr"] == true)
+  }
+
+  func conversation() async throws -> String {
+    if let id = UserDefaults.standard.string(forKey: key) {
+      let (data, response) = try await session.data(from: root.appendingPathComponent(id))
+      switch (response as? HTTPURLResponse)?.statusCode {
+      case 200:
+        let record = try JSONDecoder().decode(Conversation.self, from: data)
+        if record.id == id && record.provider_id == nil { return id }
+      case 404: break
+      default: throw LiveError.offline
+      }
+    }
+    try Task.checkCancellation()
+    var request = URLRequest(url: root)
+    request.httpMethod = "POST"
+    request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+    request.httpBody = Data("{}".utf8)
+    let (data, response) = try await session.data(for: request)
+    guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw LiveError.offline }
+    let record = try JSONDecoder().decode(Conversation.self, from: data)
+    guard record.provider_id == nil else { throw LiveError.incompatible }
+    UserDefaults.standard.set(record.id, forKey: key)
+    return record.id
+  }
+
+  func socket() -> URLSessionWebSocketTask {
+    session.webSocketTask(with: URL(string: "ws://127.0.0.1:8899/ws/live")!)
+  }
+}
+
+@MainActor
+public final class Turn {
+  private let speaker = Speaker()
+  private let input = Microphone()
+  private let gateway: Gateway
+  private var socket: URLSessionWebSocketTask?
+  private var task: Task<Void, Never>?
+  private var watchdog: Task<Void, Never>?
+  private var reply = Reply()
+  private var finished = false
+  public private(set) var holding = false
+  public var onState: (Light, String) -> Void = { _, _ in }
+  public var onFinish: (String?) -> Void = { _ in }
+  public var onPCM: (Data, Double) -> Void = { _, _ in }
+  public var onFallback: () -> Void = {}
+
+  public init(gateway: Gateway) { self.gateway = gateway }
+
+  public func press() {
+    guard task == nil, !finished else { return }
+    holding = true
+    onState(.here, "Microphone on · release to stop")
+    do {
+      let frames = try input.start()
+      deadline(seconds: 40)
+      start(frames, fixture: nil, deep: false)
+    } catch { stop(error.localizedDescription) }
+  }
+
+  public func release() {
+    guard holding else { return }
+    input.stop()
+    holding = false
+    onState(.thinking, "Waiting for Mia")
+    deadline(seconds: 90)
+  }
+
+  // Recorded integration probe uses the same upload, decoding and playback.
+  public func probe(_ pcm: Data, conversation: String, deep: Bool) {
+    speaker.muted = true
+    onState(.thinking, "Recorded probe")
+    deadline(seconds: 90)
+    start(
+      AsyncThrowingStream { stream in
+        stream.yield(pcm)
+        stream.finish()
+      }, fixture: conversation, deep: deep)
+  }
+
+  private func deadline(seconds: Int) {
+    watchdog?.cancel()
+    watchdog = Task { [weak self] in
+      do { try await Task.sleep(for: .seconds(seconds)) } catch { return }
+      self?.stop(LiveError.timeout.localizedDescription)
+    }
+  }
+
+  public func stop(_ message: String? = nil) {
+    guard !finished else { return }
+    finished = true
+    input.stop()
+    holding = false
+    speaker.stop()
+    watchdog?.cancel()
+    task?.cancel()
+    socket?.cancel(with: .goingAway, reason: nil)
+    onFinish(message)
+  }
+
+  private func start(_ frames: AsyncThrowingStream<Data, Error>, fixture: String?, deep: Bool) {
+    task = Task { [self] in
+      do {
+        let id: String
+        if let fixture { id = fixture } else { id = try await gateway.conversation() }
+        try Task.checkCancellation()
+        let ws = gateway.socket()
+        socket = ws
+        ws.resume()
+        let config: [String: Any] = [
+          "type": "config", "conversation_id": id, "brain": deep ? "fish_deep" : "fish",
+          "local_only": true, "tools": false, "sample_rate": 16000,
+          "language": "auto", "voice": "mia", "tone": "flirty",
+        ]
+        let payload = try JSONSerialization.data(withJSONObject: config)
+        try await ws.send(.string(String(decoding: payload, as: UTF8.self)))
+        guard case .string(let raw) = try await ws.receive(),
+          try JSONDecoder().decode(Event.self, from: Data(raw.utf8)).confirms(id)
+        else { throw LiveError.incompatible }
+        try await ws.send(.string(#"{"type":"speech_start"}"#))
+        for try await data in frames {
+          try Task.checkCancellation()
+          try await ws.send(.data(data))
+        }
+        try Task.checkCancellation()
+        try await ws.send(.string(#"{"type":"speech_end"}"#))
+        var fallback = false
+        while !reply.done {
+          let packet = try await ws.receive()
+          try Task.checkCancellation()
+          switch packet {
+          case .string(let raw):
+            let event = try JSONDecoder().decode(Event.self, from: Data(raw.utf8))
+            try reply.receive(event)
+            if event.type == "status", event.label?.contains("unavailable") == true {
+              fallback = true
+              onFallback()
+            }
+          case .data(let data):
+            guard let rate = try reply.accept(data) else { continue }
+            let pcm = Data(data.dropFirst(4))
+            try speaker.play(pcm, rate: rate) { [weak self] in
+              guard let self, !self.finished else { return }
+              self.reply.queued -= 1
+              if self.reply.drained {
+                self.stop()
+              } else if self.reply.queued == 0 {
+                self.onState(.thinking, "Waiting for audio")
+              }
+            }
+            onState(.speaking, fallback ? "Speaking via local fallback" : "Mia is speaking · hold to interrupt")
+            onPCM(pcm, rate)
+          @unknown default: throw LiveError.failed
+          }
+        }
+        if reply.drained { stop() }
+      } catch {
+        stop((error as? LiveError)?.localizedDescription ?? LiveError.offline.localizedDescription)
+      }
+    }
+  }
+}

@@ -24,6 +24,11 @@
 
 ## Repository map
 
+- `macos/` — optional AppKit menu-bar client. See `macos/README.md` and
+  `docs/adr-001-mac-presence.md`. Both verify profiles require Swift 6.
+  The orb must never capture outside an explicit hold or upload PCM
+  without the local-only acknowledgement. Preserve older PWA sessions.
+
 - `app/` — PRODUCTION CODE. `server.py` (FastAPI gateway, SQLite, `/api/*`, `/v1/*`), `engines.py`
   (MLX model loading/inference: LLM, ASR, TTS, voices), `live.py` (`/ws/live` duplex voice loop),
   `text_utils.py` (reasoning filter, tool interceptor, clause splitter), `tools.py` (web/wiki/weather/
@@ -60,7 +65,7 @@ environment, say so and record it as unverified.
 - Tool calls travel inside the text stream as single JSON lines and are executed server-side.
 - HTTP surface: `/api/*` (app) and `/v1/*` (OpenAI-compatible); `/ws/live` carries raw PCM duplex
   audio. Treat these shapes as contracts.
-- SQLite in WAL mode is the only persistence; provider API keys are Fernet-encrypted at rest and the
+- SQLite in WAL mode is the gateway persistence; provider API keys are Fernet-encrypted at rest and the
   key file, DB and model weights are gitignored.
 - A change that violates an invariant needs an ADR (`.agents/templates/ADR.md`) and a docs update in
   the same change.

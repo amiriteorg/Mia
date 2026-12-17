@@ -6,6 +6,9 @@ mid-sentence, or just sit with her — everything runs on your Mac with
 [MLX](https://github.com/ml-explore/mlx). No account, no cloud, no data
 collected.
 
+- **[Mac menu-bar orb](macos/README.md)** · Hold Control + Shift + Space
+  from another app. Release to finish, hold again to interrupt. The
+  separate local build uses the existing live server.
 - **Mia's own voice + persona:** an original, synthetic, warm and flirty female
   voice (`voice="mia"`, Chatterbox-Turbo cast from a designed reference) with
   the `flirty` default persona and softer alternatives. No celebrity cloning.

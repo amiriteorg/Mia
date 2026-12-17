@@ -7,6 +7,19 @@ actually in the repo as of December 17, 2026. Companion report:
 
 ![Mia's space](mia-home.png)
 
+## Presence update · 17 December
+
+The first native surface is the [Mac menu-bar orb](../macos/README.md).
+Its only conversation path is a global held shortcut. The web client
+described below remains the existing v1 interface pending N4.
+See [state rules](design-system.md), [ADR 001](adr-001-mac-presence.md)
+and [N1 evidence](../reports/mac-presence.md).
+
+The next human gate is a workday with the shortcut and a real mic.
+The memory migration and voice evaluation remain open. Subsequent
+presence work is grounded audio notes, native iPhone presence and then
+the web room for diary, notes and memory. The room has no composer.
+
 ## Design target
 
 Mia is a private, local companion with **her own voice, her own inner life,
