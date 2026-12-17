@@ -6,12 +6,16 @@ language. A spoken exchange must never force a transcript into view.
 
 ## Light and type
 
-Use warm obsidian (#0C0B0E) with warm white text (#FAF6F1). Build
-rectangular glass from 4–8% white and a 1px fading inner highlight.
-The light is the source of color. Flow from lagoon cyan (#36F3FF)
-through indigo (#5945FF) and violet (#B058FF) into coral (#FF677C)
-with peach highlights. Give the tiny icon a dark edge in daylight.
-Keep the surrounding controls neutral, with native contrast and spacing.
+Give the Mac menu a quiet graphite field (#0D0E10) with warm white
+type. Use one luminous material, from ember orange through apricot
+to near-white. Concentrate color in the folds of a single continuous
+form. Leave its center open. Keep the surrounding controls native.
+No decorative background, glossy shell, overlaid pictograms or badges.
+
+Set the Mac name and state on one baseline in SF Pro. Use the same
+two edges for the action and key equivalents below the artwork.
+Show a separate line only for permission instructions and failures.
+Use the editorial serif for Mia's words. Status text belongs to the UI.
 
 In her room use local Newsreader for Mia’s words, including diary and
 note text, at 20–26px. Use Geist at 14–16px for structure in sentence
@@ -21,24 +25,23 @@ has at most seven visible controls above the fold.
 
 ## One motion system
 
-At 22pt use the full silhouette. Keep its central mark readable
-even when resized or desaturated. Clicking opens a single native menu
-with a larger view of the same light. Show layered currents, fine
-filaments, reflected color and a soft halo against a still night sky.
-The menu needs no window, transcript or new permission.
+At 22pt draw a monochrome template image. Simplify the curves to
+a legible silhouette and let macOS choose the foreground. In the
+menu expand that silhouette into a family of thin luminous contours.
+Show depth through line density. Leave enough space for the contours
+to unfold. One gesture per state, readable with motion turned off.
 
-Use a continuous clock. Let the surface swell on a change of state,
-with no delay to the microphone or playback indicators. In active states
-a quick attack and slower fall follow voice level. Derive levels only
-from existing voice buffers. Reduce Motion stops both movement and
-metering effects. The unavailable state is a still, slashed light.
+Use the player clock for reply strength and existing input buffers
+for listening. Ease changes to the folds, keeping status and mic
+indication immediate. Reduce Motion freezes movement and metering
+effects. The unavailable state is a still, slashed outline.
 
-| State | Light | Truth condition |
+| State | Form | Truth condition |
 | --- | --- | --- |
-| Resting | Slow violet and cyan tide | Microphone closed, no pending reply. |
-| Here | Mint aperture with a bright core, widening on input | Explicit held shortcut only. Light the indicator before opening input and keep it through teardown. |
-| Thinking | Three violet lights chasing one another | Released, audio submitted or awaiting reply, no playback. |
-| Speaking | Coral waves following output amplitude | Reply audio is playing. Remain lit through the last queued buffer even after server completion. |
+| Resting | Slow, asymmetric open loop | Microphone closed, no pending reply. |
+| Here | Round aperture expanding with input, solid mic mark in the bar | Explicit held shortcut only. Light the indicator before opening input and keep it through teardown. |
+| Thinking | A loop folding across itself | Released, audio submitted or awaiting reply, no playback. |
+| Speaking | An undulating ribbon shaped by the voice | Reply audio is playing. Remain lit through the last queued buffer even after server completion. |
 
 Expose state and failure in words to VoiceOver and the menu. A new press
 interrupts playback. Never open the microphone from launch, a retry,
