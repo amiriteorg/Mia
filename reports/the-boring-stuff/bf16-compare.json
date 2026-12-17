@@ -1,0 +1,114 @@
+{
+  "8bit": {
+    "4": {
+      "dur": 0.71,
+      "gen_s": 5.49,
+      "span": 4.62,
+      "id": 0.491,
+      "aper": 0.527,
+      "asr": 1.0,
+      "heard": "relatable"
+    },
+    "11": {
+      "dur": 6.44,
+      "gen_s": 3.98,
+      "span": 4.62,
+      "id": 0.834,
+      "aper": 0.585,
+      "asr": 1.0,
+      "heard": "I don't know, I tried one of those assistants that's supposed to organize your life for a whole week.  It kept scheduling things I never agreed to."
+    },
+    "19": {
+      "dur": 7.91,
+      "gen_s": 6.56,
+      "span": 8.73,
+      "id": 0.251,
+      "aper": 0.545,
+      "asr": 1.0,
+      "heard": "Yeah, no I do.  I use it to summarize long threads.  That's it.  News, email, whatever.  It's boring and it's right and I don't have to read forty replies about a parking lot."
+    },
+    "30": {
+      "dur": 1.46,
+      "gen_s": 5.13,
+      "span": 10.53,
+      "id": 0.67,
+      "aper": 0.607,
+      "asr": 0.75,
+      "heard": "You say thank you to it, don't you?"
+    },
+    "42": {
+      "dur": 3.78,
+      "gen_s": 2.74,
+      "span": 7.57,
+      "id": 0.73,
+      "aper": 0.616,
+      "asr": 1.0,
+      "heard": "That's the quiet magic.  When it works, it's just a thing that answers.  You stop noticing it."
+    },
+    "49": {
+      "dur": 1.54,
+      "gen_s": 1.46,
+      "span": 4.67,
+      "id": 0.691,
+      "aper": 0.616,
+      "asr": 1.0,
+      "heard": "That's the whole pitch, honestly."
+    }
+  },
+  "bf16": {
+    "4": {
+      "dur": 0.67,
+      "gen_s": 1.7,
+      "span": 3.75,
+      "id": 0.474,
+      "aper": 0.527,
+      "asr": 1.0,
+      "heard": "relatable"
+    },
+    "11": {
+      "dur": 6.28,
+      "gen_s": 4.86,
+      "span": 5.74,
+      "id": 0.839,
+      "aper": 0.604,
+      "asr": 1.0,
+      "heard": "I don't know, I tried one of those assistants that's supposed to organize your life for a whole week.  It kept scheduling things I never agreed to."
+    },
+    "19": {
+      "dur": 8.7,
+      "gen_s": 8.56,
+      "span": 5.58,
+      "id": 0.109,
+      "aper": 0.448,
+      "asr": 1.0,
+      "heard": "Yeah, no, I do.  I use it to summarize long threads.  That's it.  News, email, whatever.  It's boring.  And it's right, and I don't have to read forty replies about a parking lot."
+    },
+    "30": {
+      "dur": 1.42,
+      "gen_s": 5.41,
+      "span": 10.33,
+      "id": 0.673,
+      "aper": 0.586,
+      "asr": 0.75,
+      "heard": "You say thank you to it, don't you?"
+    },
+    "42": {
+      "dur": 3.94,
+      "gen_s": 4.59,
+      "span": 7.76,
+      "id": 0.754,
+      "aper": 0.622,
+      "asr": 1.0,
+      "heard": "That's the quiet magic when it works.  It's just a thing that answers.  You stop noticing it."
+    },
+    "49": {
+      "dur": 1.35,
+      "gen_s": 1.59,
+      "span": 4.99,
+      "id": 0.734,
+      "aper": 0.634,
+      "asr": 1.0,
+      "heard": "That's the whole pitch, honestly."
+    }
+  }
+}

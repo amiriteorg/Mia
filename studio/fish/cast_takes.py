@@ -12,10 +12,11 @@ references and seeds, then measure:
   * ASR match to the script (Parakeet, padded so short clips are reliable)
   * natural f0 span (WORLD harvest, p10-p90 semitones around the line median)
   * speaker-embedding cosine to the host's corpus anchor (ECAPA, when >= 0.8 s)
-  * duration
+  * duration, plus a gentle pace prior toward the host's corpus words/second
+    on longer lines so the pick is not always the fastest take
 
 Takes that garble/drop words are rejected.  Among the rest, the highest
-score against the host's corpus f0 span, identity and ASR wins.  The selected
+score against the host's corpus f0 span, identity, ASR and pace wins.  The selected
 raw WAVs go into `<work>/cast/selected/` and `<work>/cast/selection.json`;
 `build_show.py --work <work>` picks them up automatically instead of rendering.
 
@@ -57,6 +58,10 @@ DEFAULT_REFS = {
 DEFAULT_SEEDS = {"default": 2, "Inner": 4}
 ASR_PAD_S = 0.35
 ASR_GAIN = 1.12
+# Natural speaking rates from data/dataset/clean.jsonl (median words/s).
+# Used as a gentle pace prior on longer lines so casting does not always pick
+# the fastest, most excitable take.
+CORPUS_WPS = {"Marques": 4.08, "Andrew": 3.87, "David": 3.80}
 
 
 def text_match(gold: str, heard: str) -> float:
@@ -133,14 +138,17 @@ def score_candidate(c: dict, speaker: str, tone: str, default_ref: str) -> float
     dur = float(c.get("duration_s") or 0.0)
     ident = float(c.get("identity") or 0.0)
     asr = float(c.get("asr") or 0.0)
-    if speaker in bs.INNER_SPEAKERS:
-        w_span, w_id = 0.82, 0.0
-    elif dur < 0.80:
-        w_span, w_id = 0.77, 0.05
-    else:
-        w_span, w_id = 0.62, 0.20
+    words = int(c.get("words") or 0)
     bonus = 0.02 if c["ref"] == default_ref else 0.0
-    return round(w_span * span_term + w_id * ident + 0.18 * asr + bonus, 5)
+    if speaker in bs.INNER_SPEAKERS:
+        return round(0.82 * span_term + 0.16 * asr + bonus, 5)
+    if dur < 0.80:
+        return round(0.75 * span_term + 0.07 * ident + 0.16 * asr + bonus, 5)
+    if words >= 6 and dur >= 1.2 and speaker in CORPUS_WPS:
+        wps = words / max(dur, 1e-3)
+        pace_term = max(0.0, 1.0 - abs(wps - CORPUS_WPS[speaker]) / (CORPUS_WPS[speaker] * 0.45))
+        return round(0.54 * span_term + 0.18 * ident + 0.16 * asr + 0.10 * pace_term + bonus, 5)
+    return round(0.62 * span_term + 0.20 * ident + 0.16 * asr + bonus, 5)
 
 
 def show_signature(show: dict, audition: dict) -> str:
@@ -268,6 +276,7 @@ def main() -> int:
             "ref": ref, "seed": seed, "wav": str(path.relative_to(work)),
             "duration_s": round(len(y) / sr, 3), "f0_span": round(span, 2), "f0_median": round(med, 1),
             "identity": round(ident, 3), "asr": round(text_match(p["text"], heard), 3), "heard": heard,
+            "words": len(p["text"].split()),
         }
         c["score"] = score_candidate(c, p["speaker"], p["tone"], p["default_ref"])
         return c
@@ -318,8 +327,8 @@ def main() -> int:
 
     payload = {
         "script": str(script_path), "signature": sig,
-        "config": {"refs": refs_by_speaker, "seeds": seeds_cfg, "fallback": fallback_extra,
-                   "min_asr": min_asr, "base_seed": base_seed},
+        "config": {"model": args.model, "refs": refs_by_speaker, "seeds": seeds_cfg,
+                   "fallback": fallback_extra, "min_asr": min_asr, "base_seed": base_seed},
         "turns": out_turns,
     }
     sel_file.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")

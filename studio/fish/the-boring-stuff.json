@@ -1,0 +1,487 @@
+{
+  "title": "The Boring Stuff — a normal conversation about AI",
+  "timeline": "overlap",
+  "world_inflect": false,
+  "outro_gap": 0.8,
+  "note": "A normal three-host conversation, no game-show frame, no SFX, no inner-voice FX. Natural overlapping banter rendered with the v4 straight-TTS casting engine; no WORLD on voices.",
+  "audition": {
+    "refs": {
+      "Marques": [
+        "amphion",
+        "refa"
+      ],
+      "Andrew": [
+        "amphion",
+        "refb"
+      ],
+      "David": [
+        "refb",
+        "amphion"
+      ]
+    },
+    "seeds": {
+      "default": 2
+    },
+    "fallback": 2,
+    "min_asr": 0.86,
+    "base_seed": 1000
+  },
+  "turns": [
+    {
+      "speaker": "Marques",
+      "text": "Okay, genuine question. What's one thing AI actually does for you? Not the demo. The thing you keep using.",
+      "tone": "neutral",
+      "gain_db": 0.0,
+      "gap_before": 0.45,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "Oh, easily. The tiny stuff.",
+      "tone": "soft",
+      "gain_db": -0.2,
+      "gap_before": 0.16,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Marques",
+      "text": "Like what?",
+      "tone": "neutral",
+      "gain_db": 0.0,
+      "gap_before": 0.06,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "Okay, so—last night I'm standing in my kitchen, holding a spoon, and I have completely forgotten why I came in here.",
+      "tone": "warm",
+      "gain_db": 0.1,
+      "gap_before": 0.12,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Relatable.",
+      "tone": "deadpan",
+      "gain_db": -0.2,
+      "gap_before": 0.06,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "And instead of trying to remember, I just said out loud, 'Hey, what was I doing?'",
+      "tone": "warm",
+      "gain_db": 0.1,
+      "gap_before": 0.1,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Marques",
+      "text": "Please tell me something answered.",
+      "tone": "neutral",
+      "gain_db": 0.0,
+      "gap_before": 0.08,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "Something answered. It said, 'You were making coffee.'",
+      "tone": "warm",
+      "gain_db": 0.1,
+      "gap_before": 0.06,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "You needed a computer to tell you that.",
+      "tone": "deadpan",
+      "gain_db": -0.1,
+      "gap_before": 0.05,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "I needed something to tell me that. It happened to be a computer.",
+      "tone": "warm",
+      "gain_db": 0.1,
+      "gap_before": 0.04,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Marques",
+      "text": "See, that's the part people miss. It's not the flashy stuff. It's the tiny memory thing.",
+      "tone": "neutral",
+      "gain_db": 0.0,
+      "gap_before": 0.28,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "I don't know. I tried one of those assistants that's supposed to organize your life. For a whole week. It kept scheduling things I never agreed to.",
+      "tone": "deadpan",
+      "gain_db": -0.1,
+      "gap_before": 0.3,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "Marques",
+      "text": "Like what?",
+      "tone": "neutral",
+      "gain_db": 0.0,
+      "gap_before": 0.08,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "It put 'dentist' on my calendar at eight p.m. on a Saturday.",
+      "tone": "deadpan",
+      "gain_db": -0.1,
+      "gap_before": 0.05,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "Maybe it was looking out for you.",
+      "tone": "soft",
+      "gain_db": 0.1,
+      "gap_before": 0.12,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "It was not.",
+      "tone": "deadpan",
+      "gain_db": -0.1,
+      "gap_before": 0.04,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "Marques",
+      "text": "So your bar is, 'does not book me a dentist appointment on a Saturday night.'",
+      "tone": "neutral",
+      "gain_db": 0.0,
+      "gap_before": 0.22,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "That's the floor. Yes.",
+      "tone": "deadpan",
+      "gain_db": -0.2,
+      "gap_before": 0.08,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "But you still use it for something, though. Right?",
+      "tone": "soft",
+      "gain_db": 0.1,
+      "gap_before": 0.12,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Yeah, no, I do. I use it to summarize long threads. That's it. News, email, whatever. It's boring, and it's right, and I don't have to read forty replies about a parking lot.",
+      "tone": "neutral",
+      "gain_db": -0.1,
+      "gap_before": 0.1,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "Marques",
+      "text": "That's the thing. Boring and right beats impressive and wrong.",
+      "tone": "neutral",
+      "gain_db": 0.0,
+      "gap_before": 0.22,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "Every time.",
+      "tone": "soft",
+      "gain_db": -0.1,
+      "gap_before": 0.05,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Marques",
+      "text": "I use it the same way. Not to write things for me. Just to get me started. I'll be staring at a blank subject line like it's a final exam.",
+      "tone": "neutral",
+      "gain_db": 0.1,
+      "gap_before": 0.16,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "The subject line is always the hardest part.",
+      "tone": "soft",
+      "gain_db": -0.1,
+      "gap_before": 0.08,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Marques",
+      "text": "Right? And it's not even that I can't write it. I just need something to react to.",
+      "tone": "neutral",
+      "gain_db": 0.1,
+      "gap_before": 0.06,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "So it's a fancy way of getting unstuck.",
+      "tone": "deadpan",
+      "gain_db": 0.0,
+      "gap_before": 0.06,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "Marques",
+      "text": "That's all it is. A fancy way of getting unstuck.",
+      "tone": "neutral",
+      "gain_db": 0.0,
+      "gap_before": 0.1,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "And the fancy part is when it talks back.",
+      "tone": "soft",
+      "gain_db": -0.1,
+      "gap_before": 0.06,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Marques",
+      "text": "Okay, voice assistant guy. Explain yourself.",
+      "tone": "bright",
+      "gain_db": 0.2,
+      "gap_before": 0.26,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "What? It's nice to talk sometimes. I sit at a desk all day. I say 'what's the weather' and something answers me. It's friendly.",
+      "tone": "soft",
+      "gain_db": 0.1,
+      "gap_before": 0.1,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "You say 'thank you' to it, don't you.",
+      "tone": "deadpan",
+      "gain_db": 0.0,
+      "gap_before": 0.12,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "I do.",
+      "tone": "soft",
+      "gain_db": 0.0,
+      "gap_before": 0.04,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "I knew it.",
+      "tone": "deadpan",
+      "gain_db": -0.1,
+      "gap_before": 0.04,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "And I don't think that's weird. It's practice. It keeps me polite.",
+      "tone": "warm",
+      "gain_db": 0.2,
+      "gap_before": 0.1,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Marques",
+      "text": "To the machine.",
+      "tone": "neutral",
+      "gain_db": 0.0,
+      "gap_before": 0.08,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "To the machine. And to the people I talk to after.",
+      "tone": "warm",
+      "gain_db": 0.2,
+      "gap_before": 0.06,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Marques",
+      "text": "Okay, that's actually a good point.",
+      "tone": "neutral",
+      "gain_db": 0.1,
+      "gap_before": 0.22,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Fine, I'll allow it. But it has to be fast, though. If I say something and it takes three seconds to think, I'm already gone.",
+      "tone": "neutral",
+      "gain_db": 0.0,
+      "gap_before": 0.18,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "That's because you talk fast.",
+      "tone": "soft",
+      "gain_db": 0.0,
+      "gap_before": 0.04,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "I type fast, too.",
+      "tone": "deadpan",
+      "gain_db": 0.0,
+      "gap_before": 0.04,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "Marques",
+      "text": "He does. I've seen it.",
+      "tone": "neutral",
+      "gain_db": 0.0,
+      "gap_before": 0.05,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "The best part of mine is that it just lives on the laptop. No login, no loading. I ask, it answers, it's there.",
+      "tone": "warm",
+      "gain_db": 0.1,
+      "gap_before": 0.22,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Marques",
+      "text": "That's the quiet magic. When it works, it's just a thing that answers. You stop noticing it.",
+      "tone": "warm",
+      "gain_db": 0.0,
+      "gap_before": 0.2,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Until it doesn't.",
+      "tone": "deadpan",
+      "gain_db": -0.1,
+      "gap_before": 0.08,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "Oh, it definitely doesn't. I asked it for a recipe last week and it forgot the garlic.",
+      "tone": "warm",
+      "gain_db": 0.1,
+      "gap_before": 0.1,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Marques",
+      "text": "How do you forget the garlic?",
+      "tone": "neutral",
+      "gain_db": 0.0,
+      "gap_before": 0.08,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "No idea. It was very confident about it, too.",
+      "tone": "soft",
+      "gain_db": 0.0,
+      "gap_before": 0.05,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "They always are.",
+      "tone": "deadpan",
+      "gain_db": -0.1,
+      "gap_before": 0.06,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "Marques",
+      "text": "So what's the takeaway? AI is good for remembering, summarizing, and not making you feel stupid when you forget why you're in the kitchen?",
+      "tone": "neutral",
+      "gain_db": 0.0,
+      "gap_before": 0.28,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "That's the whole pitch, honestly.",
+      "tone": "warm",
+      "gain_db": 0.1,
+      "gap_before": 0.1,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "I'd add one more. Knowing when to shut up.",
+      "tone": "deadpan",
+      "gain_db": 0.0,
+      "gap_before": 0.1,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "Marques",
+      "text": "And when to say thank you?",
+      "tone": "bright",
+      "gain_db": 0.1,
+      "gap_before": 0.08,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "That's not the machine. That's me.",
+      "tone": "warm",
+      "gain_db": 0.1,
+      "gap_before": 0.08,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Marques",
+      "text": "Fair enough. Boring, fast, and polite. That's the whole review.",
+      "tone": "warm",
+      "gain_db": 0.0,
+      "gap_before": 0.22,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Put it on a bumper sticker.",
+      "tone": "deadpan",
+      "gain_db": 0.0,
+      "gap_before": 0.1,
+      "ref": "amphion"
+    },
+    {
+      "speaker": "David",
+      "text": "I'd buy that bumper sticker.",
+      "tone": "soft",
+      "gain_db": 0.1,
+      "gap_before": 0.05,
+      "ref": "refb"
+    },
+    {
+      "speaker": "Marques",
+      "text": "And I'd probably ask an AI where to put it.",
+      "tone": "neutral",
+      "gain_db": 0.1,
+      "gap_before": 0.12,
+      "ref": "amphion"
+    }
+  ]
+}

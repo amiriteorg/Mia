@@ -5,6 +5,10 @@ Waveform voice clones. David answers three trick questions twice — fast
 (instinct, no thinking) and careful (real `<think>` trace, narrated by Andrew
 through an "inside David's head" effect) — then gives the answer.
 
+- **Normal dialogue — "The Boring Stuff":** `samples/fish-realtime/the-boring-stuff-normal-dialogue.m4a`
+  — 2:25, plain three-host conversation (no game show, no SFX/music, no inner
+  voice), cast with the full-precision Qwen3-TTS bf16 checkpoint. Script:
+  `the-boring-stuff.json`. Report: `reports/the-boring-stuff.md`.
 - **v4, the casting pass — cake and eat it:** `samples/fish-realtime/deepthink-with-david-v4.m4a`
   — 2:52, v2 acting/timeline + v3 wording, but inflection comes from
   auditioning straight TTS takes across host references and seeds (ASR,
@@ -151,7 +155,9 @@ safe references and seeds (default 2 refs × 2 seeds; Inner 1 ref × 4 seeds —
   synthesis);
 - **ECAPA speaker cosine** to corpus anchors (for clips ≥ 0.8 s; downweighted
   on short lines where embeddings are noisy);
-- **duration** sanity (runaway guard already rejects loops).
+- **duration / pace** sanity (runaway guard rejects loops; a gentle prior
+  toward the host's corpus words/second on longer lines keeps casting from
+  always picking the fastest take).
 
 Takes are scored toward the same host/style targets as v3: width up to 1.15×
 target earns full credit, flat takes get partial credit, over-wide takes
@@ -180,6 +186,34 @@ picks: Marques refa 16 / amphion 1, David refb 15 / amphion 8, Andrew amphion
 selected line exceeded 16.5 st. Trade-off: per-turn f0 span is linear with
 4 candidates; more seeds/refs or relaxed `min_asr` changes the pool. See
 `reports/deepthink-with-david-v4.md` for numbers and caveats.
+
+## Normal dialogue — "The Boring Stuff" (2:25)
+
+A plain 57-turn conversation about the boring AI features that actually stick:
+no game-show frame, no SFX, no music, no `Inner` voice. Script:
+`studio/fish/the-boring-stuff.json`.
+
+```sh
+.venv/bin/python studio/fish/cast_takes.py studio/fish/the-boring-stuff.json \
+  --work /tmp/boring-work --model /path/to/Qwen3-TTS-12Hz-1.7B-Base-bf16
+.venv/bin/python studio/fish/build_show.py studio/fish/the-boring-stuff.json \
+  --work /tmp/boring-work --out /tmp/boring-raw.wav --no-music
+```
+
+`cast_takes.py --model` accepts any MLX Qwen3-TTS Base directory; for this
+dialogue it was the full-precision bf16 checkpoint
+(`mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16`, 4.54 GB). A controlled 6-line
+A/B against 8-bit showed **no clear precision win** (median identity +0.004,
+mean −0.014 driven by one bad take, f0 unchanged, ASR equal) — take variance
+is bigger than 8-bit vs bf16. The quality gain here came from casting, a fresh
+conversation and clean refs. 228 candidates, 57/57 selected ASR-clean; cast
+refs Marques refa 16/amphion 4, Andrew amphion 15/refb 1, David refb 13/amphion 8.
+
+Final-mix numbers vs v4: f0 spans Marques **10.37** / Andrew **6.31** /
+David **11.03** st (pooled **9.92** vs 8.10); identity **0.706 / 0.662 / 0.686**
+(mean **0.686** vs v4 0.620); 4.10 words/s overall, median turn gap 0.08 s
+(36/56 ≤ 0.10 s), −16.0 LUFS, LRA 4.1, −1.5 dBFS peak, 4.3 MB AAC 256k. See
+`reports/the-boring-stuff.md`.
 In overlap mode, a turn after a ding can start at `gap_before: -0.22`, riding
 the decaying bell; `gap_before: -0.22` after an Inner line starts the reply in
 the reverb tail, after the dry words have finished.

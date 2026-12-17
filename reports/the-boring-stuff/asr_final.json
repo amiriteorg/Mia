@@ -1,0 +1,435 @@
+{
+  "text": "Okay, genuine question.  What's one thing AI actually does for you?  Not the demo, the thing you keep using.  Oh, easily the tiny stuff.  Like what Okay, so last night I'm standing in my kitchen holding a spoon and I have completely forgotten why I came in here.  Relatable.  And instead of trying to remember, I just said out loud, hey, what was I doing?  Please tell me something answered.  Something answered.  It said you were making coffee.  You needed a computer to tell you that.  I needed something to tell me that it happened to be a computer.  See, that's the part people miss.  It's not the flashy stuff.  It's the tiny memory thing.  I don't know.  I tried one of those assistants that's supposed to organize your life for a whole week.  It kept scheduling things I never agreed to.  Like what?  Put dentist on my calendar at 8 p.m.  on a Saturday.  Maybe it was looking out for you.  It was not so your bar is does not book me a dentist appointment on a Saturday night.  That's the floor, yes.  But you still use it for something though, right?  Yeah, no I do.  I use it to summarize long threads.  That's it.  News, email, whatever.  It's boring and it's right.  And I don't have to read 40 replies about a parking lot.  That's the thing.  Boring and right beats impressive and wrong.  Every time I use it the same way, not to write things for me, just to get me started.  I'll be staring at a blank subject line like it's a final exam.  The subject line is always the hardest part.  Right?  And it's not even that I can't write it.  I just need something to react to.  So it's a fancy way of getting unstuck.  That's all it is.  A fancy way of getting unstuck.  And the fancy part is when it talks back Okay, voice assistant guy, explain yourself.  What it's nice to talk.  Sometimes I sit at a desk all day, I say, What's the weather?  And something answers me.  It's friendly.  You say thank you to it, don't you?  I do.  I knew it.  And I don't think that's weird.  It's practice.  It keeps me polite to the machine.  To the machine and to the people I talk to after.  Okay, that's actually a good point.  Fine, I'll allow it, but it has to be fast though.  If I say something and it takes three seconds to think I'm already gone.  That's because you talk fast.  I type fast too.  He does.  I've seen it.  The best part of mine is that it just lives on the laptop, no login, no loading.  I ask, it answers.  It's there.  That's the quiet magic when it works.  It's just a thing that answers.  You stop noticing it.  Until it doesn't?  Oh, it definitely doesn't.  I asked it for a recipe last week and it forgot the garlic.  How do you forget the garlic?  No idea.  It was very confident about it too.  They always are.  So what's the takeaway?  AI is good for remembering, summarizing, and not making you feel stupid when you forget why you're in the kitchen.  That's the whole pitch, honestly.  I'd add one more knowing when to shut up.  And when to say thank you.  That's not the machine.  That's me.  Fair enough.  Boring, fast, and polite.  That's the whole review.  Put it on a bumper sticker?  I'd buy that bumper sticker and I'd probably ask an AI where to put it.",
+  "sentences": [
+    {
+      "start": 0.48,
+      "end": 1.7600000000000002,
+      "text": " Okay, genuine question."
+    },
+    {
+      "start": 1.7599999999999998,
+      "end": 3.6799999999999997,
+      "text": " What's one thing AI actually does for you?"
+    },
+    {
+      "start": 3.6799999999999997,
+      "end": 5.6000000000000005,
+      "text": " Not the demo, the thing you keep using."
+    },
+    {
+      "start": 5.6000000000000005,
+      "end": 7.279999999999999,
+      "text": " Oh, easily the tiny stuff."
+    },
+    {
+      "start": 7.279999999999999,
+      "end": 12.72,
+      "text": " Like what Okay, so last night I'm standing in my kitchen holding a spoon and I have completely forgotten why I came in here."
+    },
+    {
+      "start": 12.72,
+      "end": 13.360000000000001,
+      "text": " Relatable."
+    },
+    {
+      "start": 13.360000000000001,
+      "end": 16.639999999999997,
+      "text": " And instead of trying to remember, I just said out loud, hey, what was I doing?"
+    },
+    {
+      "start": 16.64,
+      "end": 18.0,
+      "text": " Please tell me something answered."
+    },
+    {
+      "start": 18.0,
+      "end": 18.64,
+      "text": " Something answered."
+    },
+    {
+      "start": 18.64,
+      "end": 20.0,
+      "text": " It said you were making coffee."
+    },
+    {
+      "start": 20.240000000000002,
+      "end": 21.84,
+      "text": " You needed a computer to tell you that."
+    },
+    {
+      "start": 21.84,
+      "end": 24.4,
+      "text": " I needed something to tell me that it happened to be a computer."
+    },
+    {
+      "start": 24.4,
+      "end": 26.0,
+      "text": " See, that's the part people miss."
+    },
+    {
+      "start": 26.0,
+      "end": 27.439999999999998,
+      "text": " It's not the flashy stuff."
+    },
+    {
+      "start": 27.439999999999998,
+      "end": 28.88,
+      "text": " It's the tiny memory thing."
+    },
+    {
+      "start": 28.880000000000003,
+      "end": 29.28,
+      "text": " I don't know."
+    },
+    {
+      "start": 29.28,
+      "end": 33.04,
+      "text": " I tried one of those assistants that's supposed to organize your life for a whole week."
+    },
+    {
+      "start": 33.04,
+      "end": 35.28,
+      "text": " It kept scheduling things I never agreed to."
+    },
+    {
+      "start": 35.28,
+      "end": 35.76,
+      "text": " Like what?"
+    },
+    {
+      "start": 35.92,
+      "end": 38.08,
+      "text": " Put dentist on my calendar at 8 p.m."
+    },
+    {
+      "start": 37.92,
+      "end": 38.72,
+      "text": " on a Saturday."
+    },
+    {
+      "start": 38.96,
+      "end": 40.32,
+      "text": " Maybe it was looking out for you."
+    },
+    {
+      "start": 40.32,
+      "end": 44.88,
+      "text": " It was not so your bar is does not book me a dentist appointment on a Saturday night."
+    },
+    {
+      "start": 44.88,
+      "end": 46.24,
+      "text": " That's the floor, yes."
+    },
+    {
+      "start": 46.24,
+      "end": 48.160000000000004,
+      "text": " But you still use it for something though, right?"
+    },
+    {
+      "start": 48.16,
+      "end": 49.04,
+      "text": " Yeah, no I do."
+    },
+    {
+      "start": 49.04,
+      "end": 50.959999999999994,
+      "text": " I use it to summarize long threads."
+    },
+    {
+      "start": 50.96,
+      "end": 51.36,
+      "text": " That's it."
+    },
+    {
+      "start": 51.36,
+      "end": 52.56,
+      "text": " News, email, whatever."
+    },
+    {
+      "start": 52.56,
+      "end": 53.68,
+      "text": " It's boring and it's right."
+    },
+    {
+      "start": 53.68,
+      "end": 56.0,
+      "text": " And I don't have to read 40 replies about a parking lot."
+    },
+    {
+      "start": 56.4,
+      "end": 56.879999999999995,
+      "text": " That's the thing."
+    },
+    {
+      "start": 56.88,
+      "end": 59.120000000000005,
+      "text": " Boring and right beats impressive and wrong."
+    },
+    {
+      "start": 59.12,
+      "end": 63.599999999999994,
+      "text": " Every time I use it the same way, not to write things for me, just to get me started."
+    },
+    {
+      "start": 63.6,
+      "end": 66.32,
+      "text": " I'll be staring at a blank subject line like it's a final exam."
+    },
+    {
+      "start": 66.32,
+      "end": 68.39999999999999,
+      "text": " The subject line is always the hardest part."
+    },
+    {
+      "start": 68.4,
+      "end": 68.64,
+      "text": " Right?"
+    },
+    {
+      "start": 68.64,
+      "end": 70.08,
+      "text": " And it's not even that I can't write it."
+    },
+    {
+      "start": 70.08,
+      "end": 71.52,
+      "text": " I just need something to react to."
+    },
+    {
+      "start": 71.52,
+      "end": 73.27999999999999,
+      "text": " So it's a fancy way of getting unstuck."
+    },
+    {
+      "start": 73.28,
+      "end": 74.0,
+      "text": " That's all it is."
+    },
+    {
+      "start": 74.0,
+      "end": 75.6,
+      "text": " A fancy way of getting unstuck."
+    },
+    {
+      "start": 75.6,
+      "end": 81.03999999999999,
+      "text": " And the fancy part is when it talks back Okay, voice assistant guy, explain yourself."
+    },
+    {
+      "start": 81.04,
+      "end": 82.48,
+      "text": " What it's nice to talk."
+    },
+    {
+      "start": 82.48,
+      "end": 85.04,
+      "text": " Sometimes I sit at a desk all day, I say, What's the weather?"
+    },
+    {
+      "start": 85.04,
+      "end": 86.0,
+      "text": " And something answers me."
+    },
+    {
+      "start": 86.0,
+      "end": 86.64,
+      "text": " It's friendly."
+    },
+    {
+      "start": 86.64,
+      "end": 87.84,
+      "text": " You say thank you to it, don't you?"
+    },
+    {
+      "start": 88.08,
+      "end": 88.55999999999999,
+      "text": " I do."
+    },
+    {
+      "start": 88.56,
+      "end": 89.12,
+      "text": " I knew it."
+    },
+    {
+      "start": 89.12,
+      "end": 90.16,
+      "text": " And I don't think that's weird."
+    },
+    {
+      "start": 90.16,
+      "end": 90.88,
+      "text": " It's practice."
+    },
+    {
+      "start": 90.88,
+      "end": 92.47999999999999,
+      "text": " It keeps me polite to the machine."
+    },
+    {
+      "start": 92.64,
+      "end": 95.75999999999999,
+      "text": " To the machine and to the people I talk to after."
+    },
+    {
+      "start": 95.76,
+      "end": 97.11999999999999,
+      "text": " Okay, that's actually a good point."
+    },
+    {
+      "start": 97.28,
+      "end": 99.52,
+      "text": " Fine, I'll allow it, but it has to be fast though."
+    },
+    {
+      "start": 99.52,
+      "end": 102.39999999999999,
+      "text": " If I say something and it takes three seconds to think I'm already gone."
+    },
+    {
+      "start": 102.4,
+      "end": 103.67999999999999,
+      "text": " That's because you talk fast."
+    },
+    {
+      "start": 103.68,
+      "end": 105.03999999999999,
+      "text": " I type fast too."
+    },
+    {
+      "start": 105.03999999999999,
+      "end": 105.44,
+      "text": " He does."
+    },
+    {
+      "start": 105.44,
+      "end": 106.08,
+      "text": " I've seen it."
+    },
+    {
+      "start": 106.08,
+      "end": 109.92,
+      "text": " The best part of mine is that it just lives on the laptop, no login, no loading."
+    },
+    {
+      "start": 110.08,
+      "end": 111.36,
+      "text": " I ask, it answers."
+    },
+    {
+      "start": 111.36,
+      "end": 112.0,
+      "text": " It's there."
+    },
+    {
+      "start": 112.0,
+      "end": 113.84,
+      "text": " That's the quiet magic when it works."
+    },
+    {
+      "start": 113.84,
+      "end": 115.11999999999999,
+      "text": " It's just a thing that answers."
+    },
+    {
+      "start": 115.12,
+      "end": 116.16,
+      "text": " You stop noticing it."
+    },
+    {
+      "start": 116.16,
+      "end": 117.12,
+      "text": " Until it doesn't?"
+    },
+    {
+      "start": 117.12,
+      "end": 118.08,
+      "text": " Oh, it definitely doesn't."
+    },
+    {
+      "start": 118.08,
+      "end": 120.24,
+      "text": " I asked it for a recipe last week and it forgot the garlic."
+    },
+    {
+      "start": 120.24,
+      "end": 121.36,
+      "text": " How do you forget the garlic?"
+    },
+    {
+      "start": 121.36,
+      "end": 122.0,
+      "text": " No idea."
+    },
+    {
+      "start": 122.0,
+      "end": 123.84,
+      "text": " It was very confident about it too."
+    },
+    {
+      "start": 123.84,
+      "end": 125.03999999999999,
+      "text": " They always are."
+    },
+    {
+      "start": 125.03999999999999,
+      "end": 126.16,
+      "text": " So what's the takeaway?"
+    },
+    {
+      "start": 126.16,
+      "end": 130.79999999999998,
+      "text": " AI is good for remembering, summarizing, and not making you feel stupid when you forget why you're in the kitchen."
+    },
+    {
+      "start": 130.8,
+      "end": 132.0,
+      "text": " That's the whole pitch, honestly."
+    },
+    {
+      "start": 132.0,
+      "end": 134.0,
+      "text": " I'd add one more knowing when to shut up."
+    },
+    {
+      "start": 134.0,
+      "end": 135.12,
+      "text": " And when to say thank you."
+    },
+    {
+      "start": 135.12,
+      "end": 136.0,
+      "text": " That's not the machine."
+    },
+    {
+      "start": 136.0,
+      "end": 136.64000000000001,
+      "text": " That's me."
+    },
+    {
+      "start": 136.64,
+      "end": 137.44,
+      "text": " Fair enough."
+    },
+    {
+      "start": 137.44,
+      "end": 139.04,
+      "text": " Boring, fast, and polite."
+    },
+    {
+      "start": 139.04,
+      "end": 140.0,
+      "text": " That's the whole review."
+    },
+    {
+      "start": 140.0,
+      "end": 141.20000000000002,
+      "text": " Put it on a bumper sticker?"
+    },
+    {
+      "start": 141.2,
+      "end": 144.48000000000002,
+      "text": " I'd buy that bumper sticker and I'd probably ask an AI where to put it."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "v4": {
+    "f0_span_median": {
+      "Marques": 10.84,
+      "Andrew": 6.51,
+      "David": 9.22,
+      "Inner": 6.19
+    },
+    "f0_span_voices_median": 8.1,
+    "identity": {
+      "Marques": 0.632,
+      "Andrew": 0.663,
+      "David": 0.586
+    },
+    "identity_voices_mean": 0.62,
+    "rms_dbfs": {
+      "Marques": -16.8,
+      "Andrew": -18.8,
+      "David": -16.8,
+      "Inner": -23.0
+    },
+    "duration_s": 172.15,
+    "turns": 58,
+    "gaps_lt_0.03": 5,
+    "overlaps": 4
+  },
+  "normal": {
+    "f0_span_median": {
+      "Marques": 10.37,
+      "Andrew": 6.31,
+      "David": 11.03
+    },
+    "f0_span_voices_median": 9.92,
+    "identity": {
+      "Marques": 0.706,
+      "Andrew": 0.662,
+      "David": 0.686
+    },
+    "identity_voices_mean": 0.686,
+    "rms_dbfs": {
+      "Marques": -18.6,
+      "Andrew": -18.9,
+      "David": -18.0
+    },
+    "duration_s": 144.53,
+    "turns": 57,
+    "gaps_lt_0.03": 0,
+    "overlaps": 0
+  }
+}
