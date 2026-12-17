@@ -6,16 +6,15 @@ language. A spoken exchange must never force a transcript into view.
 
 ## Light and type
 
-Give the Mac menu a warm vanilla field and cocoa text (#43291E).
-Mia is a little apricot with a two-leaf sprout. Keep the rounded
-silhouette, peach cheeks, small smile and soft shadow. Draw her
-expression with a few simple strokes. Avoid a fixed gaze, glossy
-reflections, extra badges or scenery.
+The Mac menu opens on a single dusk horizon. An ivory disc hangs
+above water. Warm vermilion light fades into the muted blue of the
+sky and the near-black foreground. The warmth comes from light
+and timing. No face, mascot, shell, decorative icons or extra panels.
 
-Set the Mac name and state on one baseline in SF Pro Rounded. Use the same
-two edges for the action and key equivalents below the artwork.
-Show a separate line only for permission instructions and failures.
-Use the editorial serif for Mia's words. Status text belongs to the UI.
+Set Mia’s name in a light editorial serif. Keep state, action and
+key equivalents in the system sans. Place the text at the dark edges,
+leaving the center to the light. Use a separate line for permissions
+and failures. Preserve native keyboard navigation and VoiceOver.
 
 In her room use local Newsreader for Mia’s words, including diary and
 note text, at 20–26px. Use Geist at 14–16px for structure in sentence
@@ -25,23 +24,22 @@ has at most seven visible controls above the fold.
 
 ## One motion system
 
-At 22pt, let macOS tint the template. The resting mark keeps the
-smile and sprout. Capture, waiting and playback have distinct symbols
-that remain clear without movement. In the menu, let a slow breath,
-a curious tilt and the slight follow-through of the leaves convey
-the same states. Keep the face in one place through transitions.
+At 22pt use a monochrome sun above two broken lines of reflection.
+The resting mark breathes slowly. The microphone, waiting dots and
+waveform remain distinct even at a glance. In the menu, motion belongs
+to the light and its reflection. Keep the horizon and framing still.
 
 Use the player clock for reply strength and existing input buffers
-for listening. Ease changes in posture, keeping status and mic
+for listening. Ease changes in light while keeping status and mic
 indication immediate. Reduce Motion freezes movement and metering
 effects. The unavailable state is a still, slashed outline.
 
-| State | Form | Truth condition |
+| State | Light | Truth condition |
 | --- | --- | --- |
-| Resting | Contented smile and slow breathing | Microphone closed, no pending reply. |
-| Here | Curious tilt and a solid microphone in the bar | Explicit held shortcut only. Light the indicator before opening input and keep it through teardown. |
-| Thinking | Upward glance toward three little dots, echoed in the bar | Released, audio submitted or awaiting reply, no playback. |
-| Speaking | Open smile and a small waveform following the reply | Reply audio is playing. Remain lit through the last queued buffer even after server completion. |
+| Resting | Soft sun just above water | Microphone closed, no pending reply. |
+| Here | Light lifts and brightens with input | Explicit held shortcut only. Light the indicator before opening input and keep it through teardown. |
+| Thinking | Light settles into the horizon | Released, audio submitted or awaiting reply, no playback. |
+| Speaking | Ripples in the reflection widen with speech | Reply audio is playing. Remain lit through the last queued buffer even after server completion. |
 
 Expose state and failure in words to VoiceOver and the menu. A new press
 interrupts playback. Never open the microphone from launch, a retry,
