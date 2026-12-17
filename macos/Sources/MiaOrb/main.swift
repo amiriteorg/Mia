@@ -2,6 +2,7 @@ import AVFoundation
 import AppKit
 import Carbon.HIToolbox
 import Presence
+import os
 
 @MainActor
 final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
@@ -28,7 +29,15 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
   private var changedAt = 0.0
   private var phase = 0.0
   private var strength = 0.0
-  private var disconnected = false
+  private var disconnected = true
+  private var night = false
+  private let card = NSMenuItem()
+  private let playItem = NSMenuItem()
+  private var notePlayer: AVAudioPlayer?
+  private var noteTask: Task<Void, Never>?
+  private var replyNote: String?
+  private var noteExpiry = 0.0
+  private let timing = Logger(subsystem: "org.amirite.mia.orb", category: "latency")
   private var health: Task<Void, Never>?
   private let shortcut = "Hold ⌃⇧Space to talk"
 
@@ -51,6 +60,11 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
     header.view = art
     menu.addItem(header)
     menu.addItem(status)
+    menu.addItem(card)
+    playItem.title = "Play voice note"
+    playItem.action = #selector(playNote)
+    playItem.target = self
+    menu.addItem(playItem)
     status.setAccessibilityHelp(shortcut)
     menu.addItem(.separator())
     for (entry, title, action, key) in [
@@ -79,7 +93,7 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
       show(.resting, "Shortcut unavailable · quit and retry", error: true)
       return
     }
-    show(.resting, "Resting")
+    show(.resting, "Connecting to the mini", error: true)
     if CommandLine.arguments.contains("--check-shortcut") {
       print(
         "registered=true accessory=\(NSApp.activationPolicy() == .accessory) active=\(NSApp.isActive)"
@@ -89,17 +103,68 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
     health = Task {
       while !Task.isCancelled {
         let ready = await gateway.ready()
-        if turn == nil && !held && ready == disconnected {
+        if turn == nil && !held && noteTask == nil {
+          let changed = ready == disconnected || night != gateway.quiet
           disconnected = !ready
-          show(.resting, ready ? "Resting" : "Local server unavailable", error: !ready)
+          night = gateway.quiet
+          if changed || !ready {
+            show(
+              .resting, ready ? (night ? "Sleeping" : "Resting") : "Mini unreachable", error: !ready
+            )
+          } else {
+            updateCard()
+          }
         }
-        try? await Task.sleep(for: .seconds(15))
+        try? await Task.sleep(for: .seconds(ready ? 8 : 3))
       }
+    }
+  }
+
+  private func updateCard() {
+    let hidden = light != .resting || disconnected || night || unavailable
+    card.title = gateway.card ?? ""
+    card.isHidden = hidden || gateway.card == nil
+    playItem.isHidden = hidden || gateway.noteID == nil
+  }
+
+  @objc private func playNote() {
+    guard !held, turn == nil, noteTask == nil, !night, let id = gateway.noteID else { return }
+    noteTask = Task {
+      defer {
+        notePlayer = nil
+        noteTask = nil
+      }
+      do {
+        let data = try await gateway.note(id)
+        try Task.checkCancellation()
+        let player = try AVAudioPlayer(data: data)
+        player.isMeteringEnabled = true
+        guard player.play() else { throw CocoaError(.fileReadCorruptFile) }
+        notePlayer = player
+        replyNote = id
+        show(.speaking, "Playing a voice note")
+        while player.isPlaying { try await Task.sleep(for: .milliseconds(40)) }
+        try Task.checkCancellation()
+        noteExpiry = ProcessInfo.processInfo.systemUptime + 120
+        show(.resting, "Hold to reply to this note", detail: true)
+      } catch {
+        if !Task.isCancelled { show(.resting, "Could not play note", detail: true) }
+      }
+    }
+  }
+
+  private func stopNote() {
+    noteTask?.cancel()
+    if let player = notePlayer {
+      player.stop()
+      noteExpiry = ProcessInfo.processInfo.systemUptime + 120
+      show(.resting, "Resting")
     }
   }
 
   @objc private func newConversation() {
     guard !held, turn == nil else { return }
+    replyNote = nil
     gateway.startFresh()
     show(.resting, "Next turn starts a new conversation", detail: true)
   }
@@ -116,6 +181,7 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
       let ready = await gateway.ready()
       guard !held, turn == nil else { return }
       disconnected = !ready
+      night = gateway.quiet
       show(.resting, ready ? "Resting" : "Local server unavailable", error: !ready)
     }
   }
@@ -179,7 +245,9 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
   }
 
   private func begin(_ source: Hold.Source) {
-    guard !held else { return }
+    let began = ProcessInfo.processInfo.systemUptime
+    guard !held, !disconnected else { return }
+    stopNote()
     turn?.stop()
     guard hold.begin(source) else { return }
     defer { if turn?.holding != true { hold.cancel() } }
@@ -210,7 +278,11 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
         self.art.finishPointer(submit: false)
         self.show(.resting, reason ?? "Resting", error: reason != nil && !quiet, detail: quiet)
       }
-      current.press()
+      current.press(replyingTo: began < noteExpiry ? replyNote : nil)
+      if current.holding {
+        let ms = Int((ProcessInfo.processInfo.systemUptime - began) * 1000)
+        timing.info("Press to mic start ms \(ms, privacy: .public)")
+      }
     default:
       show(.resting, "Allow Mia in Privacy & Security → Microphone", error: true)
     }
@@ -218,10 +290,22 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
   private func end(_ source: Hold.Source) {
     guard hold.end(source) else { return }
+    let released = ProcessInfo.processInfo.systemUptime
+    if let turn {
+      var measured = false
+      turn.onPCM = { [weak self] _, _ in
+        if !measured {
+          measured = true
+          let ms = Int((ProcessInfo.processInfo.systemUptime - released) * 1000)
+          self?.timing.info("Release to first scheduled audio ms \(ms, privacy: .public)")
+        }
+      }
+    }
     turn?.release()
   }
 
   @objc private func cancel() {
+    stopNote()
     hold.cancel()
     art.finishPointer(submit: false)
     turn?.stop()
@@ -242,6 +326,7 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
     light = state
     unavailable = error
+    updateCard()
     stopItem.isHidden = state == .resting
     stopItem.title = state == .here ? "Cancel recording" : "Stop reply"
     newItem.isHidden = state != .resting || error
@@ -259,19 +344,25 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
   private func draw(force: Bool = false) {
     guard let button = item.button else { return }
-    let still = unavailable || NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+    let sleeping = light == .resting && (night || disconnected)
+    let still = sleeping || unavailable || NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
     schedule(still: still)
     let now = ProcessInfo.processInfo.systemUptime
     let dt = min(now - previousTime, 0.12)
     previousTime = now
-    let level = still ? 0 : (turn?.level ?? 0)
+    var level = still ? 0 : (turn?.level ?? 0)
+    if !still, let player = notePlayer, player.isPlaying {
+      player.updateMeters()
+      level = pow(10, Double(player.averagePower(forChannel: 0)) / 40)
+    }
     strength += (level - strength) * (1 - exp(-dt / (level > strength ? 0.036 : 0.15)))
     phase += dt * (light == .resting ? 0.82 : 1.64)
     let age = now - changedAt
     let swell = still ? 0.0 : 1.8 * exp(-age * 7) * sin(age * 14)
     let orb = Orb(
       state: light, time: still ? 0 : phase, level: still ? 0 : strength,
-      swell: swell, unavailable: unavailable, origin: still ? nil : previousLight, age: age)
+      swell: swell, unavailable: unavailable, sleeping: sleeping,
+      origin: still ? nil : previousLight, age: age)
     // A compact item does not need to be rebuilt at display cadence.
     if force || (!still && now - lastIconTime >= (light == .resting ? 0.095 : 0.03))
       || still != wasStill

@@ -85,14 +85,28 @@ public final class Gateway {
   // Mia reference voice outputs 22.05 kHz on the tested Mac.
   fileprivate var rateHint: Double = 22_050
   private let session: URLSession
-  private let root = URL(string: "http://127.0.0.1:8899/api/conversations")!
+  private let base: URL
+  private var root: URL { base.appendingPathComponent("api/conversations") }
+  public private(set) var quiet = false
+  public private(set) var noteID: String?
+  public private(set) var card: String?
+
+  nonisolated public static func accepts(_ url: URL) -> Bool {
+    guard let host = url.host, url.user == nil, url.password == nil, url.query == nil,
+      url.fragment == nil, url.path.isEmpty || url.path == "/"
+    else { return false }
+    if host == "127.0.0.1" { return url.scheme == "http" && url.port == 8899 }
+    return host.hasSuffix(".ts.net") && url.scheme == "https" && url.port == 8443
+  }
   private let key = "MiaOrb.conversation"
   private struct Conversation: Decodable {
     let id: String
     let provider_id: String?
   }
 
-  public init() {
+  public init(base: URL = URL(string: "http://127.0.0.1:8899")!) {
+    precondition(Self.accepts(base))
+    self.base = base
     let config = URLSessionConfiguration.ephemeral
     config.connectionProxyDictionary = [:]
     config.timeoutIntervalForRequest = 10
@@ -101,13 +115,28 @@ public final class Gateway {
   }
 
   public func ready() async -> Bool {
-    let endpoint = URL(string: "http://127.0.0.1:8899/api/health")!
-    guard let (data, response) = try? await session.data(from: endpoint),
+    var endpoint = URLRequest(url: base.appendingPathComponent("api/health"))
+    endpoint.timeoutInterval = 2
+    endpoint.cachePolicy = .reloadIgnoringLocalCacheData
+    guard let (data, response) = try? await session.data(for: endpoint),
       (response as? HTTPURLResponse)?.statusCode == 200,
       let health = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
       let models = health["models"] as? [String: Bool]
     else { return false }
+    quiet = health["quiet"] as? Bool ?? false
+    noteID = health["note_id"] as? String
+    card = health["card"] as? String
     return models["tts"] == true && (models["asr_fast"] == true || models["asr"] == true)
+  }
+
+  public func note(_ id: String) async throws -> Data {
+    guard UUID(uuidString: id) != nil else { throw LiveError.failed }
+    let (data, response) = try await session.data(
+      from: base.appendingPathComponent("api/notes/\(id)/audio"))
+    guard (response as? HTTPURLResponse)?.statusCode == 200, data.count < 8_000_000 else {
+      throw LiveError.failed
+    }
+    return data
   }
 
   /// Forget only the local pointer. The server archive remains intact.
@@ -139,7 +168,10 @@ public final class Gateway {
   }
 
   func socket() -> URLSessionWebSocketTask {
-    session.webSocketTask(with: URL(string: "ws://127.0.0.1:8899/ws/live")!)
+    var url = URLComponents(url: base, resolvingAgainstBaseURL: false)!
+    url.scheme = base.scheme == "https" ? "wss" : "ws"
+    url.path = "/ws/live"
+    return session.webSocketTask(with: url.url!)
   }
 }
 
@@ -166,7 +198,9 @@ public final class Turn {
 
   public init(gateway: Gateway) { self.gateway = gateway }
 
-  public func press() {
+  private var noteID: String?
+  public func press(replyingTo note: String? = nil) {
+    noteID = note
     guard task == nil, !finished else { return }
     holding = true
     onState(.here, "Microphone on · release to stop")
@@ -226,11 +260,12 @@ public final class Turn {
         let ws = gateway.socket()
         socket = ws
         ws.resume()
-        let config: [String: Any] = [
+        var config: [String: Any] = [
           "type": "config", "conversation_id": id, "brain": deep ? "fish_deep" : "fish",
           "local_only": true, "tools": false, "sample_rate": 16000,
           "language": "auto", "voice": "mia", "tone": "flirty",
         ]
+        if let noteID { config["note_id"] = noteID }
         let payload = try JSONSerialization.data(withJSONObject: config)
         try await ws.send(.string(String(decoding: payload, as: UTF8.self)))
         guard case .string(let raw) = try await ws.receive(),
@@ -256,6 +291,10 @@ public final class Turn {
           switch packet {
           case .string(let raw):
             let event = try JSONDecoder().decode(Event.self, from: Data(raw.utf8))
+            if event.type == "paused" {
+              stop()
+              return
+            }
             try reply.receive(event)
             if event.type == "status", event.label?.contains("unavailable") == true {
               fallback = true

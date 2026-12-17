@@ -4,6 +4,18 @@ import XCTest
 @testable import Presence
 
 final class PresenceTests: XCTestCase {
+  func testPrivateSurfaceRoutes() {
+    for host in ["https://mini.example.ts.net:8443", "http://127.0.0.1:8899"] {
+      XCTAssertTrue(Gateway.accepts(URL(string: host)!))
+    }
+    for host in [
+      "http://mini.example.ts.net:8443", "https://mini.example.ts.net:8443/path",
+      "https://mini.example.ts.net.attacker.com:8443", "https://user@mini.example.ts.net:8443",
+    ] {
+      XCTAssertFalse(Gateway.accepts(URL(string: host)!))
+    }
+  }
+
   func testReleaseOnlySubmitsTheOwningHold() {
     var hold = Hold()
     for source: Hold.Source in [.shortcut, .menu] {

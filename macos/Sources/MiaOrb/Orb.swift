@@ -7,6 +7,7 @@ struct Orb {
   var level: Double
   var swell = 0.0
   var unavailable = false
+  var sleeping = false
   var origin: Sunlight?
   var age = 1.0
 
@@ -24,6 +25,14 @@ struct Orb {
   func symbol(_ c: CGContext) {
     c.setLineCap(.round)
     c.setLineWidth(1.8)
+    if sleeping {
+      c.setAlpha(unavailable ? 0.44 : 0.67)
+      c.fillEllipse(in: oval(0, -0.5, 3.5, 3.5))
+      c.move(to: .init(x: -6, y: -6))
+      c.addLine(to: .init(x: 6, y: -6))
+      c.strokePath()
+      return
+    }
     if unavailable {
       c.strokeEllipse(in: oval(0, 0, 7.7, 7.7))
       c.move(to: .init(x: -8, y: 8))
@@ -250,6 +259,15 @@ struct Orb {
     c.saveGState()
     defer { c.restoreGState() }
     c.translateBy(x: bounds.midX, y: bounds.minY + 112)
+    if sleeping {
+      c.setFillColor(ink(0x100E12))
+      c.fill(.init(x: -160, y: -120, width: 320, height: 300))
+      haze(c, 0, 13, 129, 54, 0xC25E3C, unavailable ? 0.18 : 0.33)
+      haze(c, 0, 13, 47, 24, 0xED9356, 0.35)
+      c.setFillColor(ink(0xE8C8B8, unavailable ? 0.44 : 0.78))
+      c.fillEllipse(in: oval(0, 14, 7, 7))
+      return
+    }
     let light = sunlight
     let elevation = light.elevation
     let radius = light.radius

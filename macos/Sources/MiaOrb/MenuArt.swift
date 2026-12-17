@@ -107,7 +107,9 @@ final class MenuArt: NSView {
       NSFont(name: "Baskerville-Italic", size: 35) ?? NSFont.systemFont(ofSize: 30, weight: .light)
     label("Mia", 21, 237, name, pearl)
     label(
-      orb.unavailable ? "Unavailable" : title, 285, 245, .systemFont(ofSize: 13),
+      orb.sleeping
+        ? (orb.unavailable ? "Offline" : "Sleeping") : (orb.unavailable ? "Unavailable" : title),
+      285, 245, .systemFont(ofSize: 13),
       pearl.withAlphaComponent(0.90), trailing: true)
     guard !orb.unavailable else { return }
     let live = orb.state == .here
@@ -121,7 +123,10 @@ final class MenuArt: NSView {
     c.setStrokeColor(pearl.withAlphaComponent(hover ? 0.62 : 0.32).cgColor)
     c.strokePath()
     let action =
-      live ? "Release to finish" : (orb.state == .resting ? "Hold to talk" : "Hold to interrupt")
+      live
+      ? "Release to finish"
+      : (orb.state == .resting
+        ? (orb.sleeping ? "Hold to wake" : "Hold to talk") : "Hold to interrupt")
     label(action, 56, 34, .systemFont(ofSize: 13, weight: .medium), color)
     let timeLeft = max(0, Hold.limit - Int(orb.age))
     let hint =
