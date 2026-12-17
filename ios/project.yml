@@ -1,0 +1,138 @@
+name: Mia
+options:
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  Orb:
+    path: ../macos
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: 1
+    TARGETED_DEVICE_FAMILY: 1
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  Mia:
+    type: application
+    platform: iOS
+    sources: [Phone, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.amirite.mia
+    info:
+      path: Generated/Phone.plist
+      properties:
+        NSMicrophoneUsageDescription: Speak with Mia during a call you start.
+        UILaunchScreen: {}
+        UIBackgroundModes: [audio]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    entitlements:
+      path: Generated/Phone.entitlements
+      properties:
+        com.apple.security.application-groups: [group.org.amirite.mia]
+        aps-environment: development
+    dependencies:
+      - package: Orb
+        product: Presence
+      - target: Thought
+      - target: AudioNote
+  Thought:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.amirite.mia.thought
+    info:
+      path: Generated/Thought.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Generated/Thought.entitlements
+      properties:
+        com.apple.security.application-groups: [group.org.amirite.mia]
+  AudioNote:
+    type: app-extension
+    platform: iOS
+    sources: [Attachment]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.amirite.mia.audio
+    info:
+      path: Generated/AudioNote.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).Attachment
+    entitlements:
+      path: Generated/AudioNote.entitlements
+      properties:
+        com.apple.security.application-groups: [group.org.amirite.mia]
+    dependencies:
+      - package: Orb
+        product: Presence
+  CallTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.amirite.mia.tests
+    dependencies:
+      - target: Mia
+      - package: Orb
+        product: Presence
+  Wrist:
+    type: application
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources: [Wrist, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.amirite.mia.wrist
+        TARGETED_DEVICE_FAMILY: 4
+    info:
+      path: Generated/Wrist.plist
+      properties:
+        WKApplication: true
+        WKWatchOnly: true
+        NSMicrophoneUsageDescription: Speak to Mia when you tap the light.
+    entitlements:
+      path: Generated/Wrist.entitlements
+      properties:
+        com.apple.security.application-groups: [group.org.amirite.mia]
+    dependencies:
+      - package: Orb
+        product: Presence
+      - target: Light
+  Light:
+    type: app-extension
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources: [Complication, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.amirite.mia.wrist.light
+        TARGETED_DEVICE_FAMILY: 4
+    info:
+      path: Generated/Light.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Generated/Light.entitlements
+      properties:
+        com.apple.security.application-groups: [group.org.amirite.mia]
+schemes:
+  Wrist:
+    build:
+      targets:
+        Wrist: all
+  Mia:
+    build:
+      targets:
+        Mia: all
+    test:
+      targets: [CallTests]

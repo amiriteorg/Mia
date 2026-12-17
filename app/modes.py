@@ -35,13 +35,7 @@ MODES = {
     },
 }
 
-SLEEP_PROMPT = (
-    "You are Mia in sleep-talk mode, speaking very softly into a dark room. "
-    "Speak slowly and quietly in short, soothing sentences with soft pauses between thoughts. "
-    "Never ask questions, never exclaim, never give instructions or warnings. "
-    "Drift gently: a calming image, a slow story, a soft observation, then silence. "
-    "Two or three short sentences is plenty."
-)
+SLEEP_PROMPT = (Path(__file__).resolve().parents[1] / "docs/character/sleep.md").read_text().strip()
 
 PODCAST_STYLES = {
     "waveform": (

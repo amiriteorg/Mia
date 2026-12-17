@@ -10,24 +10,30 @@
 ## Product
 
 - Owner and reviewers: @wckdboy (owner). Reviewers: TBD.
-- Mission, users and the workflows that matter most: **Mia** — a private, lowest-latency voice
-  companion. One local process serves a voice-first PWA plus an OpenAI-compatible API. The workflows
-  that matter: (1) real-time spoken conversation over WebSocket with barge-in and proactive
-  chitchat, (2) Grokbot-style text chat with tools, memory and providers, (3) low-latency local
-  speech-to-text / text-to-speech for other apps via `/v1`.
-- Non-goals: cloud-by-default inference (remote OpenAI-compatible providers are opt-in only);
-  native iOS/Android binaries (the app is an installable PWA); multi-tenant hosting.
-- License, privacy policy and supported platforms: **MIT** (`LICENSE`). Privacy: **no data is
-  collected** (`PRIVACY.md`); audio and inference stay on the machine, and data leaves only to a
-  remote provider the operator explicitly configures. Supported platform: macOS on Apple silicon
-  (MLX), served to the tailnet over HTTPS.
+- Mia is a private companion hosted on Apple silicon. Voice starts on
+  an explicit surface. The web room is a diary and archive. Preserve API
+  compatibility for older clients. See docs/mia-companion.md.
+- Use the restricted launcher for local-only tests. No public exposure,
+  autonomous sending, silent personality changes or implicit grants.
+  The permission model lives in docs/autonomy-policy.md.
+- MIT. See PRIVACY.md for evidence and outstanding boundaries.
 
 ## Repository map
+
+- ios/ contains generated-project sources for iPhone, extensions and Watch.
+  Generate using xcodegen generate --spec ios/project.yml.
+- notes/ scores events and produces audio. Keep runtime grants, ledger,
+  memory, event data and tokens out of the application repository.
+
+- `macos/` — optional AppKit menu-bar client. See `macos/README.md` and
+  `docs/adr-001-mac-presence.md`. Both verify profiles require Swift 6.
+  The orb must never capture outside an explicit hold or upload PCM
+  without the local-only acknowledgement. Preserve older PWA sessions.
 
 - `app/` — PRODUCTION CODE. `server.py` (FastAPI gateway, SQLite, `/api/*`, `/v1/*`), `engines.py`
   (MLX model loading/inference: LLM, ASR, TTS, voices), `live.py` (`/ws/live` duplex voice loop),
   `text_utils.py` (reasoning filter, tool interceptor, clause splitter), `tools.py` (web/wiki/weather/
-  calc/memory tools), `static/` (PWA shell: `index.html`, `app.js`, `style.css`, `sw.js`, fonts, icons).
+  calc/memory tools), `static/` (reading room: `index.html`, `app.js`, `style.css`, `sw.js`, fonts, icons).
 - `tests/` — authoritative suites: `test_units.py` (pure helpers), `smoke.sh` (HTTP API, needs a
   running server), `test_live_ws.py` (WebSocket voice loop + E2E latency), `test_e2e.py` (voice
   round-trip probe).
@@ -60,7 +66,7 @@ environment, say so and record it as unverified.
 - Tool calls travel inside the text stream as single JSON lines and are executed server-side.
 - HTTP surface: `/api/*` (app) and `/v1/*` (OpenAI-compatible); `/ws/live` carries raw PCM duplex
   audio. Treat these shapes as contracts.
-- SQLite in WAL mode is the only persistence; provider API keys are Fernet-encrypted at rest and the
+- SQLite in WAL mode is the gateway persistence; provider API keys are Fernet-encrypted at rest and the
   key file, DB and model weights are gitignored.
 - A change that violates an invariant needs an ADR (`.agents/templates/ADR.md`) and a docs update in
   the same change.
@@ -69,12 +75,18 @@ environment, say so and record it as unverified.
 
 - TBD: no versioning scheme or documented compatibility window yet. Serialized fields in
   `/api/conversations`, `/ws/live` messages and tracer records are contracts already consumed by the
-  shipped PWA; changing them requires updating `app/static/app.js` in the same change.
+  legacy client and native surfaces. Keep the contract and client fixtures aligned.
 - Use the `contract-guardian` skill for breaking changes.
 
 ## Quality budgets
 
-- Required test matrix: macOS arm64 only (single target); unit + smoke + live WebSocket suites.
+- Target under 300 ms from hotkey down to microphone start, at most
+  1 second warm to first Fish audio, and under 2 seconds from pocket to
+  phone voice. Record actual device numbers separately from fixture
+  timings. Aim for 60 ms Instant and 135 ms Mia TTS and 250–310 ms for
+  the fast local speech path. Track deadline misses in reports/presence.md.
+
+- Required gateway matrix includes macOS arm64, unit, smoke and live WebSocket suites. Run platform tests for changed native targets.
 - Performance budgets (measured on this machine, recorded in `voice_metrics` / `GET /api/traces`):
   voice E2E speech-end → first audio ≤ 500 ms for the default voice; LLM first token ≤ 100 ms on the
   preloaded 4B model. Regressions beyond those need a note in the change.

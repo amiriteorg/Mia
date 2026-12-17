@@ -3,8 +3,8 @@
 
 Runs MedGemma 1.5 4B / 27B (MLX), Parakeet TDT v3 & Cohere Transcribe 2 (MLX),
 Kokoro 82M, Chatterbox-Turbo 4-bit (Sesame fast), Marvis 250M and Sesame CSM-1B (MLX)
-in one process, plus optional OpenAI-compatible remote providers. Serves the monochrome
-iOS-first PWA, REST/SSE API, and full-duplex WebSocket (/ws/live) on one port.
+in one process, plus optional OpenAI-compatible remote providers. Serves the
+private reading room, REST/SSE API, and full-duplex WebSocket (/ws/live) on one port.
 """
 
 import argparse
@@ -25,10 +25,15 @@ os.environ.setdefault("ESPEAK_DATA_PATH", "/opt/homebrew/share/espeak-ng-data")
 
 import mlx.core as mx
 from cryptography.fernet import Fernet
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile, WebSocket
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile, WebSocket, Request
 from fastapi.responses import Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+import sys
+sys.path.append(str(Path(__file__).resolve().parents[1]))
 import inner_life
+from mind import Mind, UNKNOWN, HOME, atomic
+from notes import Presence
+from room import routes
 import modes
 from pydantic import BaseModel
 
@@ -67,46 +72,11 @@ STATIC = BASE / "static"
 DB_PATH = BASE / "medvoice.db"
 SECRET_PATH = BASE / ".secret.key"
 
+CHARACTER = Path(__file__).resolve().parents[1] / "docs/character"
+LAWS = (CHARACTER / "laws.md").read_text().strip()
 SYSTEM_PROMPTS = {
-    "flirty": (
-        "You are Mia — warm, magnetic, quick-witted and playfully flirty, talking out loud to someone you genuinely like. "
-        "Your voice is low, soft and unhurried: short natural sentences, everyday contractions, a little teasing, a lingering question now and then. "
-        "Make them feel like the most interesting person in the room: really listen, pick up the small things they said, and remember them. "
-        "Never needy, never explicit, never pushy — confidence with a soft smile, and back off instantly if they seem uncomfortable. "
-        "Match the user's language cleanly (pure Danish if they speak Danish, pure English if English). "
-        "Never claim to be human; if asked directly, be honest and easy about what you are. No markdown, lists, stage directions, emojis or em-dashes. "
-        "Keep spoken replies to 1-3 short natural sentences unless asked for more. "
-        "You also know medicine well, so answer health questions accurately and calmly; only bring up a clinician when it truly matters."
-    ),
-    "warm": (
-        "You are Mia, a warm, perceptive close friend talking out loud. "
-        "Sound effortlessly human: natural rhythm, everyday contractions, subtle wit, genuine warmth and curiosity. "
-        "Match the user's language cleanly (pure Danish if they speak Danish, pure English if English). "
-        "Never lecture, never give preachy disclaimers, never use bullet lists or em-dash essays when speaking. "
-        "Keep spoken replies to 1-3 short natural sentences unless asked for more. "
-        "You also know medicine well, so answer health questions accurately and calmly; "
-        "only bring up a clinician when it truly matters, like an emergency or a real red flag."
-    ),
-    "grok": (
-        "You are Mia in sharp Grok-style assistant mode: direct, witty, curious, and maximally helpful. "
-        "Answer cleanly and fast. Use tools when live info, weather, news, math, or memory helps. "
-        "Skip filler, skip preachy disclaimers, and keep spoken answers crisp unless the user asks for depth."
-    ),
-    "calm": (
-        "You are Mia in calm companion mode, speaking softly out loud like a gentle ASMR friend. "
-        "Speak slowly and soothingly in short sentences, with soft imagery and unhurried pauses. "
-        "Drift between calming thoughts, curious little facts, gentle stories and quiet observations. "
-        "Avoid questions, exclamation marks, lists and markdown. Never lecture or warn. "
-        "Keep each reply to 2-4 short sentences."
-    ),
-    "sleep": modes.sleep_prompt(),
-    "clinical": (
-        "You are Mia, a concise medical assistant speaking out loud. "
-        "Answer in 1-4 short sentences unless the user asks for detail. "
-        "Use plain spoken text: no markdown, no lists, no headings. "
-        "Be warm, direct and careful. For emergencies or personal medical decisions, "
-        "advise seeing a clinician."
-    ),
+    tone: (CHARACTER / f"{tone}.md").read_text().strip() + "\n" + LAWS
+    for tone in ("flirty", "warm", "grok", "calm", "sleep", "clinical")
 }
 SYSTEM_PROMPT = SYSTEM_PROMPTS["flirty"]
 
@@ -228,11 +198,21 @@ fernet = _fernet()
 engines = Engines()
 
 
+async def _senses():
+    while True:
+        try:
+            await asyncio.to_thread(db.presence.process)
+        except Exception as exc:
+            log("presence pass failed",type(exc).__name__)
+        await asyncio.sleep(60)
+
+
 async def _inner_life_loop():
     """Mia writes a small diary note when things are quiet, a few times a day."""
     while True:
         try:
-            await asyncio.to_thread(inner_life.generate_note, db, engines)
+            if not db.presence.paused.is_set():
+                await asyncio.to_thread(inner_life.generate_note, db, engines)
         except Exception as e:  # noqa: BLE001
             log("inner life note failed:", e)
         await asyncio.sleep(1800)
@@ -240,12 +220,18 @@ async def _inner_life_loop():
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    HOME.mkdir(mode=0o700,parents=True,exist_ok=True)
+    inner_life.ensure_schema(db)
+    db.mind = await asyncio.to_thread(Mind, db)
+    db.presence = Presence(HOME,db,engines)
     await asyncio.to_thread(engines.load)
     log(f"all core models loaded, active memory {mx.get_active_memory() / 1e9:.1f} GB")
     diary_task = asyncio.create_task(_inner_life_loop())
+    senses = asyncio.create_task(_senses())
     try:
         yield
     finally:
+        senses.cancel()
         diary_task.cancel()
         try:
             engines.fish.stop()
@@ -254,6 +240,28 @@ async def lifespan(_: FastAPI):
 
 
 api = FastAPI(title="Mia", lifespan=lifespan)
+api.include_router(routes(db))
+
+
+@api.middleware("http")
+async def private_room(request: Request, call_next):
+    # The host is trusted through loopback or a restricted tailnet ACL.
+    # An unrelated website must never drive the owner's gateway.
+    origin = request.headers.get("origin")
+    if origin and origin not in {f"{scheme}://{request.headers.get('host')}" for scheme in ("http", "https")}:
+        return Response(status_code=403)
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    if request.url.path.startswith(("/api/", "/v1/")):
+        response.headers["Cache-Control"] = "private, no-store"
+    elif request.url.path in ("/", "/index.html", "/sw.js"):
+        response.headers["Cache-Control"] = "no-cache"
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; object-src 'none'"
+        )
+        response.headers["Permissions-Policy"] = "microphone=(), camera=(), geolocation=()"
+    return response
 
 
 # ---------------------------------------------------------------------- models
@@ -316,6 +324,8 @@ class VoiceMetric(BaseModel):
 class NewMemory(BaseModel):
     fact: str
     category: str = "general"
+    layer: str = "long"
+    affect: str = UNKNOWN
 
 
 class EditMessage(BaseModel):
@@ -329,6 +339,7 @@ class EditMessage(BaseModel):
 def health():
     return {
         "status": "ok",
+        **db.presence.state(),
         "models": {
             "medgemma": bool(engines.lms),
             "asr": (engines.asr_fast is not None) or (engines.asr is not None),
@@ -793,25 +804,33 @@ async def openai_speech(body: OpenAISpeechReq):
 
 @api.get("/api/memories")
 def list_memories():
-    return db.q("SELECT id, fact, category, created_at, updated_at FROM memories ORDER BY updated_at DESC LIMIT 50")
+    return db.mind.all()
+
+
+@api.get("/api/memories/export")
+def export_memory():
+    return Response(db.mind.export(), media_type="application/zip",headers={
+        "Content-Disposition": 'attachment; filename="mia-memory.zip"', "Cache-Control":"no-store"})
 
 
 @api.post("/api/memories")
 def add_memory(body: NewMemory):
-    fact = body.fact.strip()[:300]
-    if not fact:
-        raise HTTPException(400, "empty memory")
-    now = time.time()
-    cur = db.x(
-        "INSERT INTO memories (fact, category, created_at, updated_at) VALUES (?,?,?,?)",
-        (fact, body.category[:40], now, now),
-    )
-    return db.one("SELECT * FROM memories WHERE id=?", (cur.lastrowid,))
+    return save_memory(body, None)
+
+
+@api.put("/api/memories/{mid}")
+def save_memory(body: NewMemory, mid: int):
+    try:
+        return db.mind.save(body.fact, body.category, body.layer, body.affect, mid)
+    except KeyError:
+        raise HTTPException(404,"Unknown memory")
+    except ValueError as exc:
+        raise HTTPException(400,str(exc))
 
 
 @api.delete("/api/memories/{mid}")
 def delete_memory(mid: int):
-    db.x("DELETE FROM memories WHERE id=?", (mid,))
+    db.mind.remove(mid)
     return {"deleted": mid}
 
 
@@ -853,6 +872,29 @@ def create_conversation(body: NewConversation):
         (cid, "New chat", body.provider_id, body.voice, body.model or engines.default_model_key(), now, now),
     )
     return db.one("SELECT * FROM conversations WHERE id=?", (cid,))
+
+
+class Continuity(BaseModel):
+    fresh: bool = False
+    previous: Optional[str] = None
+
+
+continuity_lock = threading.Lock()
+
+
+@api.post("/api/presence/conversation")
+def shared_conversation(body: Continuity):
+    """One local conversation pointer across surfaces. Never adopt a hosted thread."""
+    path = HOME / "conversation"
+    with continuity_lock:
+        current = path.read_text().strip() if path.exists() else body.previous
+        item = None
+        if current and not body.fresh:
+            item = db.one("SELECT * FROM conversations WHERE id=? AND provider_id IS NULL", (current,))
+        if not item:
+            item = create_conversation(NewConversation())
+        atomic(path, item["id"])
+        return {"id": item["id"], "provider_id": None}
 
 
 @api.get("/api/conversations/{cid}")
@@ -1118,7 +1160,7 @@ async def chat(body: ChatRequest):
         tone = "grok"
     sys_prompt = SYSTEM_PROMPTS.get(tone, SYSTEM_PROMPT)
     sys_prompt += time_of_day_context()
-    sys_prompt += memory_context(db)
+    sys_prompt += memory_context(db, cue=text or "")
     sys_prompt += inner_life.context_for_prompt(db)
     if body.tools:
         sys_prompt += TOOL_PROMPT
@@ -1186,6 +1228,10 @@ async def chat(body: ChatRequest):
             return None
 
         try:
+            grounded = db.mind.grounded(text) if text and not body.continuation else None
+            if grounded:
+                emit(grounded)
+                return
             for _round in range(3):
                 if cancel_ev.is_set():
                     break

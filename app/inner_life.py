@@ -52,6 +52,11 @@ def _context(db) -> tuple[list[str], list[str]]:
             elif m["role"] == "assistant":
                 lines.append(f"Mia: {str(m['content'])[:160]}")
     facts = [str(m["fact"])[:140] for m in db.q("SELECT fact FROM memories ORDER BY updated_at DESC LIMIT 8")]
+    if hasattr(db, "presence"):
+        replies = [n for n in db.presence.notes() if n.get("reply")]
+        if replies:
+            recent = replies[0]
+            lines.append("Reply to voice note about " + recent["summary"][:100] + ": " + recent["reply"][:240])
     return lines[-8:], facts
 
 
@@ -61,13 +66,13 @@ def generate_note(db, engines, force: bool = False) -> dict:
     if cur and not force and (time.time() - float(cur["created_at"])) < STALE_SECONDS:
         return cur
     lines, facts = _context(db)
+    if not lines and not facts:
+        return cur or {"id": None, "created_at": None, "text": "", "mood": mood_for_hour()}
     context = ""
     if lines:
         context += "Recent conversation bits:\n" + "\n".join(lines) + "\n"
     if facts:
         context += "Things you remember about them:\n- " + "\n- ".join(facts) + "\n"
-    if not context:
-        context = "You haven't talked much yet today. You're curious who they are and what their day is carrying.\n"
     prompt = [
         {
             "role": "system",
@@ -76,8 +81,8 @@ def generate_note(db, engines, force: bool = False) -> dict:
                 "Write one short private diary note to yourself (1-2 sentences, under 30 words, first person, present tense) "
                 "that picks up one specific thing from the context — a detail, a question you're curious about, a small "
                 "observation you'd like to bring up next time. Honest and specific, never generic or needy, no lists, "
-                "no quotes, no emojis, no hashtags. If there is little context, write about a small thing you noticed "
-                "about the time of day or something you're curious about."
+                "no quotes, no emojis, no hashtags. Only use the provided evidence. Never invent an observation, "
+                "an action, an emotion, or a conversation."
             ),
         },
         {"role": "user", "content": context + "\nWrite today's diary note now."},
@@ -92,13 +97,20 @@ def generate_note(db, engines, force: bool = False) -> dict:
     if len(text) > 240:
         text = text[:237].rsplit(" ", 1)[0] + "…"
     if not text or len(text) < 8:
-        text = "I keep wondering what today felt like from your side — the good part and the part you glossed over."
+        return cur or {"id":None,"created_at":None,"text":"","mood":mood_for_hour()}
+    if hasattr(db,"presence"):
+        if db.presence.paused.is_set():
+            return cur or {"id":None,"created_at":None,"text":"","mood":mood_for_hour()}
+        db.presence.log("diary","write","recent conversation or memory","local draft")
     mood = mood_for_hour()
     cur = db.x(
         "INSERT INTO inner_life (kind, text, mood, created_at) VALUES (?,?,?,?)",
         ("diary", text, mood, time.time()),
     )
-    return db.one("SELECT * FROM inner_life WHERE id=?", (cur.lastrowid,))
+    saved = db.one("SELECT * FROM inner_life WHERE id=?", (cur.lastrowid,))
+    if hasattr(db,"mind"):
+        db.mind.episode(text,mood,saved["created_at"])
+    return saved
 
 
 def context_for_prompt(db) -> str:

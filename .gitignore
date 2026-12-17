@@ -21,3 +21,8 @@ data/refs/*
 # studio intermediates and outputs
 build/
 studio/out/
+
+macos/.build/
+macos/.swiftpm/
+ios/*.xcodeproj/
+ios/Generated/

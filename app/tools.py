@@ -252,6 +252,11 @@ def tool_remember(db, fact: str, category: str = "general") -> str:
     clean = (fact or "").strip()[:300]
     if not clean:
         return "Nothing to remember."
+    if hasattr(db,"mind"):
+        if any(m["fact"].casefold()==clean.casefold() for m in db.mind.all()):
+            return f"Already remembered: {clean}"
+        db.mind.save(clean,category or "general")
+        return f"Saved to memory: {clean}"
     existing = db.one("SELECT id FROM memories WHERE lower(fact) = lower(?)", (clean,))
     if existing:
         db.x("UPDATE memories SET updated_at=? WHERE id=?", (time.time(), existing["id"]))
@@ -275,7 +280,9 @@ def tool_recall(db, query: str = "") -> str:
     return "\n".join(f"- {r['fact']}" for r in rows) or "No saved memories yet."
 
 
-def memory_context(db, limit: int = 8) -> str:
+def memory_context(db, limit: int = 8, cue: str = "") -> str:
+    if hasattr(db, "mind"):
+        return db.mind.context(cue,limit)
     rows = db.q("SELECT fact FROM memories ORDER BY updated_at DESC LIMIT ?", (limit,))
     if not rows:
         return ""
@@ -323,6 +330,12 @@ def should_extract_memory(text: str) -> bool:
 
 def extract_memory_from_turn(db, engines, user_text: str) -> Optional[str]:
     """Extract a single durable personal fact if the user shared one, else None."""
+    if hasattr(db, "mind"):
+        if hasattr(db, "presence") and db.presence.paused.is_set():
+            return None
+        experience = db.mind.record_feeling(user_text)
+        if experience:
+            return experience
     if not should_extract_memory(user_text):
         return None
     existing = [r["fact"] for r in db.q("SELECT fact FROM memories ORDER BY updated_at DESC LIMIT 12")]
@@ -415,3 +428,9 @@ def run_tool(db, call: dict) -> tuple[str, str, Optional[dict[str, Any]]]:
     if name == "now":
         return "Checking the time", datetime.now().strftime("%A %d %B %Y, %H:%M"), None
     return "Unknown tool", f"Unknown tool: {name}", None
+
+
+def autonomy_tools(presence):
+    """Keep autonomous tools separate from the model-callable conversation tools."""
+    from actions import Hands
+    return Hands(presence)
