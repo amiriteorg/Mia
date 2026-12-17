@@ -4,7 +4,7 @@ import Carbon.HIToolbox
 import Presence
 
 @MainActor
-final class Agent: NSObject, NSApplicationDelegate {
+final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
   private let item = NSStatusBar.system.statusItem(withLength: 28)
   private let status = NSMenuItem()
   private let gateway = Gateway()
@@ -14,15 +14,25 @@ final class Agent: NSObject, NSApplicationDelegate {
   private var key: EventHotKeyRef?
   private var held = false
   private var timer: Timer?
-  private var lastAppearance: Bool?
+  private let art = MenuArt(frame: NSRect(origin: .zero, size: MenuArt.size))
+  private var menuOpen = false
+  private var timerRate = 0.0
+  private var previousTime = ProcessInfo.processInfo.systemUptime
+  private var changedAt = 0.0
+  private var phase = 0.0
+  private var strength = 0.0
   private var disconnected = false
   private var health: Task<Void, Never>?
   private let shortcut = "Hold ⌃⇧Space to talk"
 
   func applicationDidFinishLaunching(_ notification: Notification) {
     let menu = NSMenu()
+    menu.delegate = self
+    let header = NSMenuItem()
+    header.view = art
+    menu.addItem(header)
     menu.addItem(status)
-    menu.addItem(withTitle: shortcut, action: nil, keyEquivalent: "")
+    status.setAccessibilityHelp(shortcut)
     menu.addItem(.separator())
     menu.addItem(withTitle: "Stop", action: #selector(cancel), keyEquivalent: ".").target = self
     menu.addItem(
@@ -57,10 +67,31 @@ final class Agent: NSObject, NSApplicationDelegate {
         try? await Task.sleep(for: .seconds(15))
       }
     }
-    timer = Timer(timeInterval: 1 / 12, repeats: true) { [weak self] _ in
+  }
+
+  func menuWillOpen(_ menu: NSMenu) {
+    menuOpen = true
+    draw(force: true)
+  }
+
+  func menuDidClose(_ menu: NSMenu) {
+    menuOpen = false
+    draw(force: true)
+  }
+
+  // At rest the compact image only needs a slow tide. A quiet timer
+  // checks for display preference changes when animation is disabled.
+  private func schedule(still: Bool) {
+    let fps = still ? 1.0 : (menuOpen || light != .resting ? 30.0 : 10.0)
+    guard timerRate != fps else { return }
+    timerRate = fps
+    timer?.invalidate()
+    let clock = Timer(timeInterval: 1 / fps, repeats: true) { [weak self] _ in
       MainActor.assumeIsolated { self?.draw() }
     }
-    RunLoop.main.add(timer!, forMode: .common)
+    clock.tolerance = 0.1 / fps
+    timer = clock
+    RunLoop.main.add(clock, forMode: .common)
   }
 
   private func registerShortcut() -> Bool {
@@ -145,6 +176,10 @@ final class Agent: NSObject, NSApplicationDelegate {
   }
 
   private func show(_ state: Light, _ label: String, error: Bool = false) {
+    if light != state {
+      changedAt = ProcessInfo.processInfo.systemUptime
+      strength = 0
+    }
     light = state
     unavailable = error
     status.title = label
@@ -157,10 +192,21 @@ final class Agent: NSObject, NSApplicationDelegate {
     guard let button = item.button else { return }
     let still = unavailable || NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
     let dark = button.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-    if still && !force && lastAppearance == dark { return }
-    lastAppearance = dark
-    let phase = still ? 0 : ProcessInfo.processInfo.systemUptime * (light == .resting ? 0.86 : 3)
-    button.image = Orb.image(light, phase: phase, dark: dark, unavailable: unavailable)
+    schedule(still: still)
+    let now = ProcessInfo.processInfo.systemUptime
+    let dt = min(now - previousTime, 0.12)
+    previousTime = now
+    let level = still ? 0 : (turn?.level ?? 0)
+    strength += (level - strength) * (1 - exp(-dt / (level > strength ? 0.036 : 0.15)))
+    phase += dt * (light == .resting ? 0.92 : 2.45)
+    let age = now - changedAt
+    let swell = still ? 0.0 : 1.8 * exp(-age * 7) * sin(age * 14)
+    let orb = Orb(
+      state: light, time: still ? 0 : phase, level: still ? 0 : strength,
+      swell: swell, unavailable: unavailable)
+    button.image = orb.image(dark: dark)
+    art.orb = orb
+    if menuOpen { art.needsDisplay = true }
     if force { button.displayIfNeeded() }
   }
 }
@@ -169,6 +215,9 @@ let app = NSApplication.shared
 app.setActivationPolicy(.accessory)
 if CommandLine.arguments.count >= 4 && CommandLine.arguments[1] == "--probe" {
   try probe(arguments: CommandLine.arguments)
+} else if CommandLine.arguments.count == 4 && CommandLine.arguments[1] == "--study" {
+  try Orb.study(
+    URL(fileURLWithPath: CommandLine.arguments[2]), frames: Int(CommandLine.arguments[3]) ?? 1)
 } else if CommandLine.arguments.count == 3 && CommandLine.arguments[1] == "--proof" {
   try Orb.proof(URL(fileURLWithPath: CommandLine.arguments[2]))
 } else {

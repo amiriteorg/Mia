@@ -63,3 +63,32 @@ interruption, long-session recall, VoiceOver and a full workday. No
 physical input or screen capture was requested by the automated tests.
 The native client is a local development build. No distribution or
 login item was enabled.
+
+## Orb motion verification · 2026-12-17
+
+The [status item proof](../docs/design/orb-states.png) uses 22-point
+icons on dark and light backgrounds. The [motion study](../docs/design/mia-motion.mp4)
+renders 180 frames at 30 fps with synthetic input and output levels.
+The menu bar targets 10 fps at rest and 30 fps during a turn or with
+the menu open. These are timer settings, not measured display rates.
+
+SwiftPM and Xcode passed seven tests each, including silence, input
+strength and a 25 ms level bin split across incoming packets. The
+shortcut registered with the app inactive. The rebuilt app launched
+as an accessory and stayed out of the foreground.
+
+The muted Fish probe sampled the real playback clock with generated
+speech. Distinct levels count quantized readings during the turn.
+
+| Turn | First audio | Distinct levels |
+| --- | ---: | ---: |
+| Fish, first request | 43.947 s | 13 |
+| Fish, interrupted at playback start | 1.433 s | 0 |
+| Fish, next completed request | 0.832 s | 33 |
+| Fish Deep | 1.579 s | 36 |
+
+All three completed replies drove changing levels without a fallback.
+The first request had a long delay. The capture does not establish
+its cause. Across 231 network samples, the probe counted 610 loopback
+rows and zero other rows. This run covers muted output only. The
+physical mic, audible synchrony and workday gates remain open.

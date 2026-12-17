@@ -93,6 +93,12 @@ final class Speaker {
   private let player = AVAudioPlayerNode()
   private var format: AVAudioFormat?
   var muted = false
+  private var levels = VoiceLevels()
+  var level: Double {
+    guard format != nil, let time = player.lastRenderTime,
+          let playback = player.playerTime(forNodeTime:time) else { return 0 }
+    return levels.value(at:playback.sampleTime)
+  }
 
   func play(_ pcm: Data, rate: Double, drained: @escaping @MainActor @Sendable () -> Void) throws {
     if format == nil {
@@ -116,6 +122,7 @@ final class Speaker {
         output[i] = Float(Int16(littleEndian: sample)) / 32768
       }
     }
+    levels.append(UnsafeBufferPointer(start:output,count:Int(count)), rate:rate)
     player.scheduleBuffer(buffer, completionCallbackType: .dataPlayedBack) { _ in
       Task { @MainActor in drained() }
     }

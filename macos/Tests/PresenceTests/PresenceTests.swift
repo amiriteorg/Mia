@@ -8,6 +8,31 @@ final class PresenceTests: XCTestCase {
     try JSONDecoder().decode(Event.self, from: Data(json.utf8))
   }
 
+  func testPlaybackLevelsFollowSampleTimeAcrossPackets() {
+    var levels = VoiceLevels()
+    // 600 frames per bin at 24 kHz. Split a loud syllable across packets.
+    let first = [Float](repeating: 0, count: 600) + [Float](repeating: 0.25, count: 300)
+    let second = [Float](repeating: 0.25, count: 300) + [Float](repeating: 0.02, count: 125)
+    first.withUnsafeBufferPointer { levels.append($0, rate: 24_000) }
+    second.withUnsafeBufferPointer { levels.append($0, rate: 24_000) }
+    XCTAssertEqual(levels.value(at: -1), 0)
+    XCTAssertEqual(levels.value(at: 599), 0)
+    XCTAssertEqual(levels.value(at: 600), 1)
+    XCTAssertEqual(levels.value(at: 1199), 1)
+    XCTAssertGreaterThan(levels.value(at: 1200), 0)
+    XCTAssertLessThan(levels.value(at: 1324), 1)
+    XCTAssertEqual(levels.value(at: 1325), 0)
+  }
+
+  func testMicEnergyIgnoresSilenceAndHandlesSignedPCM() {
+    XCTAssertEqual(VoiceLevels.input(Data()), 0)
+    XCTAssertEqual(VoiceLevels.input(Data(repeating: 0, count: 1024)), 0)
+    XCTAssertEqual(VoiceLevels.input(Data([0, 128, 255, 127])), 1)
+    let quiet = VoiceLevels.input(Data([0, 4, 0, 252]))
+    XCTAssertGreaterThan(quiet, 0)
+    XCTAssertLessThan(quiet, 1)
+  }
+
   func testFailClosed() throws {
     XCTAssertFalse(try event(#"{"type":"configured","conversation_id":"a"}"#).confirms("a"))
     let ack = try event(#"{"type":"configured","conversation_id":"a","local_only":true}"#)

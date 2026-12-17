@@ -147,6 +147,8 @@ public final class Turn {
   private var reply = Reply()
   private var finished = false
   public private(set) var holding = false
+  private var micLevel = 0.0
+  public var level: Double { holding ? micLevel : speaker.level }
   public var onState: (Light, String) -> Void = { _, _ in }
   public var onFinish: (String?) -> Void = { _ in }
   public var onPCM: (Data, Double) -> Void = { _, _ in }
@@ -227,6 +229,7 @@ public final class Turn {
         try await ws.send(.string(#"{"type":"speech_start"}"#))
         for try await data in frames {
           try Task.checkCancellation()
+          if holding { micLevel = VoiceLevels.input(data) }
           try await ws.send(.data(data))
         }
         try Task.checkCancellation()
