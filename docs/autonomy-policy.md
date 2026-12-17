@@ -44,3 +44,12 @@ tokens, raw voice, credentials or message bodies. A missing ledger
 prevents dispatch. Delivery is capped at two spoken notes per local day.
 Silence, night hours and dismissal take precedence over a candidate's
 score. Review both unwanted interruptions and days with no notes.
+
+## Issue review in version 1
+
+A specific issue intention can ask about one title and one repository.
+Only “yes, prepare the issue” as a spoken reply to the linked note within
+ten minutes moves the draft into Her day. A changed grant, dismissal,
+pause, expired request or replay cannot approve it. This prepares a
+private draft. Voice alone cannot authenticate a repository writer.
+Publishing and email sending have no execution path in this version.

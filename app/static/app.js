@@ -158,6 +158,9 @@ function memory() {
   for(const m of room.memory) row(m.fact.slice(0,115),el("small",m.layer+" · "+m.category),()=>edit(m))
 }
 function day() {
+  for(const proposal of room.proposals || []) row(proposal.title,el("small","Issue draft"),()=>{
+    show(proposal.repository,el("p",proposal.title),el("small","Ready for review. Nothing published."))
+  })
   for(const c of room.cards.slice().reverse()) row(c.title, date(c.created),()=>{
     show("Saved for you",el("p",c.title))
     if(c.url) detail.append(link("Open link",c.url))
@@ -200,7 +203,7 @@ function render() {
   ;({diary,notes,memory,day,archive})[active]()
 }
 function status(data){
-  const offline=!data || data.models && !data.models.tts
+  const offline=!data || data.ready===false || data.models && (!data.models.tts || !(data.models.asr||data.models.asr_fast))
   document.documentElement.dataset.state=offline?"offline":data.quiet?"sleep":"rest"
   state.textContent=offline?"Mini unavailable":data.quiet?"Asleep":data.paused?"Actions paused":"Here"
   pause.disabled=!data

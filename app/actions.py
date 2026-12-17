@@ -1,12 +1,10 @@
 """Private mini trust boundary. No model or HTTP interface to dispatch arbitrary tools."""
 
-import hashlib
 import json
 import os
 import re
 import subprocess
 import uuid
-from pathlib import Path
 from email.message import EmailMessage
 
 from mind import atomic
@@ -76,12 +74,129 @@ class Hands:
         self.owner.log(rule["source"], "intention", rule["kind"], "retired", id=key)
         atomic(p, json.dumps(dict(rule, retired=True)))
 
+    def observe_services(self, now):
+        """Check only the owner's explicitly named, launchd-managed service."""
+        grant = parse(self.root / "grants.json", {}).get("service.status", {})
+        if grant.get("version") != TOOLS["service.status"][0]:
+            return
+        sources = grant.get("sources", [])
+        if len(sources) != 1 or not re.fullmatch(r"[a-zA-Z0-9._-]{1,60}", sources[0]):
+            return
+        source = sources[0]
+        record = self.root / "decisions" / ("service-" + source + ".json")
+        before = parse(record, {})
+        if now - before.get("checked", 0) < 900:
+            return
+        try:
+            status = self.dispatch(
+                "service.status", {"source": source}, str(uuid.uuid4())
+            )
+        except (ValueError, OSError, subprocess.SubprocessError):
+            return
+        if status != "running" and before.get("status") != status:
+            self.owner.observe(
+                "health_failed", source, f"The service {source} is not running.", now
+            )
+        atomic(record, json.dumps({"status": status, "checked": now}))
+
+    def observe_calendar(self, now):
+        """Calendar exports provide bounded, owner-curated reminders in local time."""
+        grant = parse(self.root / "grants.json", {}).get("calendar.read", {})
+        if grant.get("version") != 1 or "calendar" not in grant.get("sources", []):
+            return
+        record = self.root / "decisions" / "calendar-clock"
+        if record.exists() and now - float(record.read_text()) < 300:
+            return
+        events = self.dispatch(
+            "calendar.read", {"source": "calendar"}, str(uuid.uuid4())
+        )
+        for event in events[:100]:
+            if 0 <= event["start"] - now <= 1800:
+                stamp = event["start"] - 1800
+                self.owner.observe("calendar", "calendar", event["summary"], stamp)
+        atomic(record, str(now))
+
+    def propose_issue(self, event, key):
+        """Tier 2 has a review queue. Audio alone cannot authenticate a repository writer."""
+        grant = parse(self.root / "grants.json", {}).get("github.issue", {})
+        repo = grant.get("repository", "")
+        if (
+            grant.get("version") != 1
+            or event["source"] not in grant.get("sources", [])
+            or not re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+", repo)
+            or ".." in repo
+        ):
+            raise PermissionError("missing target")
+        proposal = dict(
+            tool="github.issue",
+            tier=2,
+            source=event["source"],
+            repository=repo,
+            title=event["summary"],
+            expires=self.owner.clock() + 600,
+            status="pending",
+            grant=grant,
+        )
+        self.owner.log(
+            event["source"],
+            "ask",
+            "exact issue title and repository",
+            "awaiting reply",
+            tier=2,
+            event=key,
+            tool="github.issue",
+        )
+        atomic(self.root / "proposals" / (key + ".json"), json.dumps(proposal))
+        return f"Should I prepare an issue for {repo} with that exact title? Say yes, prepare the issue. Publishing requires your separate approval."
+
+    def answer(self, note, spoken):
+        key = note["event"]
+        if not re.fullmatch(r"[0-9a-f]{64}", key):
+            return None
+        path = self.root / "proposals" / (key + ".json")
+        answer = re.sub(r"[^a-z]+", " ", spoken.casefold()).strip()
+        if answer not in {"yes prepare the issue", "no", "no thanks"}:
+            return None
+        with self.owner.lock:
+            proposal = parse(path, None)
+            if not proposal:
+                return None
+            if proposal["status"] != "pending":
+                return "That request has already been handled."
+            current = parse(self.root / "grants.json", {}).get("github.issue", {})
+            if (
+                self.owner.paused.is_set()
+                or self.owner.clock() > proposal["expires"]
+                or proposal["grant"] != current
+                or note.get("feedback") in ("spoken", "typed", "dismissed")
+            ):
+                decision = "expired"
+            elif answer == "yes prepare the issue":
+                decision = "ready for owner review"
+            else:
+                decision = "declined"
+            self.owner.log(
+                note["source"],
+                "reply",
+                "spoken answer to specific note",
+                decision,
+                tier=2,
+                event=key,
+                tool="github.issue",
+            )
+            atomic(path, json.dumps(dict(proposal, status=decision)))
+            if decision == "ready for owner review":
+                return "The issue is ready for your review in my day. I haven't published anything."
+            return "I left the issue alone."
+
     def react(self, event, intentions, key):
         for intent in intentions:
             tool = intent.get("action")
             if not tool:
                 continue
             try:
+                if tool == "github.issue":
+                    return self.propose_issue(event, key)
                 self.dispatch(tool, event, key)
             except PermissionError:
                 return "I left this alone. You can review the reason in my day when you have a minute."
@@ -124,8 +239,15 @@ class Hands:
                 "sources", []
             ):
                 deny("no current grant")
-            if name == "service.start" and event["kind"] != "health_failed":
-                deny("no service failure")
+            if name == "service.start":
+                check = parse(self.root / "grants.json", {}).get("service.status", {})
+                if (
+                    event["kind"] != "health_failed"
+                    or check.get("version") != 1
+                    or check.get("sources") != [source]
+                    or check.get("label") != grant.get("label")
+                ):
+                    deny("requires a matching observed service failure")
             if tier == 1:
                 attempts = [
                     r
@@ -191,7 +313,11 @@ class Hands:
             target = f"gui/{os.getuid()}/{label}"
             info = self._run(["/bin/launchctl", "print", target])
             if name == "service.status":
-                return "running" if "state = running" in info else "not running"
+                if re.search(r"(?m)^\s*state = (?:not running|exited)\s*$", info):
+                    return "stopped"
+                if re.search(r"(?m)^\s*state = running\s*$", info):
+                    return "running"
+                raise ValueError("Unconfirmed state")
             if "state = not running" not in info and "state = exited" not in info:
                 raise ValueError("Service is not confirmed stopped")
             return self._run(["/bin/launchctl", "kickstart", target])

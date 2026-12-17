@@ -119,6 +119,89 @@ class Notes(unittest.TestCase):
         self.assertFalse(self.p.notes())
         self.assertTrue(Presence(self.root, Mock(), Mock()).paused.is_set())
 
+    def test_service_requires_two_exact_grants_and_confirmed_failure(self):
+        grant = dict(version=1, sources=["fixture"], label="org.example.fixture")
+        self.p.hands._run = Mock(side_effect=["state = exited", "state = exited", ""])
+        self.p.hands.intend(
+            "fixture", "health_failed", self.now + 86400, "service.start"
+        )
+        atomic(
+            self.root / "grants.json",
+            json.dumps({"service.status": grant, "service.start": grant}),
+        )
+        self.p.process()
+        self.assertEqual(self.p.hands._run.call_count, 3)
+        self.assertIn("kickstart", self.p.hands._run.call_args.args[0])
+        self.assertEqual(len(self.p.notes()), 1)
+        self.p.process()
+        self.assertEqual(self.p.hands._run.call_count, 3)
+        atomic(
+            self.root / "grants.json",
+            json.dumps(
+                {"service.status": grant, "service.start": dict(grant, label="other")}
+            ),
+        )
+        with self.assertRaises(PermissionError):
+            self.p.hands.dispatch("service.start", self.event, "mismatch")
+
+    def test_calendar_requires_opt_in_and_expiring_intention(self):
+        atomic(
+            self.root / "calendar.json",
+            json.dumps(
+                [dict(start=self.now + 1200, summary="Design review is coming up.")]
+            ),
+        )
+        self.p.hands.intend("calendar", "calendar", self.now + 86400)
+        self.p.process()
+        self.assertEqual(self.p.notes(), [])
+        atomic(
+            self.root / "grants.json",
+            json.dumps({"calendar.read": {"version": 1, "sources": ["calendar"]}}),
+        )
+        self.p.process()
+        note = self.p.notes()[0]
+        self.assertEqual(note["source"], "calendar")
+        self.p.feedback(note["id"], "typed", "I’ll be five minutes late.")
+        self.assertEqual(self.p.week()[-1]["spoken"], 0)
+
+    def test_issue_confirmation_is_bound_to_one_note_and_never_publishes(self):
+        atomic(
+            self.root / "grants.json",
+            json.dumps(
+                {
+                    "github.issue": {
+                        "version": 1,
+                        "sources": ["fixture"],
+                        "repository": "example/repo",
+                    }
+                }
+            ),
+        )
+        hands = self.p.hands
+        hands.intend("fixture", "health_failed", self.now + 86400, "github.issue")
+        hands._run = Mock()
+        self.p.consider(self.event)
+        note = self.p.notes()[0]
+        self.assertIn("Should I", note["text"])
+        self.assertIsNone(hands.answer(note, "yes"))
+        self.assertIsNone(
+            hands.answer(dict(note, event="b" * 64), "yes prepare the issue")
+        )
+        self.assertIn("ready", hands.answer(note, "Yes, prepare the issue."))
+        self.assertIn("already", hands.answer(note, "Yes, prepare the issue."))
+        hands._run.assert_not_called()
+        self.assertFalse(any(row["decision"] == "reserve" for row in self.p.ledger()))
+
+    def test_delivery_metadata_excludes_note_and_device(self):
+        import runpy
+
+        payload = runpy.run_path(str(root / "tools/deliver_note.py"))["payload"]
+        self.p.consider(self.event)
+        note = self.p.notes()[0]
+        body = payload(note["id"])
+        self.assertEqual(set(body), {"note", "aps"})
+        self.assertNotIn(note["summary"], json.dumps(body))
+
     def test_stale_short_and_failed_synthesis(self):
         self.p.consider(dict(self.event, stamp=self.now - 86400))
         self.engine.synthesize.assert_not_called()

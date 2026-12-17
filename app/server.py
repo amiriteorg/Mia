@@ -3,8 +3,8 @@
 
 Runs MedGemma 1.5 4B / 27B (MLX), Parakeet TDT v3 & Cohere Transcribe 2 (MLX),
 Kokoro 82M, Chatterbox-Turbo 4-bit (Sesame fast), Marvis 250M and Sesame CSM-1B (MLX)
-in one process, plus optional OpenAI-compatible remote providers. Serves the monochrome
-iOS-first PWA, REST/SSE API, and full-duplex WebSocket (/ws/live) on one port.
+in one process, plus optional OpenAI-compatible remote providers. Serves the
+private reading room, REST/SSE API, and full-duplex WebSocket (/ws/live) on one port.
 """
 
 import argparse
@@ -221,6 +221,7 @@ async def _inner_life_loop():
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     HOME.mkdir(mode=0o700,parents=True,exist_ok=True)
+    inner_life.ensure_schema(db)
     db.mind = await asyncio.to_thread(Mind, db)
     db.presence = Presence(HOME,db,engines)
     await asyncio.to_thread(engines.load)

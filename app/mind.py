@@ -77,7 +77,7 @@ class Mind:
     def git(self, *args):
         env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
-        subprocess.run(
+        return subprocess.run(
             [
                 "/usr/bin/git",
                 "-c",
@@ -91,13 +91,14 @@ class Mind:
             cwd=self.root,
             env=env,
             check=True,
-            stdout=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
             timeout=15,
         )
 
     def commit(self, title):
         self.git("add", "-A", "--", *LAYERS, "manifest.json")
-        self.git("commit", "-q", "--allow-empty", "-m", title)
+        if self.git("diff", "--cached", "--name-only").stdout:
+            self.git("commit", "-q", "-m", title)
 
     def migrate(self):
         manifest = self.root / "manifest.json"
@@ -176,8 +177,7 @@ class Mind:
                     rows
                 ):
                     raise ValueError("Index rebuild mismatch")
-            if self.stamp is not None:
-                self.commit("Update shared memory")
+            self.commit("Update shared memory")
             self.stamp, self.rows = stamp, rows
 
     def all(self):

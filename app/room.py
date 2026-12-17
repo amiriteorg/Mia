@@ -1,7 +1,5 @@
 """Read-only room plus deliberate owner controls. No general tool RPC."""
 
-import asyncio
-import re
 import uuid
 from datetime import date
 from fastapi import APIRouter, HTTPException, Request
@@ -34,6 +32,10 @@ def routes(db):
         p = db.presence
         return dict(
             **p.state(),
+            ready=bool(
+                p.engines.tts is not None
+                and (p.engines.asr_fast is not None or p.engines.asr is not None)
+            ),
             diary=db.q(
                 "SELECT id, text, created_at, mood FROM inner_life ORDER BY id DESC LIMIT 50"
             ),
@@ -41,6 +43,13 @@ def routes(db):
             memory=db.mind.all(),
             ledger=p.ledger()[-80:],
             week=p.week(),
+            proposals=[
+                {k: item[k] for k in ("title", "repository", "status")}
+                for f in (p.base / "proposals").glob("*.json")
+                if not f.is_symlink()
+                for item in [parse(f, {})]
+                if item.get("status") == "ready for owner review"
+            ],
             cards=[
                 parse(f, {})
                 for f in sorted((p.base / "links").glob("*.json"))

@@ -52,6 +52,11 @@ def _context(db) -> tuple[list[str], list[str]]:
             elif m["role"] == "assistant":
                 lines.append(f"Mia: {str(m['content'])[:160]}")
     facts = [str(m["fact"])[:140] for m in db.q("SELECT fact FROM memories ORDER BY updated_at DESC LIMIT 8")]
+    if hasattr(db, "presence"):
+        replies = [n for n in db.presence.notes() if n.get("reply")]
+        if replies:
+            recent = replies[0]
+            lines.append("Reply to voice note about " + recent["summary"][:100] + ": " + recent["reply"][:240])
     return lines[-8:], facts
 
 

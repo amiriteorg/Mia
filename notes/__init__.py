@@ -234,6 +234,13 @@ class Presence:
                 self.clock(),
             )
         self.failed_disk = low
+        for observe in (self.hands.observe_services, self.hands.observe_calendar):
+            if self.paused.is_set():
+                break
+            try:
+                observe(self.clock())
+            except (OSError, ValueError, TypeError, KeyError):
+                self.log("senses", "defer", observe.__name__, "unavailable")
 
     def process(self):
         if not self.pass_lock.acquire(blocking=False):
@@ -331,6 +338,14 @@ class Presence:
         with wave.open(io.BytesIO(audio), "rb") as wav:
             seconds = wav.getnframes() / wav.getframerate()
         if not 10 <= seconds <= 40:
+            if action:
+                self.log(
+                    source,
+                    "report",
+                    "audio duration rejected",
+                    "text receipt only",
+                    event=key,
+                )
             return finish("outside 10–40 seconds")
         with self.lock:
             if self.paused.is_set() or self.quiet():
