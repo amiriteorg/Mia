@@ -67,7 +67,7 @@ import WidgetKit
     let time = Shared.defaults.double(forKey: "requested")
     guard time > 0 else { return }
     Shared.defaults.removeObject(forKey: "requested")
-    if (0...6).contains(Date().timeIntervalSince1970 - time) { start() }
+    if Talk.isFresh(time, at: Date().timeIntervalSince1970) { start() }
   }
 
   func start(reply: String? = nil) {

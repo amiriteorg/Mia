@@ -73,8 +73,21 @@ targets:
     dependencies:
       - package: Orb
         product: Presence
+  CallTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.amirite.mia.tests
+    dependencies:
+      - target: Mia
+      - package: Orb
+        product: Presence
 schemes:
   Mia:
     build:
       targets:
         Mia: all
+    test:
+      targets: [CallTests]

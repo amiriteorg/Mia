@@ -21,6 +21,9 @@ if lsof -nP -iTCP:8899 -sTCP:LISTEN >/dev/null; then
 fi
 umask 077
 mkdir -p "$state" "$HOME/Library/LaunchAgents"
+chmod 700 "$state"
+touch "$state/gateway.log"
+chmod 600 "$state/gateway.log"
 .venv/bin/python - "$label" "$agent" "$state" <<'PY'
 import plistlib,sys
 from pathlib import Path

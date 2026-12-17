@@ -69,6 +69,7 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
     menu.addItem(.separator())
     for (entry, title, action, key) in [
       (stopItem, "Stop", #selector(cancel), "."),
+      (NSMenuItem(), "Her space", #selector(openRoom), "o"),
       (newItem, "New conversation", #selector(newConversation), "n"),
       (retryItem, "Check connection", #selector(recheck), "r"),
     ] {
@@ -127,6 +128,10 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
     playItem.isHidden = hidden || gateway.noteID == nil
   }
 
+  @objc private func openRoom() {
+    NSWorkspace.shared.open(URL(string: "http://127.0.0.1:8899/")!)
+  }
+
   @objc private func playNote() {
     guard !held, turn == nil, noteTask == nil, !night, let id = gateway.noteID else { return }
     noteTask = Task {
@@ -143,6 +148,7 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
         notePlayer = player
         replyNote = id
         show(.speaking, "Playing a voice note")
+        Task { try? await gateway.feedback(id, action: "played") }
         while player.isPlaying { try await Task.sleep(for: .milliseconds(40)) }
         try Task.checkCancellation()
         noteExpiry = ProcessInfo.processInfo.systemUptime + 120
@@ -280,6 +286,7 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
       }
       current.press(replyingTo: began < noteExpiry ? replyNote : nil)
       if current.holding {
+        replyNote = nil
         let ms = Int((ProcessInfo.processInfo.systemUptime - began) * 1000)
         timing.info("Press to mic start ms \(ms, privacy: .public)")
       }
