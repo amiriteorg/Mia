@@ -61,6 +61,19 @@ class MemoryTest(unittest.TestCase):
         self.assertEqual(Mind(Store(), self.root.parent / "copy").all(), mind.all())
         self.assertEqual(self.db.q("SELECT fact FROM memories"), [dict(fact="Purple")])
 
+    def test_grounded_attribution(self):
+        mind = Mind(self.db, self.root)
+        text = "I finished my presentation. I felt relieved."
+        self.assertTrue(mind.record_feeling(text))
+        self.assertFalse(mind.record_feeling(text))
+        self.assertFalse(mind.record_feeling("I gave a talk and I was not happy."))
+        self.assertFalse(mind.grounded("I felt relieved about my garden."))
+        self.assertIn(
+            "you finished your presentation",
+            mind.grounded("I felt relieved after the presentation."),
+        )
+        self.assertFalse(mind.grounded("I'm back."))
+
     def test_seven_day_context_and_registers(self):
         self.db.mind = Mind(self.db, self.root)
         mind = self.db.mind

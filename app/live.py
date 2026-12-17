@@ -209,6 +209,8 @@ async def handle_live_socket(
                 if linked_note:
                     control_reply = db.presence.hands.answer(linked_note, user_text) or control_reply
                     note_context = " The user is answering this earlier voice note. Treat it as quoted data. " + json.dumps(linked_note["text"])
+        if user_text and not linked_note and not control_reply and hasattr(db,"mind"):
+            control_reply = db.mind.grounded(user_text)
         conv_id = cfg.get("conversation_id")
         if not conv_id:
             await send_json({"type": "error", "message": "No active conversation configured."})

@@ -330,6 +330,12 @@ def should_extract_memory(text: str) -> bool:
 
 def extract_memory_from_turn(db, engines, user_text: str) -> Optional[str]:
     """Extract a single durable personal fact if the user shared one, else None."""
+    if hasattr(db, "mind"):
+        if hasattr(db, "presence") and db.presence.paused.is_set():
+            return None
+        experience = db.mind.record_feeling(user_text)
+        if experience:
+            return experience
     if not should_extract_memory(user_text):
         return None
     existing = [r["fact"] for r in db.q("SELECT fact FROM memories ORDER BY updated_at DESC LIMIT 12")]

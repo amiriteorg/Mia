@@ -1228,6 +1228,10 @@ async def chat(body: ChatRequest):
             return None
 
         try:
+            grounded = db.mind.grounded(text) if text and not body.continuation else None
+            if grounded:
+                emit(grounded)
+                return
             for _round in range(3):
                 if cancel_ev.is_set():
                     break
