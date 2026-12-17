@@ -33,3 +33,4 @@ samples/fish-realtime/deepthink-with-david-v2.m4a
 samples/fish-realtime/deepthink-with-david-v3.m4a
 samples/fish-realtime/deepthink-with-david-v4.m4a
 samples/fish-realtime/the-boring-stuff-normal-dialogue.m4a
+samples/fish-realtime/the-night-ferry-sleep-story.m4a

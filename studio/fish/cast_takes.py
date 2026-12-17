@@ -26,6 +26,9 @@ Per-turn overrides in the JSON: none needed.  Optional top-level `"audition"`:
     fallback:    int                        extra seeds per ref if nothing passes ASR (default 2)
     min_asr:     float                      default 0.86
     base_seed:   int                        default 1000
+    span_scale:  float                      multiplies f0-span targets (default 1.0; e.g. 0.72 for calm)
+    wps_scale:   float                      multiplies words/s pace targets (default 1.0; e.g. 0.82 for slow)
+    pace_weight: float                      weight of the pace prior on long lines (default 0.10)
 """
 from __future__ import annotations
 
@@ -115,14 +118,17 @@ def transcribe(stt, y: np.ndarray, tmp: pathlib.Path) -> str:
     return " ".join(str(s.text) for s in getattr(r, "sentences", [])).strip()
 
 
-def target_span(speaker: str, tone: str) -> float:
+def target_span(speaker: str, tone: str, span_scale: float = 1.0) -> float:
     if speaker in bs.INNER_SPEAKERS:
-        return bs.INNER_TARGET_SPAN
-    return bs.CORPUS_F0_SPAN[speaker] * bs.STYLE_INFLECT_SCALE.get(tone, 1.0)
+        return bs.INNER_TARGET_SPAN * span_scale
+    return bs.CORPUS_F0_SPAN[speaker] * bs.STYLE_INFLECT_SCALE.get(tone, 1.0) * span_scale
 
 
-def score_candidate(c: dict, speaker: str, tone: str, default_ref: str) -> float:
-    target = target_span(speaker, tone)
+def score_candidate(c: dict, speaker: str, tone: str, default_ref: str, cfg: dict | None = None) -> float:
+    cfg = cfg or {}
+    span_scale = float(cfg.get("span_scale", 1.0))
+    wps_scale = float(cfg.get("wps_scale", 1.0))
+    target = target_span(speaker, tone, span_scale)
     span = float(c.get("f0_span") or 0.0)
     # Width is good up to ~1.15x the host/style target; flat takes get partial
     # credit, and theatrical overshoot (e.g. a 24 st 0.6 s "Just think about
@@ -146,8 +152,12 @@ def score_candidate(c: dict, speaker: str, tone: str, default_ref: str) -> float
         return round(0.75 * span_term + 0.07 * ident + 0.16 * asr + bonus, 5)
     if words >= 6 and dur >= 1.2 and speaker in CORPUS_WPS:
         wps = words / max(dur, 1e-3)
-        pace_term = max(0.0, 1.0 - abs(wps - CORPUS_WPS[speaker]) / (CORPUS_WPS[speaker] * 0.45))
-        return round(0.54 * span_term + 0.18 * ident + 0.16 * asr + 0.10 * pace_term + bonus, 5)
+        wps_target = CORPUS_WPS[speaker] * wps_scale
+        pace_term = max(0.0, 1.0 - abs(wps - wps_target) / (wps_target * 0.45))
+        w_pace = max(0.0, min(0.40, float(cfg.get("pace_weight", 0.10))))
+        rest = 0.98 - w_pace  # leaves 0.02 for the default-ref bonus
+        return round(rest * (0.54 * span_term + 0.18 * ident + 0.16 * asr) / 0.88
+                     + w_pace * pace_term + bonus, 5)
     return round(0.62 * span_term + 0.20 * ident + 0.16 * asr + bonus, 5)
 
 
@@ -179,8 +189,13 @@ def main() -> int:
     fallback_extra = int(aud_cfg.get("fallback", 2))
     min_asr = float(aud_cfg.get("min_asr", 0.86))
     base_seed = int(aud_cfg.get("base_seed", 1000))
+    score_cfg = {
+        "span_scale": float(aud_cfg.get("span_scale", 1.0)),
+        "wps_scale": float(aud_cfg.get("wps_scale", 1.0)),
+        "pace_weight": float(aud_cfg.get("pace_weight", 0.10)),
+    }
     sig = show_signature(show, {"refs": refs_by_speaker, "seeds": seeds_cfg, "fallback": fallback_extra,
-                                "min_asr": min_asr, "base_seed": base_seed})
+                                "min_asr": min_asr, "base_seed": base_seed, **score_cfg})
 
     work = pathlib.Path(args.work)
     cast_dir = work / "cast"
@@ -278,7 +293,7 @@ def main() -> int:
             "identity": round(ident, 3), "asr": round(text_match(p["text"], heard), 3), "heard": heard,
             "words": len(p["text"].split()),
         }
-        c["score"] = score_candidate(c, p["speaker"], p["tone"], p["default_ref"])
+        c["score"] = score_candidate(c, p["speaker"], p["tone"], p["default_ref"], score_cfg)
         return c
 
     out_turns = []
@@ -328,7 +343,8 @@ def main() -> int:
     payload = {
         "script": str(script_path), "signature": sig,
         "config": {"model": args.model, "refs": refs_by_speaker, "seeds": seeds_cfg,
-                   "fallback": fallback_extra, "min_asr": min_asr, "base_seed": base_seed},
+                   "fallback": fallback_extra, "min_asr": min_asr, "base_seed": base_seed,
+                   **score_cfg},
         "turns": out_turns,
     }
     sel_file.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")

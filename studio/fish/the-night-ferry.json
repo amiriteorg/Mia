@@ -1,0 +1,386 @@
+{
+  "title": "The Night Ferry — a slow story for sleep, read by David",
+  "timeline": "overlap",
+  "world_inflect": false,
+  "outro_gap": 0.0,
+  "note": "A single-narrator sleep story. Calm casting targets (lower f0 span, slower words/s, stronger pace prior), no WORLD, no dynamics expander, 0.6-1.15 s paragraph gaps, soft real-room-tone + low night-water bed added in post. Calm cast (span_scale 0.68, wps_scale 0.78, pace_weight 0.38); long paragraph pauses.",
+  "audition": {
+    "refs": {
+      "David": [
+        "amphion",
+        "refb"
+      ]
+    },
+    "seeds": {
+      "default": 2
+    },
+    "fallback": 2,
+    "min_asr": 0.86,
+    "base_seed": 1000,
+    "span_scale": 0.68,
+    "wps_scale": 0.78,
+    "pace_weight": 0.38
+  },
+  "turns": [
+    {
+      "speaker": "David",
+      "text": "The harbor is quiet now. The last ferry of the evening has gone, and the water is doing that slow breathing it does at night. You step onto the wooden dock, and the boards feel warm under your feet.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.0
+    },
+    {
+      "speaker": "David",
+      "text": "There is a small boat waiting at the end of the pier. It is painted dark green, with one lamp glowing above the cabin, and a name on the bow that you can almost read. The Night Ferry.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.88
+    },
+    {
+      "speaker": "David",
+      "text": "A man in a soft wool jacket is standing by the gangway. He doesn't ask for a ticket. He just smiles, and says, 'You're right on time. We were waiting for you.'",
+      "ref": "amphion",
+      "tone": "warm",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.67
+    },
+    {
+      "speaker": "David",
+      "text": "You step aboard. The deck rocks very gently, like a cradle, and somewhere below your feet the engine is already humming. It is a low, steady sound. Almost like a cat, sleeping.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.77
+    },
+    {
+      "speaker": "David",
+      "text": "There are only a few passengers tonight. A woman is writing in a small notebook by the window. A dog is curled up on a folded blanket. Nobody is in a hurry. Nobody is checking the time.",
+      "ref": "amphion",
+      "tone": "warm",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.77
+    },
+    {
+      "speaker": "David",
+      "text": "You find a seat by the railing, and someone hands you a cup of something warm. It tastes like chamomile and honey and a little bit of vanilla. You wrap both hands around the cup, and your shoulders come down, just a little.",
+      "ref": "amphion",
+      "tone": "warm",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.77
+    },
+    {
+      "speaker": "David",
+      "text": "The boat slips away from the dock. There is no horn, no announcement. Just the soft sound of water opening around the bow, and the lights on the shore beginning to drift apart.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.88
+    },
+    {
+      "speaker": "David",
+      "text": "The harbor town gets smaller. A streetlamp, a window, a red light at the top of the hill. Then the dark comes down gently, like a blanket pulled up to your chin, and the boat keeps its slow, unhurried way.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.98
+    },
+    {
+      "speaker": "David",
+      "text": "The water out here is smooth as a sheet of dark glass. The night sky leans down to meet it, so you can't quite tell where one ends and the other begins. The stars are not sharp. They are soft, like lanterns in a faraway room.",
+      "ref": "amphion",
+      "tone": "warm",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 2.71
+    },
+    {
+      "speaker": "David",
+      "text": "Inside the cabin, there is a shelf of old books with cloth covers and titles worn soft at the edges. You don't take one down. You just like knowing they are there, keeping the quiet company.",
+      "ref": "amphion",
+      "tone": "warm",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.67
+    },
+    {
+      "speaker": "David",
+      "text": "You take another sip of tea. It is cooler now, but still warm enough. Behind you, the little cabin glows yellow, and through the window you can see the woman still writing, her pen moving slowly across the page.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.77
+    },
+    {
+      "speaker": "David",
+      "text": "A sailor in a striped sweater walks past with a lantern. 'The crossing takes as long as it needs to,' he says. 'We are not due anywhere before morning. You can sleep, if you like.'",
+      "ref": "amphion",
+      "tone": "warm",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.88
+    },
+    {
+      "speaker": "David",
+      "text": "You hadn't thought of sleeping. But now that he says it, your eyes feel heavy, in a nice way, and the chair beneath you seems softer than it did before.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.77
+    },
+    {
+      "speaker": "David",
+      "text": "The engine keeps humming. The boat rises and falls, rises and falls, so gently that you can't tell which movement is the boat and which is your own breath. The air smells of salt and rain and clean wool.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.88
+    },
+    {
+      "speaker": "David",
+      "text": "Somewhere out in the dark, a buoy rings. One soft note, then silence. Then another, much farther away. It sounds like a clock that has decided to stop counting, and simply listen.",
+      "ref": "amphion",
+      "tone": "warm",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.98
+    },
+    {
+      "speaker": "David",
+      "text": "A small gust of wind moves across the water, and the boat leans, just slightly, then settles again. The lantern swings. The stars sway. Nothing breaks the stillness.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.88
+    },
+    {
+      "speaker": "David",
+      "text": "A fine mist begins to fall. Not rain, exactly. Just enough to catch the light of the cabin lamp and turn it into a soft gold halo. You pull your blanket a little higher.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 2.19
+    },
+    {
+      "speaker": "David",
+      "text": "The woman closes her notebook and turns off her small reading light. She leans her head against the window, and soon she is asleep, her breathing slow and even. The dog sighs, and puts his chin on his paws.",
+      "ref": "amphion",
+      "tone": "warm",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.88
+    },
+    {
+      "speaker": "David",
+      "text": "The sailor comes back along the deck, quieter this time. He leaves a small lantern on the rail beside you. 'For the last part of the crossing,' he whispers. 'It gets a little misty up ahead. Nothing to worry about.'",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.98
+    },
+    {
+      "speaker": "David",
+      "text": "You nod. The mist gathers around the boat, soft and pale, and the world beyond it fades away. There is only this small circle of warm light, the gentle hum beneath the floor, and the water whispering along the side.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 2.08
+    },
+    {
+      "speaker": "David",
+      "text": "For a while, you watch the lantern. It sways with the boat, back and forth, back and forth, and the shadows on the deck sway with it, long and slow, like seaweed in a tide.",
+      "ref": "amphion",
+      "tone": "warm",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.98
+    },
+    {
+      "speaker": "David",
+      "text": "Time passes. Or maybe it doesn't. The lantern glows, the boat rocks, and the night goes on being night, patient and unhurried, like a friend who has nowhere else to be.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.98
+    },
+    {
+      "speaker": "David",
+      "text": "You think about all the things you are not doing right now. You are not answering anything. You are not deciding anything. You are not late for anything. The boat is carrying you, and that is all you have to do.",
+      "ref": "amphion",
+      "tone": "warm",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 2.08
+    },
+    {
+      "speaker": "David",
+      "text": "A soft memory drifts by. A window, a warm kitchen, someone humming a song you almost remember. You let it pass without holding on. The boat carries that, too.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.98
+    },
+    {
+      "speaker": "David",
+      "text": "The mist begins to thin. Shapes come back, gently. A dark line of hills, rising out of the water. A few small lights, scattered along the shore like fallen stars. A wooden pier, with a single lamp on the end of it.",
+      "ref": "amphion",
+      "tone": "warm",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 2.71
+    },
+    {
+      "speaker": "David",
+      "text": "The engine softens. The boat glides in toward the pier, slower than slow, and the sailor in the striped sweater steps forward with a coil of rope. The rope lands on the dock without a sound.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.88
+    },
+    {
+      "speaker": "David",
+      "text": "For a moment, nobody moves. The mist, the island, the pier, and the quiet little boat all rest together at the edge of the water, like a picture in a book.",
+      "ref": "amphion",
+      "tone": "warm",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 2.08
+    },
+    {
+      "speaker": "David",
+      "text": "He offers you his hand as you step off. 'You can leave your cup on the boat,' he says. 'It will be here when you come back.' You didn't notice the cup was empty.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.98
+    },
+    {
+      "speaker": "David",
+      "text": "The island is quiet. The air is cooler here, and it smells of pine and wet stone. A path of pale shells leads up from the dock, winding between low trees, toward a small inn with a light in one window.",
+      "ref": "amphion",
+      "tone": "warm",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 2.61
+    },
+    {
+      "speaker": "David",
+      "text": "The door is unlocked. Inside, a fire has been banked low in the grate, and a rocking chair has been pulled up close to the warmth. There is a note on the little table beside it. It simply says: 'Stay as long as you like.'",
+      "ref": "amphion",
+      "tone": "warm",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.98
+    },
+    {
+      "speaker": "David",
+      "text": "You notice the small things. The grain of the wooden table. The soft curve of the chair arm beneath your hand. The faint smell of woodsmoke and lavender, folded into the cushions.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.88
+    },
+    {
+      "speaker": "David",
+      "text": "You sit down. The chair rocks, just a little, as if it remembers the motion of the boat. Outside, the wind moves through the pines, making a sound like the sea, only softer, as though the sea were learning to whisper.",
+      "ref": "amphion",
+      "tone": "warm",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 2.08
+    },
+    {
+      "speaker": "David",
+      "text": "A clock on the mantelpiece ticks. Not loudly. Just enough to remind you that time is passing, slowly, without needing anything from you. Somewhere far off, an owl calls once, and then thinks better of it.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.98
+    },
+    {
+      "speaker": "David",
+      "text": "The light on the water is doing that slow breathing again. In through the window it comes, and out, and in again, keeping time with the rocking chair, keeping time with your breath.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 1.98
+    },
+    {
+      "speaker": "David",
+      "text": "You think about the woman with the notebook, asleep on the boat. You think about the dog, and the sailor, and the lantern swaying on the rail. You hope the crossing is still as peaceful for them as it was for you.",
+      "ref": "amphion",
+      "tone": "warm",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 2.08
+    },
+    {
+      "speaker": "David",
+      "text": "The fire settles with a small, comfortable sound. The room grows warmer, and softer, and the edges of things begin to blur. The lamp in the window glows low and steady, like a small moon that has come inside to rest.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 2.08
+    },
+    {
+      "speaker": "David",
+      "text": "Your thoughts grow quiet, one by one, like birds settling into a tree at dusk. There is no need to count them. They know where to go.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 2.19
+    },
+    {
+      "speaker": "David",
+      "text": "There is nothing left to do tonight. Nothing to fix. Nothing to plan. The boat is tied up at the dock, the island is asleep, and the dark outside has grown kind and wide, ready to hold everything gently until morning.",
+      "ref": "amphion",
+      "tone": "warm",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 2.29
+    },
+    {
+      "speaker": "David",
+      "text": "So you can let your eyes close now. Let your hands grow heavy, and your breath grow slow. The room will keep its light on for you, and the night will take care of the rest.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 2.4
+    },
+    {
+      "speaker": "David",
+      "text": "And somewhere out beyond the pines, the water keeps its slow, unhurried rhythm. Rising, and falling. Rising, and falling. Carrying you, softly, all the way down into sleep.",
+      "ref": "amphion",
+      "tone": "soft",
+      "gain_db": -0.5,
+      "dyn": 1.0,
+      "gap_before": 2.4
+    }
+  ]
+}

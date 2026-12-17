@@ -1,0 +1,64 @@
+{
+  "source": "data/dataset/clean.jsonl (real Waveform host speech, 9767 clips, 39 episodes)",
+  "overall_medians": {
+    "Marques": {
+      "wps": 4.08,
+      "f0_range_st": 9.62,
+      "rms_dbfs": -19.9
+    },
+    "Andrew": {
+      "wps": 3.88,
+      "f0_range_st": 7.45,
+      "rms_dbfs": -19.9
+    },
+    "David": {
+      "wps": 3.8,
+      "f0_range_st": 9.39,
+      "rms_dbfs": -20.3
+    }
+  },
+  "calm_quartile": {
+    "definition": "clips in bottom 25% of words/s AND bottom 25% of f0 range for that host",
+    "Marques": {
+      "n": 185,
+      "wps": 3.22,
+      "f0_range_st": 7.17,
+      "rms_dbfs": -20.7,
+      "silence_ratio": 0.2
+    },
+    "Andrew": {
+      "n": 118,
+      "wps": 3.0,
+      "f0_range_st": 5.55,
+      "rms_dbfs": -20.6,
+      "silence_ratio": 0.22
+    },
+    "David": {
+      "n": 151,
+      "wps": 3.08,
+      "f0_range_st": 6.84,
+      "rms_dbfs": -20.5,
+      "silence_ratio": 0.2
+    },
+    "all_hosts": {
+      "n": 565,
+      "wps": 3.09,
+      "f0_range_st": 6.46,
+      "silence_ratio": 0.21
+    }
+  },
+  "filler_and_nonverbal_clip_share": {
+    "Marques": {
+      "filler_pct": 11.5,
+      "nonverbal_tag_pct": 14.3
+    },
+    "Andrew": {
+      "filler_pct": 12.0,
+      "nonverbal_tag_pct": 14.6
+    },
+    "David": {
+      "filler_pct": 20.9,
+      "nonverbal_tag_pct": 23.9
+    }
+  }
+}

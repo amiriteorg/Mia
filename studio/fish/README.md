@@ -5,6 +5,11 @@ Waveform voice clones. David answers three trick questions twice — fast
 (instinct, no thinking) and careful (real `<think>` trace, narrated by Andrew
 through an "inside David's head" effect) — then gives the answer.
 
+- **Sleep story — "The Night Ferry":** `samples/fish-realtime/the-night-ferry-sleep-story.m4a`
+  — 8:02, David solo reading a slow story; calibrated against the real hosts'
+  calm-quartile speech (slow + narrow casting), 6% gentler cadence, real
+  room-tone + soft night-water bed. Script: `the-night-ferry.json`; bed:
+  `add_night_bed.py`. Report: `reports/the-night-ferry.md`.
 - **Normal dialogue — "The Boring Stuff":** `samples/fish-realtime/the-boring-stuff-normal-dialogue.m4a`
   — 2:25, plain three-host conversation (no game show, no SFX/music, no inner
   voice), cast with the full-precision Qwen3-TTS bf16 checkpoint. Script:
@@ -157,7 +162,9 @@ safe references and seeds (default 2 refs × 2 seeds; Inner 1 ref × 4 seeds —
   on short lines where embeddings are noisy);
 - **duration / pace** sanity (runaway guard rejects loops; a gentle prior
   toward the host's corpus words/second on longer lines keeps casting from
-  always picking the fastest take).
+  always picking the fastest take). `audition` can override `span_scale`,
+  `wps_scale` and `pace_weight` — e.g. `0.68 / 0.78 / 0.38` for the calm sleep
+  targets from the real corpus.
 
 Takes are scored toward the same host/style targets as v3: width up to 1.15×
 target earns full credit, flat takes get partial credit, over-wide takes
@@ -217,6 +224,26 @@ David **11.03** st (pooled **9.92** vs 8.10); identity **0.706 / 0.662 / 0.686**
 In overlap mode, a turn after a ding can start at `gap_before: -0.22`, riding
 the decaying bell; `gap_before: -0.22` after an Inner line starts the reply in
 the reverb tail, after the dry words have finished.
+
+## Sleep story — "The Night Ferry" (8:02)
+
+A single-narrator story for falling asleep, calibrated against the real
+show's calm quartile (3.09 words/s, 6.46 st f0 span, ~21% internal silence):
+
+```sh
+.venv/bin/python studio/fish/cast_takes.py studio/fish/the-night-ferry.json --work /tmp/night-work
+.venv/bin/python studio/fish/build_show.py studio/fish/the-night-ferry.json \
+  --work /tmp/night-work --out /tmp/night-raw.wav --no-music
+ffmpeg -y -i /tmp/night-raw.wav -af atempo=0.94 -c:a pcm_f32le /tmp/night-voice.wav
+.venv/bin/python studio/fish/add_night_bed.py --voice /tmp/night-voice.wav --out /tmp/night-mix.wav
+```
+
+`add_night_bed.py` loops the hosts' real 45 s room tone from
+`data/atmos/roomtone.wav` (equal-power crossfades, −44 dBFS RMS) and adds a
+slow low-passed night-water swell (−41 dBFS RMS), fades in 3 s / out 6 s with
+a 5 s tail. No processing touches the voice beyond the global 6% tempo easing.
+See `reports/the-night-ferry.md` for the real-corpus study, numbers and the
+honest limits (real speech has fillers/breaths in ~20% of turns; TTS does not).
 
 ## Render
 
