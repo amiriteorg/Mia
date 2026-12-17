@@ -1,0 +1,80 @@
+{
+  "v2": {
+    "f0_span_median": {
+      "Marques": 7.49,
+      "Andrew": 4.56,
+      "David": 6.62,
+      "Inner": 5.58
+    },
+    "f0_span_voices_median": 6.54,
+    "identity": {
+      "Marques": 0.626,
+      "Andrew": 0.648,
+      "David": 0.587
+    },
+    "identity_voices_mean": 0.615,
+    "role_rms_dbfs": {
+      "blurt": -17.7,
+      "inner": -22.9,
+      "warm_answers": -17.2
+    },
+    "duration_s": 174.71,
+    "words": 567,
+    "turns": 58,
+    "gaps_le_0.10": 28,
+    "gaps_total": 57,
+    "overlaps": 4
+  },
+  "v3": {
+    "f0_span_median": {
+      "Marques": 8.76,
+      "Andrew": 6.82,
+      "David": 8.55,
+      "Inner": 5.9
+    },
+    "f0_span_voices_median": 7.92,
+    "identity": {
+      "Marques": 0.591,
+      "Andrew": 0.621,
+      "David": 0.564
+    },
+    "identity_voices_mean": 0.587,
+    "role_rms_dbfs": {
+      "blurt": -17.7,
+      "inner": -22.8,
+      "warm_answers": -17.4
+    },
+    "duration_s": 174.78,
+    "words": 568,
+    "turns": 58,
+    "gaps_le_0.10": 28,
+    "gaps_total": 57,
+    "overlaps": 4
+  },
+  "v4": {
+    "f0_span_median": {
+      "Marques": 10.84,
+      "Andrew": 6.51,
+      "David": 9.22,
+      "Inner": 6.19
+    },
+    "f0_span_voices_median": 8.1,
+    "identity": {
+      "Marques": 0.632,
+      "Andrew": 0.663,
+      "David": 0.586
+    },
+    "identity_voices_mean": 0.62,
+    "role_rms_dbfs": {
+      "blurt": -17.3,
+      "inner": -23.0,
+      "warm_answers": -16.9
+    },
+    "duration_s": 172.15,
+    "words": 568,
+    "turns": 58,
+    "gaps_le_0.10": 26,
+    "gaps_total": 57,
+    "overlaps": 4
+  }
+}

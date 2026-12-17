@@ -1,0 +1,4092 @@
+{
+  "script": "/private/tmp/fish4/deepthink-v4.json",
+  "signature": "4401f87dba6e247d4cb19478eb1f03f585e68f27",
+  "config": {
+    "refs": {
+      "Marques": [
+        "amphion",
+        "refa"
+      ],
+      "Andrew": [
+        "amphion",
+        "refb"
+      ],
+      "David": [
+        "refb",
+        "amphion"
+      ],
+      "Inner": [
+        "amphion"
+      ]
+    },
+    "seeds": {
+      "default": 2,
+      "Inner": 4
+    },
+    "fallback": 2,
+    "min_asr": 0.86,
+    "base_seed": 1000
+  },
+  "turns": [
+    {
+      "turn": 0,
+      "speaker": "Marques",
+      "text": "Okay, so—new experiment. Same brain, same ears, same voice. Two gears.",
+      "tone": "neutral",
+      "selected": {
+        "ref": "refa",
+        "seed": 17,
+        "wav": "cast/selected/00-Marques.wav",
+        "duration_s": 3.67,
+        "f0_span": 12.17,
+        "f0_median": 105.9,
+        "identity": 0.833,
+        "asr": 1.0,
+        "heard": "Okay, so new experiment, same brain, same ears, same voice, two gears.",
+        "score": 0.9666,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 17,
+          "wav": "cast/candidates/00-Marques-amphion-17-3a982c837f.wav",
+          "duration_s": 3.91,
+          "f0_span": 7.38,
+          "f0_median": 97.7,
+          "identity": 0.795,
+          "asr": 1.0,
+          "heard": "Okay, so new experiment, same brain, same ears, same voice, two gears.",
+          "score": 0.77259
+        },
+        {
+          "ref": "amphion",
+          "seed": 2009,
+          "wav": "cast/candidates/00-Marques-amphion-2009-fd6489970e.wav",
+          "duration_s": 4.16,
+          "f0_span": 6.2,
+          "f0_median": 97.5,
+          "identity": 0.76,
+          "asr": 1.0,
+          "heard": "Okay, so new experiment, same brain, same ears, same voice, two gears.",
+          "score": 0.69946
+        },
+        {
+          "ref": "refa",
+          "seed": 17,
+          "wav": "cast/candidates/00-Marques-refa-17-0af84a4f43.wav",
+          "duration_s": 3.67,
+          "f0_span": 12.17,
+          "f0_median": 105.9,
+          "identity": 0.833,
+          "asr": 1.0,
+          "heard": "Okay, so new experiment, same brain, same ears, same voice, two gears.",
+          "score": 0.9666
+        },
+        {
+          "ref": "refa",
+          "seed": 2009,
+          "wav": "cast/candidates/00-Marques-refa-2009-ab3f8fe7e5.wav",
+          "duration_s": 3.76,
+          "f0_span": 6.57,
+          "f0_median": 115.5,
+          "identity": 0.797,
+          "asr": 0.991,
+          "heard": "Okay, so new experiments, same brain, same ears, same voice, two gears.",
+          "score": 0.70598
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "speaker": "David",
+      "text": "Fast and careful.",
+      "tone": "soft",
+      "selected": {
+        "ref": "refb",
+        "seed": 24,
+        "wav": "cast/selected/01-David.wav",
+        "duration_s": 0.93,
+        "f0_span": 11.74,
+        "f0_median": 95.6,
+        "identity": 0.581,
+        "asr": 1.0,
+        "heard": "Fast and careful.",
+        "score": 0.90635,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 24,
+          "wav": "cast/candidates/01-David-refb-24-92b29ac43b.wav",
+          "duration_s": 0.93,
+          "f0_span": 11.74,
+          "f0_median": 95.6,
+          "identity": 0.581,
+          "asr": 1.0,
+          "heard": "Fast and careful.",
+          "score": 0.90635
+        },
+        {
+          "ref": "refb",
+          "seed": 2046,
+          "wav": "cast/candidates/01-David-refb-2046-0efd52344f.wav",
+          "duration_s": 0.95,
+          "f0_span": 7.69,
+          "f0_median": 94.0,
+          "identity": 0.654,
+          "asr": 1.0,
+          "heard": "fast and careful.",
+          "score": 0.79072
+        },
+        {
+          "ref": "amphion",
+          "seed": 24,
+          "wav": "cast/candidates/01-David-amphion-24-c61bf2ad8b.wav",
+          "duration_s": 1.5,
+          "f0_span": 7.07,
+          "f0_median": 87.2,
+          "identity": 0.643,
+          "asr": 1.0,
+          "heard": "fast and careful.",
+          "score": 0.76982
+        },
+        {
+          "ref": "amphion",
+          "seed": 2046,
+          "wav": "cast/candidates/01-David-amphion-2046-fb96c2ff48.wav",
+          "duration_s": 1.45,
+          "f0_span": 6.82,
+          "f0_median": 93.2,
+          "identity": 0.559,
+          "asr": 1.0,
+          "heard": "Fast and careful.",
+          "score": 0.73742
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "speaker": "Marques",
+      "text": "Fast and careful. Fast doesn't think.",
+      "tone": "neutral",
+      "selected": {
+        "ref": "refa",
+        "seed": 31,
+        "wav": "cast/selected/02-Marques.wav",
+        "duration_s": 2.01,
+        "f0_span": 6.89,
+        "f0_median": 93.9,
+        "identity": 0.685,
+        "asr": 1.0,
+        "heard": "fast and careful.  Fast doesn't think",
+        "score": 0.70313,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 31,
+          "wav": "cast/candidates/02-Marques-amphion-31-b063e9240c.wav",
+          "duration_s": 1.75,
+          "f0_span": 5.38,
+          "f0_median": 105.9,
+          "identity": 0.719,
+          "asr": 1.0,
+          "heard": "fast and careful, fast doesn't think.",
+          "score": 0.64531
+        },
+        {
+          "ref": "amphion",
+          "seed": 2083,
+          "wav": "cast/candidates/02-Marques-amphion-2083-c1438a6ef6.wav",
+          "duration_s": 1.86,
+          "f0_span": 5.37,
+          "f0_median": 104.8,
+          "identity": 0.703,
+          "asr": 1.0,
+          "heard": "Fast and careful fast doesn't think.",
+          "score": 0.64155
+        },
+        {
+          "ref": "refa",
+          "seed": 31,
+          "wav": "cast/candidates/02-Marques-refa-31-6f48853567.wav",
+          "duration_s": 2.01,
+          "f0_span": 6.89,
+          "f0_median": 93.9,
+          "identity": 0.685,
+          "asr": 1.0,
+          "heard": "fast and careful.  Fast doesn't think",
+          "score": 0.70313
+        },
+        {
+          "ref": "refa",
+          "seed": 2083,
+          "wav": "cast/candidates/02-Marques-refa-2083-fe9e262302.wav",
+          "duration_s": 1.51,
+          "f0_span": 5.71,
+          "f0_median": 101.0,
+          "identity": 0.72,
+          "asr": 1.0,
+          "heard": "Fast and careful.  Fast doesn't think.",
+          "score": 0.644
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "speaker": "Andrew",
+      "text": "Careful takes a while.",
+      "tone": "deadpan",
+      "selected": {
+        "ref": "amphion",
+        "seed": 38,
+        "wav": "cast/selected/03-Andrew.wav",
+        "duration_s": 1.07,
+        "f0_span": 8.9,
+        "f0_median": 164.4,
+        "identity": 0.642,
+        "asr": 1.0,
+        "heard": "Careful takes a while.",
+        "score": 0.90222,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 38,
+          "wav": "cast/candidates/03-Andrew-amphion-38-c99e51af29.wav",
+          "duration_s": 1.07,
+          "f0_span": 8.9,
+          "f0_median": 164.4,
+          "identity": 0.642,
+          "asr": 1.0,
+          "heard": "Careful takes a while.",
+          "score": 0.90222
+        },
+        {
+          "ref": "amphion",
+          "seed": 2120,
+          "wav": "cast/candidates/03-Andrew-amphion-2120-dbc48706cd.wav",
+          "duration_s": 1.09,
+          "f0_span": 6.35,
+          "f0_median": 125.8,
+          "identity": 0.649,
+          "asr": 1.0,
+          "heard": "Careful takes a while.",
+          "score": 0.8702
+        },
+        {
+          "ref": "refb",
+          "seed": 38,
+          "wav": "cast/candidates/03-Andrew-refb-38-2e9a8f6309.wav",
+          "duration_s": 1.09,
+          "f0_span": 5.79,
+          "f0_median": 108.8,
+          "identity": 0.67,
+          "asr": 1.0,
+          "heard": "Careful takes a while.",
+          "score": 0.84498
+        },
+        {
+          "ref": "refb",
+          "seed": 2120,
+          "wav": "cast/candidates/03-Andrew-refb-2120-9c04f31bf9.wav",
+          "duration_s": 1.0,
+          "f0_span": 5.67,
+          "f0_median": 106.3,
+          "identity": 0.742,
+          "asr": 1.0,
+          "heard": "Careful takes a while.",
+          "score": 0.84879
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "speaker": "David",
+      "text": "He's going to narrate, isn't he.",
+      "tone": "deadpan",
+      "selected": {
+        "ref": "refb",
+        "seed": 45,
+        "wav": "cast/selected/04-David.wav",
+        "duration_s": 1.5,
+        "f0_span": 10.55,
+        "f0_median": 108.7,
+        "identity": 0.721,
+        "asr": 1.0,
+        "heard": "He's going to narrate, isn't he?",
+        "score": 0.93249,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 45,
+          "wav": "cast/candidates/04-David-refb-45-7f2f6608c6.wav",
+          "duration_s": 1.5,
+          "f0_span": 10.55,
+          "f0_median": 108.7,
+          "identity": 0.721,
+          "asr": 1.0,
+          "heard": "He's going to narrate, isn't he?",
+          "score": 0.93249
+        },
+        {
+          "ref": "refb",
+          "seed": 2157,
+          "wav": "cast/candidates/04-David-refb-2157-1f07f53d1d.wav",
+          "duration_s": 1.12,
+          "f0_span": 15.25,
+          "f0_median": 134.2,
+          "identity": 0.649,
+          "asr": 1.0,
+          "heard": "He's gonna narrate, isn't he?",
+          "score": 0.8162
+        },
+        {
+          "ref": "amphion",
+          "seed": 45,
+          "wav": "cast/candidates/04-David-amphion-45-86dc26bbc4.wav",
+          "duration_s": 1.07,
+          "f0_span": 15.24,
+          "f0_median": 107.1,
+          "identity": 0.66,
+          "asr": 1.0,
+          "heard": "He's gonna narrate, isn't he?",
+          "score": 0.83861
+        },
+        {
+          "ref": "amphion",
+          "seed": 2157,
+          "wav": "cast/candidates/04-David-amphion-2157-ce18473f66.wav",
+          "duration_s": 1.18,
+          "f0_span": 5.85,
+          "f0_median": 90.7,
+          "identity": 0.634,
+          "asr": 1.0,
+          "heard": "He's gonna narrate, isn't he?",
+          "score": 0.73641
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "speaker": "Andrew",
+      "text": "Somebody has to read what's in your head.",
+      "tone": "deadpan",
+      "selected": {
+        "ref": "amphion",
+        "seed": 2194,
+        "wav": "cast/selected/05-Andrew.wav",
+        "duration_s": 1.67,
+        "f0_span": 6.1,
+        "f0_median": 114.4,
+        "identity": 0.784,
+        "asr": 1.0,
+        "heard": "Somebody has to read what's in your head.",
+        "score": 0.87514,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 52,
+          "wav": "cast/candidates/05-Andrew-amphion-52-53a80c51b6.wav",
+          "duration_s": 1.67,
+          "f0_span": 5.21,
+          "f0_median": 112.2,
+          "identity": 0.733,
+          "asr": 1.0,
+          "heard": "Somebody has to read what's in your head.",
+          "score": 0.78639
+        },
+        {
+          "ref": "amphion",
+          "seed": 2194,
+          "wav": "cast/candidates/05-Andrew-amphion-2194-5d774c6c44.wav",
+          "duration_s": 1.67,
+          "f0_span": 6.1,
+          "f0_median": 114.4,
+          "identity": 0.784,
+          "asr": 1.0,
+          "heard": "Somebody has to read what's in your head.",
+          "score": 0.87514
+        },
+        {
+          "ref": "refb",
+          "seed": 52,
+          "wav": "cast/candidates/05-Andrew-refb-52-4051fa376e.wav",
+          "duration_s": 1.44,
+          "f0_span": 5.41,
+          "f0_median": 109.4,
+          "identity": 0.764,
+          "asr": 1.0,
+          "heard": "somebody has to read what's in your head.",
+          "score": 0.83024
+        },
+        {
+          "ref": "refb",
+          "seed": 2194,
+          "wav": "cast/candidates/05-Andrew-refb-2194-efe4dc33f4.wav",
+          "duration_s": 1.51,
+          "f0_span": 4.8,
+          "f0_median": 105.3,
+          "identity": 0.801,
+          "asr": 1.0,
+          "heard": "somebody has to read what's in your head.",
+          "score": 0.78381
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "speaker": "David",
+      "text": "It's not a fun place.",
+      "tone": "soft",
+      "selected": {
+        "ref": "refb",
+        "seed": 59,
+        "wav": "cast/selected/06-David.wav",
+        "duration_s": 1.1,
+        "f0_span": 10.53,
+        "f0_median": 188.3,
+        "identity": 0.488,
+        "asr": 1.0,
+        "heard": "It's not a fun place.",
+        "score": 0.8976,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 59,
+          "wav": "cast/candidates/06-David-refb-59-6d1e0cc084.wav",
+          "duration_s": 1.1,
+          "f0_span": 10.53,
+          "f0_median": 188.3,
+          "identity": 0.488,
+          "asr": 1.0,
+          "heard": "It's not a fun place.",
+          "score": 0.8976
+        },
+        {
+          "ref": "refb",
+          "seed": 2231,
+          "wav": "cast/candidates/06-David-refb-2231-bcbbe41e22.wav",
+          "duration_s": 1.33,
+          "f0_span": 12.98,
+          "f0_median": 137.1,
+          "identity": 0.628,
+          "asr": 1.0,
+          "heard": "It's not a fun place.",
+          "score": 0.89179
+        },
+        {
+          "ref": "amphion",
+          "seed": 59,
+          "wav": "cast/candidates/06-David-amphion-59-f2ca7580df.wav",
+          "duration_s": 0.94,
+          "f0_span": 13.67,
+          "f0_median": 135.4,
+          "identity": 0.596,
+          "asr": 1.0,
+          "heard": "It's not a fun place.",
+          "score": 0.89206
+        },
+        {
+          "ref": "amphion",
+          "seed": 2231,
+          "wav": "cast/candidates/06-David-amphion-2231-5acfc3c031.wav",
+          "duration_s": 0.98,
+          "f0_span": 6.83,
+          "f0_median": 101.1,
+          "identity": 0.668,
+          "asr": 1.0,
+          "heard": "It's not a fun place.",
+          "score": 0.75985
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "speaker": "Marques",
+      "text": "Three questions. First answer comes fast. Second one gets to think. Andrew reads the thinking. Let's go.",
+      "tone": "bright",
+      "selected": {
+        "ref": "refa",
+        "seed": 66,
+        "wav": "cast/selected/07-Marques.wav",
+        "duration_s": 4.63,
+        "f0_span": 9.9,
+        "f0_median": 129.1,
+        "identity": 0.793,
+        "asr": 1.0,
+        "heard": "Three questions first answer comes fast, second one gets to think, Andrew reads the thinking, let's go.",
+        "score": 0.887,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 66,
+          "wav": "cast/candidates/07-Marques-amphion-66-786cbba31b.wav",
+          "duration_s": 4.96,
+          "f0_span": 8.72,
+          "f0_median": 100.2,
+          "identity": 0.772,
+          "asr": 0.988,
+          "heard": "If three questions, first answer comes fast, second one gets to think, Andrew reads the thinking, let's go.",
+          "score": 0.79766
+        },
+        {
+          "ref": "amphion",
+          "seed": 2268,
+          "wav": "cast/candidates/07-Marques-amphion-2268-71669be5b8.wav",
+          "duration_s": 4.7,
+          "f0_span": 7.35,
+          "f0_median": 99.5,
+          "identity": 0.786,
+          "asr": 1.0,
+          "heard": "Three questions, first answer comes fast.  Second one gets to think.  Andrew reads the thinking.  Let's go.",
+          "score": 0.7295
+        },
+        {
+          "ref": "refa",
+          "seed": 66,
+          "wav": "cast/candidates/07-Marques-refa-66-4d593ada38.wav",
+          "duration_s": 4.63,
+          "f0_span": 9.9,
+          "f0_median": 129.1,
+          "identity": 0.793,
+          "asr": 1.0,
+          "heard": "Three questions first answer comes fast, second one gets to think, Andrew reads the thinking, let's go.",
+          "score": 0.887
+        },
+        {
+          "ref": "refa",
+          "seed": 2268,
+          "wav": "cast/candidates/07-Marques-refa-2268-23741b1abc.wav",
+          "duration_s": 4.61,
+          "f0_span": 6.0,
+          "f0_median": 105.7,
+          "identity": 0.828,
+          "asr": 1.0,
+          "heard": "Three questions, first answer comes fast, second one gets to think.  Andrew reads the thinking.  Let's go.",
+          "score": 0.68584
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "speaker": "Andrew",
+      "text": "A farmer has seventeen sheep. All but nine run away. How many are left?",
+      "tone": "neutral",
+      "selected": {
+        "ref": "amphion",
+        "seed": 2305,
+        "wav": "cast/selected/08-Andrew.wav",
+        "duration_s": 3.32,
+        "f0_span": 7.23,
+        "f0_median": 119.2,
+        "identity": 0.834,
+        "asr": 1.0,
+        "heard": "A farmer has seventeen sheep, all but nine run away.  How many are left?",
+        "score": 0.89001,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 62,
+          "wav": "cast/candidates/08-Andrew-amphion-62-77b5bf9cb3.wav",
+          "duration_s": 4.31,
+          "f0_span": 6.95,
+          "f0_median": 121.3,
+          "identity": 0.821,
+          "asr": 1.0,
+          "heard": "A farmer has seventeen sheep, all but nine run away.  How many are left?",
+          "score": 0.86715
+        },
+        {
+          "ref": "amphion",
+          "seed": 2305,
+          "wav": "cast/candidates/08-Andrew-amphion-2305-ad9122feb5.wav",
+          "duration_s": 3.32,
+          "f0_span": 7.23,
+          "f0_median": 119.2,
+          "identity": 0.834,
+          "asr": 1.0,
+          "heard": "A farmer has seventeen sheep, all but nine run away.  How many are left?",
+          "score": 0.89001
+        },
+        {
+          "ref": "refb",
+          "seed": 62,
+          "wav": "cast/candidates/08-Andrew-refb-62-fdae671652.wav",
+          "duration_s": 3.79,
+          "f0_span": 6.81,
+          "f0_median": 113.3,
+          "identity": 0.86,
+          "asr": 1.0,
+          "heard": "A farmer has seventeen sheep, all but nine run away.  How many are left?",
+          "score": 0.84482
+        },
+        {
+          "ref": "refb",
+          "seed": 2305,
+          "wav": "cast/candidates/08-Andrew-refb-2305-42db396b47.wav",
+          "duration_s": 4.09,
+          "f0_span": 6.44,
+          "f0_median": 115.0,
+          "identity": 0.85,
+          "asr": 1.0,
+          "heard": "A farmer has seventeen sheep, all but nine run away.  How many are left?",
+          "score": 0.81604
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "speaker": "Marques",
+      "text": "Don't think. Just answer.",
+      "tone": "bright",
+      "selected": {
+        "ref": "amphion",
+        "seed": 80,
+        "wav": "cast/selected/09-Marques.wav",
+        "duration_s": 1.53,
+        "f0_span": 9.37,
+        "f0_median": 103.0,
+        "identity": 0.666,
+        "asr": 1.0,
+        "heard": "Don't think, just answer.",
+        "score": 0.81331,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 80,
+          "wav": "cast/candidates/09-Marques-amphion-80-959c2e017c.wav",
+          "duration_s": 1.53,
+          "f0_span": 9.37,
+          "f0_median": 103.0,
+          "identity": 0.666,
+          "asr": 1.0,
+          "heard": "Don't think, just answer.",
+          "score": 0.81331
+        },
+        {
+          "ref": "amphion",
+          "seed": 2342,
+          "wav": "cast/candidates/09-Marques-amphion-2342-c8516d7745.wav",
+          "duration_s": 1.76,
+          "f0_span": 4.48,
+          "f0_median": 107.9,
+          "identity": 0.734,
+          "asr": 1.0,
+          "heard": "Don't think just answer",
+          "score": 0.56592
+        },
+        {
+          "ref": "refa",
+          "seed": 80,
+          "wav": "cast/candidates/09-Marques-refa-80-c918773f13.wav",
+          "duration_s": 0.96,
+          "f0_span": 4.96,
+          "f0_median": 159.5,
+          "identity": 0.594,
+          "asr": 1.0,
+          "heard": "Don't think just answer.",
+          "score": 0.58353
+        },
+        {
+          "ref": "refa",
+          "seed": 2342,
+          "wav": "cast/candidates/09-Marques-refa-2342-b0f5587eea.wav",
+          "duration_s": 1.23,
+          "f0_span": 6.86,
+          "f0_median": 99.4,
+          "identity": 0.695,
+          "asr": 1.0,
+          "heard": "Don't think, just answer.",
+          "score": 0.70515
+        }
+      ]
+    },
+    {
+      "turn": 10,
+      "speaker": "David",
+      "text": "Eight sheep are left.",
+      "tone": "bright",
+      "selected": {
+        "ref": "refb",
+        "seed": 2379,
+        "wav": "cast/selected/10-David.wav",
+        "duration_s": 0.93,
+        "f0_span": 10.51,
+        "f0_median": 115.4,
+        "identity": 0.494,
+        "asr": 1.0,
+        "heard": "Eight sheep are left.",
+        "score": 0.8535,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 87,
+          "wav": "cast/candidates/10-David-refb-87-1bf6ddd126.wav",
+          "duration_s": 1.08,
+          "f0_span": 8.43,
+          "f0_median": 124.1,
+          "identity": 0.548,
+          "asr": 1.0,
+          "heard": "Eight sheep are left.",
+          "score": 0.75056
+        },
+        {
+          "ref": "refb",
+          "seed": 2379,
+          "wav": "cast/candidates/10-David-refb-2379-6feeb80eb2.wav",
+          "duration_s": 0.93,
+          "f0_span": 10.51,
+          "f0_median": 115.4,
+          "identity": 0.494,
+          "asr": 1.0,
+          "heard": "Eight sheep are left.",
+          "score": 0.8535
+        },
+        {
+          "ref": "amphion",
+          "seed": 87,
+          "wav": "cast/candidates/10-David-amphion-87-46c0db9991.wav",
+          "duration_s": 0.99,
+          "f0_span": 5.34,
+          "f0_median": 95.8,
+          "identity": 0.562,
+          "asr": 1.0,
+          "heard": "Eight sheep are left.",
+          "score": 0.6044
+        },
+        {
+          "ref": "amphion",
+          "seed": 2379,
+          "wav": "cast/candidates/10-David-amphion-2379-2acf243ec9.wav",
+          "duration_s": 0.97,
+          "f0_span": 4.62,
+          "f0_median": 91.9,
+          "identity": 0.546,
+          "asr": 1.0,
+          "heard": "Eight sheep are left.",
+          "score": 0.56183
+        }
+      ]
+    },
+    {
+      "turn": 11,
+      "speaker": "Marques",
+      "text": "Eight? He said eight.",
+      "tone": "bright",
+      "selected": {
+        "ref": "refa",
+        "seed": 2416,
+        "wav": "cast/selected/11-Marques.wav",
+        "duration_s": 0.89,
+        "f0_span": 7.06,
+        "f0_median": 109.2,
+        "identity": 0.307,
+        "asr": 1.0,
+        "heard": "Eight, he said eight.",
+        "score": 0.63822,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 94,
+          "wav": "cast/candidates/11-Marques-amphion-94-fbcdfe4123.wav",
+          "duration_s": 1.1,
+          "f0_span": 3.78,
+          "f0_median": 113.9,
+          "identity": 0.306,
+          "asr": 0.476,
+          "heard": "Eight.",
+          "score": 0.34863
+        },
+        {
+          "ref": "amphion",
+          "seed": 2416,
+          "wav": "cast/candidates/11-Marques-amphion-2416-2eea4b70f6.wav",
+          "duration_s": 0.99,
+          "f0_span": 5.09,
+          "f0_median": 111.2,
+          "identity": 0.343,
+          "asr": 0.476,
+          "heard": "Eight.",
+          "score": 0.42595
+        },
+        {
+          "ref": "refa",
+          "seed": 94,
+          "wav": "cast/candidates/11-Marques-refa-94-e4bac30c86.wav",
+          "duration_s": 0.85,
+          "f0_span": 5.02,
+          "f0_median": 119.4,
+          "identity": 0.442,
+          "asr": 0.476,
+          "heard": "Eight.",
+          "score": 0.46202
+        },
+        {
+          "ref": "refa",
+          "seed": 2416,
+          "wav": "cast/candidates/11-Marques-refa-2416-9bc8aa2d56.wav",
+          "duration_s": 0.89,
+          "f0_span": 7.06,
+          "f0_median": 109.2,
+          "identity": 0.307,
+          "asr": 1.0,
+          "heard": "Eight, he said eight.",
+          "score": 0.63822
+        }
+      ]
+    },
+    {
+      "turn": 12,
+      "speaker": "David",
+      "text": "I stand by it.",
+      "tone": "deadpan",
+      "selected": {
+        "ref": "refb",
+        "seed": 101,
+        "wav": "cast/selected/12-David.wav",
+        "duration_s": 0.78,
+        "f0_span": 8.53,
+        "f0_median": 103.9,
+        "identity": 0.618,
+        "asr": 1.0,
+        "heard": "I stand by it.",
+        "score": 0.95266,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 101,
+          "wav": "cast/candidates/12-David-refb-101-b6e6bbaf04.wav",
+          "duration_s": 0.78,
+          "f0_span": 8.53,
+          "f0_median": 103.9,
+          "identity": 0.618,
+          "asr": 1.0,
+          "heard": "I stand by it.",
+          "score": 0.95266
+        },
+        {
+          "ref": "refb",
+          "seed": 2453,
+          "wav": "cast/candidates/12-David-refb-2453-902f81d1c9.wav",
+          "duration_s": 0.77,
+          "f0_span": 7.98,
+          "f0_median": 90.2,
+          "identity": 0.601,
+          "asr": 1.0,
+          "heard": "I stand by it.",
+          "score": 0.90398
+        },
+        {
+          "ref": "amphion",
+          "seed": 101,
+          "wav": "cast/candidates/12-David-amphion-101-528da4252c.wav",
+          "duration_s": 0.88,
+          "f0_span": 4.64,
+          "f0_median": 93.7,
+          "identity": 0.568,
+          "asr": 1.0,
+          "heard": "I stand by it.",
+          "score": 0.63849
+        },
+        {
+          "ref": "amphion",
+          "seed": 2453,
+          "wav": "cast/candidates/12-David-amphion-2453-15c65e8529.wav",
+          "duration_s": 0.79,
+          "f0_span": 14.46,
+          "f0_median": 132.9,
+          "identity": 0.482,
+          "asr": 1.0,
+          "heard": "I stand by it.",
+          "score": 0.87428
+        }
+      ]
+    },
+    {
+      "turn": 13,
+      "speaker": "Andrew",
+      "text": "No, you won't.",
+      "tone": "deadpan",
+      "selected": {
+        "ref": "refb",
+        "seed": 2490,
+        "wav": "cast/selected/13-Andrew.wav",
+        "duration_s": 0.56,
+        "f0_span": 6.31,
+        "f0_median": 117.7,
+        "identity": 0.594,
+        "asr": 1.0,
+        "heard": "No you won't.",
+        "score": 0.9013,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 79,
+          "wav": "cast/candidates/13-Andrew-amphion-79-e11c0adbb9.wav",
+          "duration_s": 0.73,
+          "f0_span": 3.4,
+          "f0_median": 130.7,
+          "identity": 0.515,
+          "asr": 1.0,
+          "heard": "No you won't",
+          "score": 0.5984
+        },
+        {
+          "ref": "amphion",
+          "seed": 2490,
+          "wav": "cast/candidates/13-Andrew-amphion-2490-684441f0ff.wav",
+          "duration_s": 0.61,
+          "f0_span": 3.32,
+          "f0_median": 127.0,
+          "identity": 0.463,
+          "asr": 1.0,
+          "heard": "No you won't.",
+          "score": 0.58703
+        },
+        {
+          "ref": "refb",
+          "seed": 79,
+          "wav": "cast/candidates/13-Andrew-refb-79-48c21c60af.wav",
+          "duration_s": 0.57,
+          "f0_span": 5.15,
+          "f0_median": 111.8,
+          "identity": 0.46,
+          "asr": 1.0,
+          "heard": "No you won't.",
+          "score": 0.76746
+        },
+        {
+          "ref": "refb",
+          "seed": 2490,
+          "wav": "cast/candidates/13-Andrew-refb-2490-5dab619e19.wav",
+          "duration_s": 0.56,
+          "f0_span": 6.31,
+          "f0_median": 117.7,
+          "identity": 0.594,
+          "asr": 1.0,
+          "heard": "No you won't.",
+          "score": 0.9013
+        }
+      ]
+    },
+    {
+      "turn": 14,
+      "speaker": "Marques",
+      "text": "Okay. Take a second.",
+      "tone": "neutral",
+      "selected": {
+        "ref": "refa",
+        "seed": 2527,
+        "wav": "cast/selected/14-Marques.wav",
+        "duration_s": 0.77,
+        "f0_span": 11.24,
+        "f0_median": 125.7,
+        "identity": 0.642,
+        "asr": 1.0,
+        "heard": "Okay, take a second.",
+        "score": 0.9821,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 115,
+          "wav": "cast/candidates/14-Marques-amphion-115-c986c686f4.wav",
+          "duration_s": 1.26,
+          "f0_span": 7.55,
+          "f0_median": 104.4,
+          "identity": 0.723,
+          "asr": 1.0,
+          "heard": "Okay, take a second.",
+          "score": 0.76772
+        },
+        {
+          "ref": "amphion",
+          "seed": 2527,
+          "wav": "cast/candidates/14-Marques-amphion-2527-ccbb9015d5.wav",
+          "duration_s": 0.91,
+          "f0_span": 8.08,
+          "f0_median": 107.8,
+          "identity": 0.67,
+          "asr": 1.0,
+          "heard": "Okay, take a second.",
+          "score": 0.78682
+        },
+        {
+          "ref": "refa",
+          "seed": 115,
+          "wav": "cast/candidates/14-Marques-refa-115-81c4173e6e.wav",
+          "duration_s": 1.11,
+          "f0_span": 12.74,
+          "f0_median": 140.8,
+          "identity": 0.611,
+          "asr": 1.0,
+          "heard": "Okay, take a second.",
+          "score": 0.91814
+        },
+        {
+          "ref": "refa",
+          "seed": 2527,
+          "wav": "cast/candidates/14-Marques-refa-2527-4ad0af1964.wav",
+          "duration_s": 0.77,
+          "f0_span": 11.24,
+          "f0_median": 125.7,
+          "identity": 0.642,
+          "asr": 1.0,
+          "heard": "Okay, take a second.",
+          "score": 0.9821
+        }
+      ]
+    },
+    {
+      "turn": 15,
+      "speaker": "David",
+      "text": "Okay. Okay. Thinking.",
+      "tone": "soft",
+      "selected": {
+        "ref": "amphion",
+        "seed": 2564,
+        "wav": "cast/selected/15-David.wav",
+        "duration_s": 1.78,
+        "f0_span": 7.13,
+        "f0_median": 114.7,
+        "identity": 0.604,
+        "asr": 1.0,
+        "heard": "Okay, okay.  Thinking",
+        "score": 0.76577,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 122,
+          "wav": "cast/candidates/15-David-refb-122-92eb51942a.wav",
+          "duration_s": 1.35,
+          "f0_span": 6.59,
+          "f0_median": 96.8,
+          "identity": 0.618,
+          "asr": 1.0,
+          "heard": "Okay, okay.  Thinking",
+          "score": 0.71487
+        },
+        {
+          "ref": "refb",
+          "seed": 2564,
+          "wav": "cast/candidates/15-David-refb-2564-0796bd8199.wav",
+          "duration_s": 1.43,
+          "f0_span": 9.04,
+          "f0_median": 159.7,
+          "identity": 0.449,
+          "asr": 0.8,
+          "heard": "Okay, okay.",
+          "score": 0.79797
+        },
+        {
+          "ref": "amphion",
+          "seed": 122,
+          "wav": "cast/candidates/15-David-amphion-122-7aa8c20d89.wav",
+          "duration_s": 1.75,
+          "f0_span": 6.99,
+          "f0_median": 86.9,
+          "identity": 0.643,
+          "asr": 1.0,
+          "heard": "Okay, okay thinking",
+          "score": 0.76483
+        },
+        {
+          "ref": "amphion",
+          "seed": 2564,
+          "wav": "cast/candidates/15-David-amphion-2564-7a1b46ad2e.wav",
+          "duration_s": 1.78,
+          "f0_span": 7.13,
+          "f0_median": 114.7,
+          "identity": 0.604,
+          "asr": 1.0,
+          "heard": "Okay, okay.  Thinking",
+          "score": 0.76577
+        }
+      ]
+    },
+    {
+      "turn": 16,
+      "speaker": "Inner",
+      "text": "All but nine run away means... nine remain? Let's parse. 'All but nine run away' — all except nine run away. So nine are left. Answer: nine sheep.",
+      "tone": "neutral",
+      "selected": {
+        "ref": "amphion",
+        "seed": 4619,
+        "wav": "cast/selected/16-Inner.wav",
+        "duration_s": 8.07,
+        "f0_span": 7.48,
+        "f0_median": 115.5,
+        "identity": 0.0,
+        "asr": 0.991,
+        "heard": "All but nine runaway means nine remain.  Let's parse all but nine runaway all except nine runaway.  So nine are left answer.  Nine sheep.",
+        "score": 1.01838,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 129,
+          "wav": "cast/candidates/16-Inner-amphion-129-7c33b109c3.wav",
+          "duration_s": 8.3,
+          "f0_span": 6.89,
+          "f0_median": 117.7,
+          "identity": 0.0,
+          "asr": 0.982,
+          "heard": "All but nine run away means nine remain.  Let's parse all but nine run away.  All except nine run away, so nine are left answered, nine sheep.",
+          "score": 1.01557
+        },
+        {
+          "ref": "amphion",
+          "seed": 2601,
+          "wav": "cast/candidates/16-Inner-amphion-2601-f139a5d10b.wav",
+          "duration_s": 8.73,
+          "f0_span": 6.48,
+          "f0_median": 122.0,
+          "identity": 0.0,
+          "asr": 0.991,
+          "heard": "All but nine run away means nine remain.  Let's parse.  All but nine run away.  All except nine run away.  So nine are left.  Answer nine sheep.",
+          "score": 0.96847
+        },
+        {
+          "ref": "amphion",
+          "seed": 3610,
+          "wav": "cast/candidates/16-Inner-amphion-3610-26c4b09860.wav",
+          "duration_s": 8.19,
+          "f0_span": 5.17,
+          "f0_median": 114.8,
+          "identity": 0.0,
+          "asr": 0.991,
+          "heard": "All but nine run away means nine remain.  Let's parse all but nine run away.  All except nine run away.  So nine are left.  Answer nine sheep.",
+          "score": 0.81279
+        },
+        {
+          "ref": "amphion",
+          "seed": 4619,
+          "wav": "cast/candidates/16-Inner-amphion-4619-22cc123966.wav",
+          "duration_s": 8.07,
+          "f0_span": 7.48,
+          "f0_median": 115.5,
+          "identity": 0.0,
+          "asr": 0.991,
+          "heard": "All but nine runaway means nine remain.  Let's parse all but nine runaway all except nine runaway.  So nine are left answer.  Nine sheep.",
+          "score": 1.01838
+        }
+      ]
+    },
+    {
+      "turn": 17,
+      "speaker": "David",
+      "text": "Nine sheep are left.",
+      "tone": "warm",
+      "selected": {
+        "ref": "amphion",
+        "seed": 136,
+        "wav": "cast/selected/17-David.wav",
+        "duration_s": 1.22,
+        "f0_span": 9.35,
+        "f0_median": 110.8,
+        "identity": 0.675,
+        "asr": 1.0,
+        "heard": "Nine sheep are left.",
+        "score": 0.85183,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 136,
+          "wav": "cast/candidates/17-David-refb-136-dfb3eeeb68.wav",
+          "duration_s": 1.25,
+          "f0_span": 6.14,
+          "f0_median": 110.0,
+          "identity": 0.689,
+          "asr": 1.0,
+          "heard": "Nine sheep are left.",
+          "score": 0.69033
+        },
+        {
+          "ref": "refb",
+          "seed": 2638,
+          "wav": "cast/candidates/17-David-refb-2638-c3e28e9fff.wav",
+          "duration_s": 1.23,
+          "f0_span": 5.61,
+          "f0_median": 105.5,
+          "identity": 0.634,
+          "asr": 1.0,
+          "heard": "Nine sheep are left.",
+          "score": 0.6489
+        },
+        {
+          "ref": "amphion",
+          "seed": 136,
+          "wav": "cast/candidates/17-David-amphion-136-9f2181f062.wav",
+          "duration_s": 1.22,
+          "f0_span": 9.35,
+          "f0_median": 110.8,
+          "identity": 0.675,
+          "asr": 1.0,
+          "heard": "Nine sheep are left.",
+          "score": 0.85183
+        },
+        {
+          "ref": "amphion",
+          "seed": 2638,
+          "wav": "cast/candidates/17-David-amphion-2638-544c8bd87a.wav",
+          "duration_s": 1.27,
+          "f0_span": 3.23,
+          "f0_median": 104.5,
+          "identity": 0.603,
+          "asr": 1.0,
+          "heard": "Nine sheep are left.",
+          "score": 0.48605
+        }
+      ]
+    },
+    {
+      "turn": 18,
+      "speaker": "Andrew",
+      "text": "There it is.",
+      "tone": "neutral",
+      "selected": {
+        "ref": "refb",
+        "seed": 143,
+        "wav": "cast/selected/18-Andrew.wav",
+        "duration_s": 0.55,
+        "f0_span": 5.11,
+        "f0_median": 98.8,
+        "identity": 0.65,
+        "asr": 1.0,
+        "heard": "There it is.",
+        "score": 0.69176,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 143,
+          "wav": "cast/candidates/18-Andrew-amphion-143-15627b1cc0.wav",
+          "duration_s": 0.67,
+          "f0_span": 5.31,
+          "f0_median": 117.9,
+          "identity": 0.632,
+          "asr": 1.0,
+          "heard": "There it is.",
+          "score": 0.68883
+        },
+        {
+          "ref": "amphion",
+          "seed": 2675,
+          "wav": "cast/candidates/18-Andrew-amphion-2675-d68ce5871d.wav",
+          "duration_s": 0.66,
+          "f0_span": 4.84,
+          "f0_median": 143.9,
+          "identity": 0.559,
+          "asr": 1.0,
+          "heard": "There it is.",
+          "score": 0.64294
+        },
+        {
+          "ref": "refb",
+          "seed": 143,
+          "wav": "cast/candidates/18-Andrew-refb-143-9fa7b3d8b8.wav",
+          "duration_s": 0.55,
+          "f0_span": 5.11,
+          "f0_median": 98.8,
+          "identity": 0.65,
+          "asr": 1.0,
+          "heard": "There it is.",
+          "score": 0.69176
+        },
+        {
+          "ref": "refb",
+          "seed": 2675,
+          "wav": "cast/candidates/18-Andrew-refb-2675-314d346464.wav",
+          "duration_s": 0.57,
+          "f0_span": 3.53,
+          "f0_median": 101.0,
+          "identity": 0.638,
+          "asr": 1.0,
+          "heard": "There it is.",
+          "score": 0.54916
+        }
+      ]
+    },
+    {
+      "turn": 19,
+      "speaker": "Marques",
+      "text": "Took the scenic route.",
+      "tone": "deadpan",
+      "selected": {
+        "ref": "refa",
+        "seed": 2712,
+        "wav": "cast/selected/19-Marques.wav",
+        "duration_s": 0.94,
+        "f0_span": 9.84,
+        "f0_median": 120.9,
+        "identity": 0.698,
+        "asr": 1.0,
+        "heard": "Took the scenic route,",
+        "score": 0.9596,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 707,
+          "wav": "cast/candidates/19-Marques-amphion-707-16fcb6b195.wav",
+          "duration_s": 0.87,
+          "f0_span": 5.62,
+          "f0_median": 104.5,
+          "identity": 0.655,
+          "asr": 1.0,
+          "heard": "Took the scenic route.",
+          "score": 0.6951
+        },
+        {
+          "ref": "amphion",
+          "seed": 2712,
+          "wav": "cast/candidates/19-Marques-amphion-2712-49fabfb29a.wav",
+          "duration_s": 1.15,
+          "f0_span": 5.31,
+          "f0_median": 106.7,
+          "identity": 0.729,
+          "asr": 1.0,
+          "heard": "Took the scenic route.",
+          "score": 0.68871
+        },
+        {
+          "ref": "refa",
+          "seed": 707,
+          "wav": "cast/candidates/19-Marques-refa-707-387ed129cb.wav",
+          "duration_s": 0.8,
+          "f0_span": 8.83,
+          "f0_median": 114.7,
+          "identity": 0.739,
+          "asr": 1.0,
+          "heard": "Took the scenic route.",
+          "score": 0.95128
+        },
+        {
+          "ref": "refa",
+          "seed": 2712,
+          "wav": "cast/candidates/19-Marques-refa-2712-8237a7a715.wav",
+          "duration_s": 0.94,
+          "f0_span": 9.84,
+          "f0_median": 120.9,
+          "identity": 0.698,
+          "asr": 1.0,
+          "heard": "Took the scenic route,",
+          "score": 0.9596
+        }
+      ]
+    },
+    {
+      "turn": 20,
+      "speaker": "David",
+      "text": "I got there.",
+      "tone": "soft",
+      "selected": {
+        "ref": "refb",
+        "seed": 157,
+        "wav": "cast/selected/20-David.wav",
+        "duration_s": 0.57,
+        "f0_span": 9.79,
+        "f0_median": 91.2,
+        "identity": 0.53,
+        "asr": 1.0,
+        "heard": "I got there.",
+        "score": 0.96529,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 157,
+          "wav": "cast/candidates/20-David-refb-157-5dc8f417f2.wav",
+          "duration_s": 0.57,
+          "f0_span": 9.79,
+          "f0_median": 91.2,
+          "identity": 0.53,
+          "asr": 1.0,
+          "heard": "I got there.",
+          "score": 0.96529
+        },
+        {
+          "ref": "refb",
+          "seed": 2749,
+          "wav": "cast/candidates/20-David-refb-2749-8139697dff.wav",
+          "duration_s": 0.71,
+          "f0_span": 5.4,
+          "f0_median": 91.6,
+          "identity": 0.586,
+          "asr": 1.0,
+          "heard": "I got there.",
+          "score": 0.62784
+        },
+        {
+          "ref": "amphion",
+          "seed": 157,
+          "wav": "cast/candidates/20-David-amphion-157-c35427ab68.wav",
+          "duration_s": 0.71,
+          "f0_span": 3.55,
+          "f0_median": 121.3,
+          "identity": 0.428,
+          "asr": 1.0,
+          "heard": "I got there.",
+          "score": 0.49655
+        },
+        {
+          "ref": "amphion",
+          "seed": 2749,
+          "wav": "cast/candidates/20-David-amphion-2749-849ae9aa4e.wav",
+          "duration_s": 0.61,
+          "f0_span": 2.55,
+          "f0_median": 100.3,
+          "identity": 0.606,
+          "asr": 1.0,
+          "heard": "I got there.",
+          "score": 0.42794
+        }
+      ]
+    },
+    {
+      "turn": 21,
+      "speaker": "Andrew",
+      "text": "We heard.",
+      "tone": "deadpan",
+      "selected": {
+        "ref": "refb",
+        "seed": 164,
+        "wav": "cast/selected/21-Andrew.wav",
+        "duration_s": 0.44,
+        "f0_span": 5.74,
+        "f0_median": 109.1,
+        "identity": 0.444,
+        "asr": 1.0,
+        "heard": "We heard",
+        "score": 0.85132,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 164,
+          "wav": "cast/candidates/21-Andrew-amphion-164-8e55084431.wav",
+          "duration_s": 0.63,
+          "f0_span": 5.47,
+          "f0_median": 125.1,
+          "identity": 0.525,
+          "asr": 1.0,
+          "heard": "We heard",
+          "score": 0.80578
+        },
+        {
+          "ref": "amphion",
+          "seed": 2786,
+          "wav": "cast/candidates/21-Andrew-amphion-2786-4722b75788.wav",
+          "duration_s": 0.6,
+          "f0_span": 5.17,
+          "f0_median": 135.3,
+          "identity": 0.46,
+          "asr": 1.0,
+          "heard": "We heard",
+          "score": 0.76965
+        },
+        {
+          "ref": "refb",
+          "seed": 164,
+          "wav": "cast/candidates/21-Andrew-refb-164-852f317f57.wav",
+          "duration_s": 0.44,
+          "f0_span": 5.74,
+          "f0_median": 109.1,
+          "identity": 0.444,
+          "asr": 1.0,
+          "heard": "We heard",
+          "score": 0.85132
+        },
+        {
+          "ref": "refb",
+          "seed": 2786,
+          "wav": "cast/candidates/21-Andrew-refb-2786-27faa87ca5.wav",
+          "duration_s": 0.54,
+          "f0_span": 4.12,
+          "f0_median": 134.6,
+          "identity": 0.419,
+          "asr": 1.0,
+          "heard": "We heard",
+          "score": 0.67251
+        }
+      ]
+    },
+    {
+      "turn": 22,
+      "speaker": "Andrew",
+      "text": "Okay. A snail climbs three meters up a wall every day, and slips back two meters every night. Ten-meter wall. How many days?",
+      "tone": "neutral",
+      "selected": {
+        "ref": "refb",
+        "seed": 2823,
+        "wav": "cast/selected/22-Andrew.wav",
+        "duration_s": 5.69,
+        "f0_span": 6.72,
+        "f0_median": 113.3,
+        "identity": 0.864,
+        "asr": 1.0,
+        "heard": "Okay, a snail climbs three meters up a wall every day and slips back two meters every night, ten meter wall.  How many days?",
+        "score": 0.8391,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 513,
+          "wav": "cast/candidates/22-Andrew-amphion-513-221ff40f9f.wav",
+          "duration_s": 7.54,
+          "f0_span": 6.07,
+          "f0_median": 118.3,
+          "identity": 0.848,
+          "asr": 1.0,
+          "heard": "Okay, a snail climbs three meters up a wall every day and slips back two meters every night, ten meter wall, how many days",
+          "score": 0.80886
+        },
+        {
+          "ref": "amphion",
+          "seed": 2823,
+          "wav": "cast/candidates/22-Andrew-amphion-2823-c44dce3376.wav",
+          "duration_s": 7.85,
+          "f0_span": 6.38,
+          "f0_median": 125.5,
+          "identity": 0.84,
+          "asr": 1.0,
+          "heard": "Okay, a snail climbs three meters up a wall every day and slips back two meters every night, ten meter wall.  How many days?",
+          "score": 0.8297
+        },
+        {
+          "ref": "refb",
+          "seed": 513,
+          "wav": "cast/candidates/22-Andrew-refb-513-424b1acef0.wav",
+          "duration_s": 6.54,
+          "f0_span": 6.53,
+          "f0_median": 115.3,
+          "identity": 0.893,
+          "asr": 1.0,
+          "heard": "Okay.  A snail climbs three meters up a wall every day and slips back two meters every night, ten meter wall.  How many days",
+          "score": 0.83115
+        },
+        {
+          "ref": "refb",
+          "seed": 2823,
+          "wav": "cast/candidates/22-Andrew-refb-2823-b821ad9ea4.wav",
+          "duration_s": 5.69,
+          "f0_span": 6.72,
+          "f0_median": 113.3,
+          "identity": 0.864,
+          "asr": 1.0,
+          "heard": "Okay, a snail climbs three meters up a wall every day and slips back two meters every night, ten meter wall.  How many days?",
+          "score": 0.8391
+        }
+      ]
+    },
+    {
+      "turn": 23,
+      "speaker": "Marques",
+      "text": "No thinking.",
+      "tone": "bright",
+      "selected": {
+        "ref": "refa",
+        "seed": 2860,
+        "wav": "cast/selected/23-Marques.wav",
+        "duration_s": 0.52,
+        "f0_span": 11.32,
+        "f0_median": 120.1,
+        "identity": 0.556,
+        "asr": 1.0,
+        "heard": "No thinking.",
+        "score": 0.97817,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 178,
+          "wav": "cast/candidates/23-Marques-amphion-178-9bacbf3c21.wav",
+          "duration_s": 0.74,
+          "f0_span": 3.47,
+          "f0_median": 107.9,
+          "identity": 0.504,
+          "asr": 1.0,
+          "heard": "No thinking.",
+          "score": 0.43522
+        },
+        {
+          "ref": "amphion",
+          "seed": 2860,
+          "wav": "cast/candidates/23-Marques-amphion-2860-c033467d14.wav",
+          "duration_s": 0.88,
+          "f0_span": 6.49,
+          "f0_median": 106.6,
+          "identity": 0.446,
+          "asr": 1.0,
+          "heard": "No thinking.",
+          "score": 0.6156
+        },
+        {
+          "ref": "refa",
+          "seed": 178,
+          "wav": "cast/candidates/23-Marques-refa-178-a7000d720a.wav",
+          "duration_s": 0.72,
+          "f0_span": 4.88,
+          "f0_median": 119.0,
+          "identity": 0.595,
+          "asr": 1.0,
+          "heard": "No thinking.",
+          "score": 0.55323
+        },
+        {
+          "ref": "refa",
+          "seed": 2860,
+          "wav": "cast/candidates/23-Marques-refa-2860-50ecf851e3.wav",
+          "duration_s": 0.52,
+          "f0_span": 11.32,
+          "f0_median": 120.1,
+          "identity": 0.556,
+          "asr": 1.0,
+          "heard": "No thinking.",
+          "score": 0.97817
+        }
+      ]
+    },
+    {
+      "turn": 24,
+      "speaker": "David",
+      "text": "It takes six days to reach the top. Each day, the snail gains a net one meter. Three meters climbed, minus two meters slipped back. But on the final day, it reaches eight meters, and climbs the last two meters without slipping back, completing the ten-meter wall in six days.",
+      "tone": "bright",
+      "selected": {
+        "ref": "refb",
+        "seed": 185,
+        "wav": "cast/selected/24-David.wav",
+        "duration_s": 11.49,
+        "f0_span": 12.52,
+        "f0_median": 87.6,
+        "identity": 0.843,
+        "asr": 0.99,
+        "heard": "It takes six days to reach the top.  Each day the snail gains a net one meter, three meters climbed, minus two meters slipped back, but on the final day it reaches eight metres and climbs the last two meters without slipping back, completing the ten meter wall in six days.",
+        "score": 0.9668,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 185,
+          "wav": "cast/candidates/24-David-refb-185-8b96c38276.wav",
+          "duration_s": 11.49,
+          "f0_span": 12.52,
+          "f0_median": 87.6,
+          "identity": 0.843,
+          "asr": 0.99,
+          "heard": "It takes six days to reach the top.  Each day the snail gains a net one meter, three meters climbed, minus two meters slipped back, but on the final day it reaches eight metres and climbs the last two meters without slipping back, completing the ten meter wall in six days.",
+          "score": 0.9668
+        },
+        {
+          "ref": "refb",
+          "seed": 2897,
+          "wav": "cast/candidates/24-David-refb-2897-d58fa79f44.wav",
+          "duration_s": 11.88,
+          "f0_span": 10.63,
+          "f0_median": 89.9,
+          "identity": 0.87,
+          "asr": 1.0,
+          "heard": "It takes six days to reach the top.  Each day the snail gains a net one meter, three meters climbed, minus two meters slipped back, but on the final day it reaches eight meters and climbs the last two meters without slipping back, completing the ten meter wall in six days.",
+          "score": 0.93526
+        },
+        {
+          "ref": "amphion",
+          "seed": 185,
+          "wav": "cast/candidates/24-David-amphion-185-f8115a8d6c.wav",
+          "duration_s": 12.54,
+          "f0_span": 8.29,
+          "f0_median": 90.3,
+          "identity": 0.799,
+          "asr": 0.99,
+          "heard": "It takes six days to reach the top.  Each day the snail gains a net one meter, three meters climbed, minus two meters slipped back, but on the final day it reaches eight metres and climbs the last two meters without slipping back, completing the ten meter wall in six days.",
+          "score": 0.81131
+        },
+        {
+          "ref": "amphion",
+          "seed": 2897,
+          "wav": "cast/candidates/24-David-amphion-2897-8e1106e5a1.wav",
+          "duration_s": 12.11,
+          "f0_span": 7.9,
+          "f0_median": 87.4,
+          "identity": 0.816,
+          "asr": 1.0,
+          "heard": "It takes six days to reach the top.  Each day the snail gains a net one meter, three meters climbed, minus two meters slipped back, but on the final day it reaches eight meters and climbs the last two meters without slipping back, completing the ten meter wall in six days.",
+          "score": 0.79518
+        }
+      ]
+    },
+    {
+      "turn": 25,
+      "speaker": "Marques",
+      "text": "Six? No. Six days.",
+      "tone": "bright",
+      "selected": {
+        "ref": "refa",
+        "seed": 2934,
+        "wav": "cast/selected/25-Marques.wav",
+        "duration_s": 1.84,
+        "f0_span": 13.6,
+        "f0_median": 107.7,
+        "identity": 0.67,
+        "asr": 1.0,
+        "heard": "Six?  No, six days.",
+        "score": 0.94625,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 192,
+          "wav": "cast/candidates/25-Marques-amphion-192-67b4b3f16a.wav",
+          "duration_s": 1.49,
+          "f0_span": 5.67,
+          "f0_median": 114.8,
+          "identity": 0.642,
+          "asr": 0.923,
+          "heard": "If six no, six days",
+          "score": 0.59717
+        },
+        {
+          "ref": "amphion",
+          "seed": 2934,
+          "wav": "cast/candidates/25-Marques-amphion-2934-3ac65d1623.wav",
+          "duration_s": 1.42,
+          "f0_span": 4.43,
+          "f0_median": 108.9,
+          "identity": 0.656,
+          "asr": 0.923,
+          "heard": "If six no six days",
+          "score": 0.53379
+        },
+        {
+          "ref": "refa",
+          "seed": 192,
+          "wav": "cast/candidates/25-Marques-refa-192-5ab12d5b36.wav",
+          "duration_s": 1.55,
+          "f0_span": 6.41,
+          "f0_median": 118.4,
+          "identity": 0.675,
+          "asr": 1.0,
+          "heard": "Six?  No.  Six days?",
+          "score": 0.67713
+        },
+        {
+          "ref": "refa",
+          "seed": 2934,
+          "wav": "cast/candidates/25-Marques-refa-2934-7bbe92cc6c.wav",
+          "duration_s": 1.84,
+          "f0_span": 13.6,
+          "f0_median": 107.7,
+          "identity": 0.67,
+          "asr": 1.0,
+          "heard": "Six?  No, six days.",
+          "score": 0.94625
+        }
+      ]
+    },
+    {
+      "turn": 26,
+      "speaker": "David",
+      "text": "It was a very clean proof.",
+      "tone": "deadpan",
+      "selected": {
+        "ref": "refb",
+        "seed": 199,
+        "wav": "cast/selected/26-David.wav",
+        "duration_s": 1.35,
+        "f0_span": 8.96,
+        "f0_median": 131.7,
+        "identity": 0.581,
+        "asr": 1.0,
+        "heard": "It was a very clean proof.",
+        "score": 0.9162,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 199,
+          "wav": "cast/candidates/26-David-refb-199-b934e4563e.wav",
+          "duration_s": 1.35,
+          "f0_span": 8.96,
+          "f0_median": 131.7,
+          "identity": 0.581,
+          "asr": 1.0,
+          "heard": "It was a very clean proof.",
+          "score": 0.9162
+        },
+        {
+          "ref": "refb",
+          "seed": 2971,
+          "wav": "cast/candidates/26-David-refb-2971-306ae93072.wav",
+          "duration_s": 1.43,
+          "f0_span": 9.14,
+          "f0_median": 135.5,
+          "identity": 0.562,
+          "asr": 1.0,
+          "heard": "It was a very clean proof.",
+          "score": 0.9124
+        },
+        {
+          "ref": "amphion",
+          "seed": 199,
+          "wav": "cast/candidates/26-David-amphion-199-b8619475fd.wav",
+          "duration_s": 1.27,
+          "f0_span": 4.27,
+          "f0_median": 98.5,
+          "identity": 0.672,
+          "asr": 1.0,
+          "heard": "It was a very clean proof.",
+          "score": 0.63338
+        },
+        {
+          "ref": "amphion",
+          "seed": 2971,
+          "wav": "cast/candidates/26-David-amphion-2971-9bdac968d9.wav",
+          "duration_s": 1.13,
+          "f0_span": 4.97,
+          "f0_median": 101.7,
+          "identity": 0.648,
+          "asr": 1.0,
+          "heard": "It was a very clean proof.",
+          "score": 0.67759
+        }
+      ]
+    },
+    {
+      "turn": 27,
+      "speaker": "Andrew",
+      "text": "It was a very confident proof.",
+      "tone": "deadpan",
+      "selected": {
+        "ref": "amphion",
+        "seed": 3008,
+        "wav": "cast/selected/27-Andrew.wav",
+        "duration_s": 1.32,
+        "f0_span": 10.58,
+        "f0_median": 126.3,
+        "identity": 0.727,
+        "asr": 1.0,
+        "heard": "It was a very confident proof.",
+        "score": 0.87331,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 206,
+          "wav": "cast/candidates/27-Andrew-amphion-206-90a2e0ed8c.wav",
+          "duration_s": 1.56,
+          "f0_span": 12.13,
+          "f0_median": 152.4,
+          "identity": 0.69,
+          "asr": 1.0,
+          "heard": "It was a very confident proof.",
+          "score": 0.82356
+        },
+        {
+          "ref": "amphion",
+          "seed": 3008,
+          "wav": "cast/candidates/27-Andrew-amphion-3008-7b48083eea.wav",
+          "duration_s": 1.32,
+          "f0_span": 10.58,
+          "f0_median": 126.3,
+          "identity": 0.727,
+          "asr": 1.0,
+          "heard": "It was a very confident proof.",
+          "score": 0.87331
+        },
+        {
+          "ref": "refb",
+          "seed": 206,
+          "wav": "cast/candidates/27-Andrew-refb-206-54101e9c66.wav",
+          "duration_s": 1.51,
+          "f0_span": 4.31,
+          "f0_median": 111.1,
+          "identity": 0.694,
+          "asr": 1.0,
+          "heard": "It was a very confident proof.",
+          "score": 0.71917
+        },
+        {
+          "ref": "refb",
+          "seed": 3008,
+          "wav": "cast/candidates/27-Andrew-refb-3008-1be7fb6130.wav",
+          "duration_s": 1.27,
+          "f0_span": 5.01,
+          "f0_median": 125.7,
+          "identity": 0.648,
+          "asr": 1.0,
+          "heard": "It was a very confident proof.",
+          "score": 0.77174
+        }
+      ]
+    },
+    {
+      "turn": 28,
+      "speaker": "Marques",
+      "text": "All right. Think about this one.",
+      "tone": "neutral",
+      "selected": {
+        "ref": "refa",
+        "seed": 213,
+        "wav": "cast/selected/28-Marques.wav",
+        "duration_s": 0.88,
+        "f0_span": 16.42,
+        "f0_median": 122.4,
+        "identity": 0.686,
+        "asr": 1.0,
+        "heard": "Alright, think about this one.",
+        "score": 0.86929,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 213,
+          "wav": "cast/candidates/28-Marques-amphion-213-57d422bcb6.wav",
+          "duration_s": 1.05,
+          "f0_span": 8.77,
+          "f0_median": 110.5,
+          "identity": 0.698,
+          "asr": 1.0,
+          "heard": "Alright, think about this one.",
+          "score": 0.83109
+        },
+        {
+          "ref": "amphion",
+          "seed": 3045,
+          "wav": "cast/candidates/28-Marques-amphion-3045-ce142720ed.wav",
+          "duration_s": 0.93,
+          "f0_span": 6.28,
+          "f0_median": 98.3,
+          "identity": 0.75,
+          "asr": 1.0,
+          "heard": "Alright, think about this one.",
+          "score": 0.70195
+        },
+        {
+          "ref": "refa",
+          "seed": 213,
+          "wav": "cast/candidates/28-Marques-refa-213-c6d6d7ae7c.wav",
+          "duration_s": 0.88,
+          "f0_span": 16.42,
+          "f0_median": 122.4,
+          "identity": 0.686,
+          "asr": 1.0,
+          "heard": "Alright, think about this one.",
+          "score": 0.86929
+        },
+        {
+          "ref": "refa",
+          "seed": 3045,
+          "wav": "cast/candidates/28-Marques-refa-3045-3e59aeb6aa.wav",
+          "duration_s": 0.88,
+          "f0_span": 7.31,
+          "f0_median": 108.7,
+          "identity": 0.72,
+          "asr": 1.0,
+          "heard": "Alright, think about this one.",
+          "score": 0.73367
+        }
+      ]
+    },
+    {
+      "turn": 29,
+      "speaker": "David",
+      "text": "I'm thinking.",
+      "tone": "soft",
+      "selected": {
+        "ref": "refb",
+        "seed": 3082,
+        "wav": "cast/selected/29-David.wav",
+        "duration_s": 0.7,
+        "f0_span": 7.69,
+        "f0_median": 144.4,
+        "identity": 0.346,
+        "asr": 1.0,
+        "heard": "I'm thinking.",
+        "score": 0.79333,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 220,
+          "wav": "cast/candidates/29-David-refb-220-52f8b5dfd2.wav",
+          "duration_s": 0.75,
+          "f0_span": 4.7,
+          "f0_median": 143.8,
+          "identity": 0.39,
+          "asr": 1.0,
+          "heard": "I'm thinking",
+          "score": 0.56378
+        },
+        {
+          "ref": "refb",
+          "seed": 3082,
+          "wav": "cast/candidates/29-David-refb-3082-49059d22ef.wav",
+          "duration_s": 0.7,
+          "f0_span": 7.69,
+          "f0_median": 144.4,
+          "identity": 0.346,
+          "asr": 1.0,
+          "heard": "I'm thinking.",
+          "score": 0.79333
+        },
+        {
+          "ref": "amphion",
+          "seed": 220,
+          "wav": "cast/candidates/29-David-amphion-220-6663a9ddc3.wav",
+          "duration_s": 0.55,
+          "f0_span": 5.68,
+          "f0_median": 94.8,
+          "identity": 0.442,
+          "asr": 1.0,
+          "heard": "I'm thinking.",
+          "score": 0.66234
+        },
+        {
+          "ref": "amphion",
+          "seed": 3082,
+          "wav": "cast/candidates/29-David-amphion-3082-ab0cad1cba.wav",
+          "duration_s": 0.68,
+          "f0_span": 3.27,
+          "f0_median": 109.3,
+          "identity": 0.518,
+          "asr": 1.0,
+          "heard": "I'm thinking",
+          "score": 0.47935
+        }
+      ]
+    },
+    {
+      "turn": 30,
+      "speaker": "Inner",
+      "text": "We need answer classic snail problem. Need be careful. It climbs three meters each day, and slips back two each night. Net per full day and night is one meter. But on the final day, it reaches the top before slipping.",
+      "tone": "neutral",
+      "selected": {
+        "ref": "amphion",
+        "seed": 5137,
+        "wav": "cast/selected/30-Inner.wav",
+        "duration_s": 9.89,
+        "f0_span": 6.94,
+        "f0_median": 116.4,
+        "identity": 0.0,
+        "asr": 1.0,
+        "heard": "We need answer classic snail problem.  Need be careful.  It climbs three meters each day and slips back two each night.  Net per full day and night is one meter, but on the final day it reaches the top before slipping.",
+        "score": 1.02,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 227,
+          "wav": "cast/candidates/30-Inner-amphion-227-d3fe67a29f.wav",
+          "duration_s": 9.46,
+          "f0_span": 4.21,
+          "f0_median": 112.7,
+          "identity": 0.0,
+          "asr": 0.987,
+          "heard": "We need answer classic snail problem.  Need be careful.  It climbs three meters each day and slips back two each night, net per full day and night is one meter, but on the final day it reaches the top before",
+          "score": 0.69798
+        },
+        {
+          "ref": "amphion",
+          "seed": 3119,
+          "wav": "cast/candidates/30-Inner-amphion-3119-d6e1280ef9.wav",
+          "duration_s": 9.43,
+          "f0_span": 5.33,
+          "f0_median": 115.5,
+          "identity": 0.0,
+          "asr": 1.0,
+          "heard": "We need answer classic snail problem.  Need be careful.  It climbs three meters each day and slips back two each night.  Net per full day and night is one meter.  But on the final day it reaches the top before slipping.",
+          "score": 0.83342
+        },
+        {
+          "ref": "amphion",
+          "seed": 4128,
+          "wav": "cast/candidates/30-Inner-amphion-4128-2bc1c38e8a.wav",
+          "duration_s": 9.45,
+          "f0_span": 6.97,
+          "f0_median": 120.5,
+          "identity": 0.0,
+          "asr": 0.987,
+          "heard": "We need answer classic snail problem.  Need be careful.  It climbs three meters each day, and slips back two each night.  Net per full day and night is one meter.  But on the final day it reaches the top before",
+          "score": 1.01766
+        },
+        {
+          "ref": "amphion",
+          "seed": 5137,
+          "wav": "cast/candidates/30-Inner-amphion-5137-f7906ae742.wav",
+          "duration_s": 9.89,
+          "f0_span": 6.94,
+          "f0_median": 116.4,
+          "identity": 0.0,
+          "asr": 1.0,
+          "heard": "We need answer classic snail problem.  Need be careful.  It climbs three meters each day and slips back two each night.  Net per full day and night is one meter, but on the final day it reaches the top before slipping.",
+          "score": 1.02
+        }
+      ]
+    },
+    {
+      "turn": 31,
+      "speaker": "Inner",
+      "text": "After seven days and nights, it's at seven meters. On day eight, it starts at seven meters, climbs three, to ten meters. And reaches the top. So... eight days.",
+      "tone": "neutral",
+      "selected": {
+        "ref": "amphion",
+        "seed": 3156,
+        "wav": "cast/selected/31-Inner.wav",
+        "duration_s": 9.11,
+        "f0_span": 6.78,
+        "f0_median": 121.8,
+        "identity": 0.0,
+        "asr": 1.0,
+        "heard": "after seven days and nights, it's at seven meters.  On day eight it starts at seven meters, climbs three to ten meters and reaches the top.  So eight days",
+        "score": 1.00574,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 234,
+          "wav": "cast/candidates/31-Inner-amphion-234-b810fe9e59.wav",
+          "duration_s": 8.62,
+          "f0_span": 6.12,
+          "f0_median": 124.5,
+          "identity": 0.0,
+          "asr": 1.0,
+          "heard": "after seven days and nights, it's at seven meters.  On day eight it starts at seven meters, climbs three to ten meters, and reaches the top.  So eight days",
+          "score": 0.9273
+        },
+        {
+          "ref": "amphion",
+          "seed": 3156,
+          "wav": "cast/candidates/31-Inner-amphion-3156-0ee3909b67.wav",
+          "duration_s": 9.11,
+          "f0_span": 6.78,
+          "f0_median": 121.8,
+          "identity": 0.0,
+          "asr": 1.0,
+          "heard": "after seven days and nights, it's at seven meters.  On day eight it starts at seven meters, climbs three to ten meters and reaches the top.  So eight days",
+          "score": 1.00574
+        },
+        {
+          "ref": "amphion",
+          "seed": 4165,
+          "wav": "cast/candidates/31-Inner-amphion-4165-ff1ba4472c.wav",
+          "duration_s": 8.75,
+          "f0_span": 6.15,
+          "f0_median": 127.4,
+          "identity": 0.0,
+          "asr": 1.0,
+          "heard": "after seven days and nights, it's at seven meters.  On day eight it starts at seven meters, climbs three to ten meters, and reaches the top.  So eight days",
+          "score": 0.93087
+        },
+        {
+          "ref": "amphion",
+          "seed": 5174,
+          "wav": "cast/candidates/31-Inner-amphion-5174-4c1269cfce.wav",
+          "duration_s": 8.68,
+          "f0_span": 5.3,
+          "f0_median": 117.7,
+          "identity": 0.0,
+          "asr": 1.0,
+          "heard": "after seven days and nights, it's at seven meters.  On day eight it starts at seven meters, climbs three to ten meters, and reaches the top, so eight days.",
+          "score": 0.82986
+        }
+      ]
+    },
+    {
+      "turn": 32,
+      "speaker": "David",
+      "text": "Eight days.",
+      "tone": "warm",
+      "selected": {
+        "ref": "refb",
+        "seed": 241,
+        "wav": "cast/selected/32-David.wav",
+        "duration_s": 0.94,
+        "f0_span": 5.89,
+        "f0_median": 101.4,
+        "identity": 0.648,
+        "asr": 1.0,
+        "heard": "Eight days.",
+        "score": 0.66778,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 241,
+          "wav": "cast/candidates/32-David-refb-241-bf04f29090.wav",
+          "duration_s": 0.94,
+          "f0_span": 5.89,
+          "f0_median": 101.4,
+          "identity": 0.648,
+          "asr": 1.0,
+          "heard": "Eight days.",
+          "score": 0.66778
+        },
+        {
+          "ref": "refb",
+          "seed": 3193,
+          "wav": "cast/candidates/32-David-refb-3193-c8a2fda8f4.wav",
+          "duration_s": 0.85,
+          "f0_span": 6.06,
+          "f0_median": 120.1,
+          "identity": 0.559,
+          "asr": 1.0,
+          "heard": "Eight days.",
+          "score": 0.65974
+        },
+        {
+          "ref": "amphion",
+          "seed": 241,
+          "wav": "cast/candidates/32-David-amphion-241-beafb7577e.wav",
+          "duration_s": 0.65,
+          "f0_span": 3.37,
+          "f0_median": 88.6,
+          "identity": 0.399,
+          "asr": 1.0,
+          "heard": "Eight days.",
+          "score": 0.44025
+        },
+        {
+          "ref": "amphion",
+          "seed": 3193,
+          "wav": "cast/candidates/32-David-amphion-3193-7a1afd113f.wav",
+          "duration_s": 0.74,
+          "f0_span": 3.05,
+          "f0_median": 87.2,
+          "identity": 0.493,
+          "asr": 1.0,
+          "heard": "Eight days.",
+          "score": 0.42213
+        }
+      ]
+    },
+    {
+      "turn": 33,
+      "speaker": "David",
+      "text": "Each full day and night cycle gains the snail a net one meter. After seven days and nights, it's at seven meters. On the eighth day, it climbs three meters from seven meters — and reaches ten. No slipping back that night.",
+      "tone": "warm",
+      "selected": {
+        "ref": "refb",
+        "seed": 3230,
+        "wav": "cast/selected/33-David.wav",
+        "duration_s": 9.36,
+        "f0_span": 11.2,
+        "f0_median": 86.7,
+        "identity": 0.86,
+        "asr": 1.0,
+        "heard": "Each full day and night cycle gains the snail a net one meter.  After seven days and nights it's at seven meters.  On the eighth day it climbs three meters from seven meters and reaches ten.  No slipping back that night.",
+        "score": 0.992,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 248,
+          "wav": "cast/candidates/33-David-refb-248-d95434a590.wav",
+          "duration_s": 9.18,
+          "f0_span": 8.97,
+          "f0_median": 81.3,
+          "identity": 0.823,
+          "asr": 1.0,
+          "heard": "each full day and night cycle gains the snail a net one meter.  After seven days and nights it's at seven meters.  On the eighth day it climbs three meters from seven meters and reaches ten.  No slipping back that night.",
+          "score": 0.87962
+        },
+        {
+          "ref": "refb",
+          "seed": 3230,
+          "wav": "cast/candidates/33-David-refb-3230-b14de40b3e.wav",
+          "duration_s": 9.36,
+          "f0_span": 11.2,
+          "f0_median": 86.7,
+          "identity": 0.86,
+          "asr": 1.0,
+          "heard": "Each full day and night cycle gains the snail a net one meter.  After seven days and nights it's at seven meters.  On the eighth day it climbs three meters from seven meters and reaches ten.  No slipping back that night.",
+          "score": 0.992
+        },
+        {
+          "ref": "amphion",
+          "seed": 248,
+          "wav": "cast/candidates/33-David-amphion-248-2e3fee02e6.wav",
+          "duration_s": 9.31,
+          "f0_span": 7.02,
+          "f0_median": 84.3,
+          "identity": 0.806,
+          "asr": 1.0,
+          "heard": "Each full day and night cycle gains the snail a net one meter.  After seven days and nights it's at seven meters.  On the eighth day it climbs three meters from seven meters and reaches ten.  No slipping back that night.",
+          "score": 0.74426
+        },
+        {
+          "ref": "amphion",
+          "seed": 3230,
+          "wav": "cast/candidates/33-David-amphion-3230-518bb4c3ba.wav",
+          "duration_s": 9.34,
+          "f0_span": 5.96,
+          "f0_median": 91.6,
+          "identity": 0.844,
+          "asr": 1.0,
+          "heard": "Each full day and night cycle gains the snail a net one meter, after seven days and nights, it's at seven meters.  On the eighth day it climbs three meters from seven meters and reaches ten.  No slipping back that night.",
+          "score": 0.691
+        }
+      ]
+    },
+    {
+      "turn": 34,
+      "speaker": "Marques",
+      "text": "The last day gets everybody.",
+      "tone": "neutral",
+      "selected": {
+        "ref": "refa",
+        "seed": 255,
+        "wav": "cast/selected/34-Marques.wav",
+        "duration_s": 1.32,
+        "f0_span": 11.16,
+        "f0_median": 129.1,
+        "identity": 0.49,
+        "asr": 1.0,
+        "heard": "The last day gets everybody.",
+        "score": 0.918,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 255,
+          "wav": "cast/candidates/34-Marques-amphion-255-68edd2b2cd.wav",
+          "duration_s": 1.54,
+          "f0_span": 3.91,
+          "f0_median": 97.8,
+          "identity": 0.688,
+          "asr": 1.0,
+          "heard": "The last day gets everybody",
+          "score": 0.53673
+        },
+        {
+          "ref": "amphion",
+          "seed": 3267,
+          "wav": "cast/candidates/34-Marques-amphion-3267-541cb6eef2.wav",
+          "duration_s": 1.41,
+          "f0_span": 4.17,
+          "f0_median": 99.3,
+          "identity": 0.667,
+          "asr": 1.0,
+          "heard": "The last day gets everybody",
+          "score": 0.5471
+        },
+        {
+          "ref": "refa",
+          "seed": 255,
+          "wav": "cast/candidates/34-Marques-refa-255-cb7c8f3ec9.wav",
+          "duration_s": 1.32,
+          "f0_span": 11.16,
+          "f0_median": 129.1,
+          "identity": 0.49,
+          "asr": 1.0,
+          "heard": "The last day gets everybody.",
+          "score": 0.918
+        },
+        {
+          "ref": "refa",
+          "seed": 3267,
+          "wav": "cast/candidates/34-Marques-refa-3267-f5dff2318a.wav",
+          "duration_s": 1.46,
+          "f0_span": 4.55,
+          "f0_median": 109.7,
+          "identity": 0.606,
+          "asr": 1.0,
+          "heard": "The last day gets everybody.",
+          "score": 0.57619
+        }
+      ]
+    },
+    {
+      "turn": 35,
+      "speaker": "David",
+      "text": "It got me.",
+      "tone": "soft",
+      "selected": {
+        "ref": "amphion",
+        "seed": 262,
+        "wav": "cast/selected/35-David.wav",
+        "duration_s": 0.72,
+        "f0_span": 7.33,
+        "f0_median": 122.5,
+        "identity": 0.403,
+        "asr": 1.0,
+        "heard": "It got me.",
+        "score": 0.78827,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 262,
+          "wav": "cast/candidates/35-David-refb-262-7adcdd2dae.wav",
+          "duration_s": 0.97,
+          "f0_span": 5.23,
+          "f0_median": 136.0,
+          "identity": 0.432,
+          "asr": 1.0,
+          "heard": "It got me",
+          "score": 0.59279
+        },
+        {
+          "ref": "refb",
+          "seed": 3304,
+          "wav": "cast/candidates/35-David-refb-3304-c9b6cb40cc.wav",
+          "duration_s": 0.76,
+          "f0_span": 3.91,
+          "f0_median": 126.3,
+          "identity": 0.4,
+          "asr": 1.0,
+          "heard": "It got me",
+          "score": 0.50305
+        },
+        {
+          "ref": "amphion",
+          "seed": 262,
+          "wav": "cast/candidates/35-David-amphion-262-c79a94ffb5.wav",
+          "duration_s": 0.72,
+          "f0_span": 7.33,
+          "f0_median": 122.5,
+          "identity": 0.403,
+          "asr": 1.0,
+          "heard": "It got me.",
+          "score": 0.78827
+        },
+        {
+          "ref": "amphion",
+          "seed": 3304,
+          "wav": "cast/candidates/35-David-amphion-3304-ea7fd74661.wav",
+          "duration_s": 0.64,
+          "f0_span": 5.33,
+          "f0_median": 91.5,
+          "identity": 0.482,
+          "asr": 1.0,
+          "heard": "It got me.",
+          "score": 0.63721
+        }
+      ]
+    },
+    {
+      "turn": 36,
+      "speaker": "Andrew",
+      "text": "Twice.",
+      "tone": "deadpan",
+      "selected": {
+        "ref": "refb",
+        "seed": 269,
+        "wav": "cast/selected/36-Andrew.wav",
+        "duration_s": 0.59,
+        "f0_span": 9.74,
+        "f0_median": 108.7,
+        "identity": 0.493,
+        "asr": 1.0,
+        "heard": "Twice.",
+        "score": 0.93363,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 269,
+          "wav": "cast/candidates/36-Andrew-amphion-269-171edbc006.wav",
+          "duration_s": 0.31,
+          "f0_span": 2.95,
+          "f0_median": 119.0,
+          "identity": 0.0,
+          "asr": 0.167,
+          "heard": "Why is it?",
+          "score": 0.35339
+        },
+        {
+          "ref": "amphion",
+          "seed": 3341,
+          "wav": "cast/candidates/36-Andrew-amphion-3341-855a2c3118.wav",
+          "duration_s": 0.31,
+          "f0_span": 2.01,
+          "f0_median": 124.6,
+          "identity": 0.0,
+          "asr": 0.0,
+          "heard": "",
+          "score": 0.2203
+        },
+        {
+          "ref": "refb",
+          "seed": 269,
+          "wav": "cast/candidates/36-Andrew-refb-269-87affd353e.wav",
+          "duration_s": 0.59,
+          "f0_span": 9.74,
+          "f0_median": 108.7,
+          "identity": 0.493,
+          "asr": 1.0,
+          "heard": "Twice.",
+          "score": 0.93363
+        },
+        {
+          "ref": "refb",
+          "seed": 3341,
+          "wav": "cast/candidates/36-Andrew-refb-3341-ec7c2db138.wav",
+          "duration_s": 0.56,
+          "f0_span": 11.29,
+          "f0_median": 108.9,
+          "identity": 0.434,
+          "asr": 1.0,
+          "heard": "Twice.",
+          "score": 0.87808
+        }
+      ]
+    },
+    {
+      "turn": 37,
+      "speaker": "David",
+      "text": "We're moving on.",
+      "tone": "deadpan",
+      "selected": {
+        "ref": "refb",
+        "seed": 3378,
+        "wav": "cast/selected/37-David.wav",
+        "duration_s": 0.86,
+        "f0_span": 7.92,
+        "f0_median": 123.8,
+        "identity": 0.531,
+        "asr": 1.0,
+        "heard": "We're moving on.",
+        "score": 0.84075,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 276,
+          "wav": "cast/candidates/37-David-refb-276-71b21b7d8f.wav",
+          "duration_s": 0.77,
+          "f0_span": 4.02,
+          "f0_median": 101.7,
+          "identity": 0.43,
+          "asr": 1.0,
+          "heard": "We're moving on.",
+          "score": 0.55107
+        },
+        {
+          "ref": "refb",
+          "seed": 3378,
+          "wav": "cast/candidates/37-David-refb-3378-f2be04bec9.wav",
+          "duration_s": 0.86,
+          "f0_span": 7.92,
+          "f0_median": 123.8,
+          "identity": 0.531,
+          "asr": 1.0,
+          "heard": "We're moving on.",
+          "score": 0.84075
+        },
+        {
+          "ref": "amphion",
+          "seed": 276,
+          "wav": "cast/candidates/37-David-amphion-276-02b849ee4e.wav",
+          "duration_s": 0.9,
+          "f0_span": 6.13,
+          "f0_median": 140.6,
+          "identity": 0.456,
+          "asr": 1.0,
+          "heard": "We're moving on.",
+          "score": 0.72041
+        },
+        {
+          "ref": "amphion",
+          "seed": 3378,
+          "wav": "cast/candidates/37-David-amphion-3378-98eb9ac4e7.wav",
+          "duration_s": 0.68,
+          "f0_span": 1.99,
+          "f0_median": 88.6,
+          "identity": 0.597,
+          "asr": 1.0,
+          "heard": "We're moving on.",
+          "score": 0.4029
+        }
+      ]
+    },
+    {
+      "turn": 38,
+      "speaker": "Andrew",
+      "text": "Last one. How many times can you subtract five from twenty-five?",
+      "tone": "neutral",
+      "selected": {
+        "ref": "refb",
+        "seed": 283,
+        "wav": "cast/selected/38-Andrew.wav",
+        "duration_s": 3.52,
+        "f0_span": 7.05,
+        "f0_median": 118.3,
+        "identity": 0.796,
+        "asr": 1.0,
+        "heard": "Last one, how many times can you subtract five from twenty-five?",
+        "score": 0.84938,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 283,
+          "wav": "cast/candidates/38-Andrew-amphion-283-90ba7d285f.wav",
+          "duration_s": 3.42,
+          "f0_span": 4.92,
+          "f0_median": 117.5,
+          "identity": 0.739,
+          "asr": 1.0,
+          "heard": "Last one, how many times can you subtract five from twenty five?",
+          "score": 0.70384
+        },
+        {
+          "ref": "amphion",
+          "seed": 3415,
+          "wav": "cast/candidates/38-Andrew-amphion-3415-c7f189aa7a.wav",
+          "duration_s": 3.14,
+          "f0_span": 4.85,
+          "f0_median": 117.8,
+          "identity": 0.753,
+          "asr": 1.0,
+          "heard": "Last one, how many times can you subtract five from twenty five?",
+          "score": 0.70158
+        },
+        {
+          "ref": "refb",
+          "seed": 283,
+          "wav": "cast/candidates/38-Andrew-refb-283-314f07fdf1.wav",
+          "duration_s": 3.52,
+          "f0_span": 7.05,
+          "f0_median": 118.3,
+          "identity": 0.796,
+          "asr": 1.0,
+          "heard": "Last one, how many times can you subtract five from twenty-five?",
+          "score": 0.84938
+        },
+        {
+          "ref": "refb",
+          "seed": 3415,
+          "wav": "cast/candidates/38-Andrew-refb-3415-3f784ec822.wav",
+          "duration_s": 2.68,
+          "f0_span": 5.34,
+          "f0_median": 110.7,
+          "identity": 0.796,
+          "asr": 1.0,
+          "heard": "Last one, how many times can you subtract five from twenty five?",
+          "score": 0.72564
+        }
+      ]
+    },
+    {
+      "turn": 39,
+      "speaker": "Marques",
+      "text": "No thinking.",
+      "tone": "bright",
+      "selected": {
+        "ref": "refa",
+        "seed": 290,
+        "wav": "cast/selected/39-Marques.wav",
+        "duration_s": 0.71,
+        "f0_span": 8.08,
+        "f0_median": 131.2,
+        "identity": 0.533,
+        "asr": 1.0,
+        "heard": "No thinking.",
+        "score": 0.76225,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 290,
+          "wav": "cast/candidates/39-Marques-amphion-290-575703e1ed.wav",
+          "duration_s": 0.82,
+          "f0_span": 4.16,
+          "f0_median": 102.6,
+          "identity": 0.462,
+          "asr": 1.0,
+          "heard": "No thinking.",
+          "score": 0.49444
+        },
+        {
+          "ref": "amphion",
+          "seed": 3452,
+          "wav": "cast/candidates/39-Marques-amphion-3452-fc5bef337a.wav",
+          "duration_s": 0.72,
+          "f0_span": 4.97,
+          "f0_median": 101.1,
+          "identity": 0.54,
+          "asr": 1.0,
+          "heard": "No thinking.",
+          "score": 0.53645
+        },
+        {
+          "ref": "refa",
+          "seed": 290,
+          "wav": "cast/candidates/39-Marques-refa-290-6aed6dad1d.wav",
+          "duration_s": 0.71,
+          "f0_span": 8.08,
+          "f0_median": 131.2,
+          "identity": 0.533,
+          "asr": 1.0,
+          "heard": "No thinking.",
+          "score": 0.76225
+        },
+        {
+          "ref": "refa",
+          "seed": 3452,
+          "wav": "cast/candidates/39-Marques-refa-3452-258cfd8205.wav",
+          "duration_s": 0.68,
+          "f0_span": 4.11,
+          "f0_median": 113.4,
+          "identity": 0.499,
+          "asr": 1.0,
+          "heard": "No thinking.",
+          "score": 0.49739
+        }
+      ]
+    },
+    {
+      "turn": 40,
+      "speaker": "David",
+      "text": "You can subtract five from twenty-five exactly five times. Because after each subtraction, the result drops to zero: twenty-five, twenty, fifteen, ten, five, then zero. Once it reaches zero, you cannot take away another five without going negative, so the answer is five.",
+      "tone": "bright",
+      "selected": {
+        "ref": "amphion",
+        "seed": 297,
+        "wav": "cast/selected/40-David.wav",
+        "duration_s": 10.8,
+        "f0_span": 8.73,
+        "f0_median": 90.7,
+        "identity": 0.805,
+        "asr": 1.0,
+        "heard": "You can subtract five from twenty five, exactly five times, because after each subtraction the result drops to zero.  Twenty five, twenty, fifteen, ten, five, then zero.  Once it reaches zero, you cannot take away another five without going negative.  So the answer is five.",
+        "score": 0.83837,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 297,
+          "wav": "cast/candidates/40-David-refb-297-272f5d99a6.wav",
+          "duration_s": 12.16,
+          "f0_span": 8.87,
+          "f0_median": 81.1,
+          "identity": 0.824,
+          "asr": 1.0,
+          "heard": "You can subtract five from twenty five, exactly five times, because after each subtraction the result drops to zero, twenty five, twenty, fifteen, ten, five, then zero.  Once it reaches zero, you cannot take away another five without going negative.  So the answer is five.",
+          "score": 0.82982
+        },
+        {
+          "ref": "refb",
+          "seed": 3489,
+          "wav": "cast/candidates/40-David-refb-3489-d73ac0fb07.wav",
+          "duration_s": 12.46,
+          "f0_span": 9.02,
+          "f0_median": 82.3,
+          "identity": 0.803,
+          "asr": 1.0,
+          "heard": "You can subtract five from twenty-five exactly five times because after each subtraction the result drops to zero, twenty-five, twenty, fifteen, ten, five, then zero.  Once it reaches zero, you cannot take away another five without going negative, so the answer is five.",
+          "score": 0.83383
+        },
+        {
+          "ref": "amphion",
+          "seed": 297,
+          "wav": "cast/candidates/40-David-amphion-297-9d09dd6ed0.wav",
+          "duration_s": 10.8,
+          "f0_span": 8.73,
+          "f0_median": 90.7,
+          "identity": 0.805,
+          "asr": 1.0,
+          "heard": "You can subtract five from twenty five, exactly five times, because after each subtraction the result drops to zero.  Twenty five, twenty, fifteen, ten, five, then zero.  Once it reaches zero, you cannot take away another five without going negative.  So the answer is five.",
+          "score": 0.83837
+        },
+        {
+          "ref": "amphion",
+          "seed": 3489,
+          "wav": "cast/candidates/40-David-amphion-3489-20d9d65e6f.wav",
+          "duration_s": 11.15,
+          "f0_span": 6.92,
+          "f0_median": 84.3,
+          "identity": 0.817,
+          "asr": 1.0,
+          "heard": "You can subtract five from twenty-five exactly five times because after each subtraction the result drops to zero, twenty-five, twenty, fifteen, ten, five, then zero.  Once it reaches zero, you cannot take away another five without going negative, so the answer is five.",
+          "score": 0.74179
+        }
+      ]
+    },
+    {
+      "turn": 41,
+      "speaker": "Marques",
+      "text": "Nope.",
+      "tone": "bright",
+      "selected": {
+        "ref": "refa",
+        "seed": 3526,
+        "wav": "cast/selected/41-Marques.wav",
+        "duration_s": 0.26,
+        "f0_span": 11.07,
+        "f0_median": 175.0,
+        "identity": 0.0,
+        "asr": 1.0,
+        "heard": "Nope.",
+        "score": 0.9338,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 304,
+          "wav": "cast/candidates/41-Marques-amphion-304-f16674b281.wav",
+          "duration_s": 0.45,
+          "f0_span": 4.37,
+          "f0_median": 115.0,
+          "identity": 0.356,
+          "asr": 0.286,
+          "heard": "If no, I think.",
+          "score": 0.35895
+        },
+        {
+          "ref": "amphion",
+          "seed": 3526,
+          "wav": "cast/candidates/41-Marques-amphion-3526-378b84f048.wav",
+          "duration_s": 0.28,
+          "f0_span": 4.25,
+          "f0_median": 121.7,
+          "identity": 0.0,
+          "asr": 1.0,
+          "heard": "Nope.",
+          "score": 0.46172
+        },
+        {
+          "ref": "refa",
+          "seed": 304,
+          "wav": "cast/candidates/41-Marques-refa-304-52b290a470.wav",
+          "duration_s": 0.23,
+          "f0_span": 0.0,
+          "f0_median": 0.0,
+          "identity": 0.0,
+          "asr": 1.0,
+          "heard": "Nope.",
+          "score": 0.2
+        },
+        {
+          "ref": "refa",
+          "seed": 3526,
+          "wav": "cast/candidates/41-Marques-refa-3526-40c82ecaac.wav",
+          "duration_s": 0.26,
+          "f0_span": 11.07,
+          "f0_median": 175.0,
+          "identity": 0.0,
+          "asr": 1.0,
+          "heard": "Nope.",
+          "score": 0.9338
+        }
+      ]
+    },
+    {
+      "turn": 42,
+      "speaker": "David",
+      "text": "What do you mean, nope?",
+      "tone": "deadpan",
+      "selected": {
+        "ref": "amphion",
+        "seed": 311,
+        "wav": "cast/selected/42-David.wav",
+        "duration_s": 0.94,
+        "f0_span": 9.23,
+        "f0_median": 128.8,
+        "identity": 0.415,
+        "asr": 1.0,
+        "heard": "What do you mean, nope?",
+        "score": 0.903,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 311,
+          "wav": "cast/candidates/42-David-refb-311-d93182221a.wav",
+          "duration_s": 0.78,
+          "f0_span": 5.2,
+          "f0_median": 113.5,
+          "identity": 0.554,
+          "asr": 1.0,
+          "heard": "What do you mean nope?",
+          "score": 0.65989
+        },
+        {
+          "ref": "refb",
+          "seed": 3563,
+          "wav": "cast/candidates/42-David-refb-3563-4494c4c4c2.wav",
+          "duration_s": 0.86,
+          "f0_span": 18.36,
+          "f0_median": 218.5,
+          "identity": 0.065,
+          "asr": 1.0,
+          "heard": "What do you mean?  Nope.",
+          "score": 0.63198
+        },
+        {
+          "ref": "amphion",
+          "seed": 311,
+          "wav": "cast/candidates/42-David-amphion-311-6de06b375d.wav",
+          "duration_s": 0.94,
+          "f0_span": 9.23,
+          "f0_median": 128.8,
+          "identity": 0.415,
+          "asr": 1.0,
+          "heard": "What do you mean, nope?",
+          "score": 0.903
+        },
+        {
+          "ref": "amphion",
+          "seed": 3563,
+          "wav": "cast/candidates/42-David-amphion-3563-e036eaf30a.wav",
+          "duration_s": 1.2,
+          "f0_span": 3.28,
+          "f0_median": 89.2,
+          "identity": 0.582,
+          "asr": 1.0,
+          "heard": "What do you mean, nope?",
+          "score": 0.54606
+        }
+      ]
+    },
+    {
+      "turn": 43,
+      "speaker": "Andrew",
+      "text": "It's a wording question.",
+      "tone": "deadpan",
+      "selected": {
+        "ref": "amphion",
+        "seed": 3600,
+        "wav": "cast/selected/43-Andrew.wav",
+        "duration_s": 1.17,
+        "f0_span": 7.13,
+        "f0_median": 124.5,
+        "identity": 0.787,
+        "asr": 1.0,
+        "heard": "It's a wording question.",
+        "score": 0.9574,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 318,
+          "wav": "cast/candidates/43-Andrew-amphion-318-b1b1b7daad.wav",
+          "duration_s": 1.16,
+          "f0_span": 7.43,
+          "f0_median": 117.6,
+          "identity": 0.77,
+          "asr": 1.0,
+          "heard": "It's a wording question.",
+          "score": 0.954
+        },
+        {
+          "ref": "amphion",
+          "seed": 3600,
+          "wav": "cast/candidates/43-Andrew-amphion-3600-f11684add9.wav",
+          "duration_s": 1.17,
+          "f0_span": 7.13,
+          "f0_median": 124.5,
+          "identity": 0.787,
+          "asr": 1.0,
+          "heard": "It's a wording question.",
+          "score": 0.9574
+        },
+        {
+          "ref": "refb",
+          "seed": 318,
+          "wav": "cast/candidates/43-Andrew-refb-318-5a974076a8.wav",
+          "duration_s": 1.01,
+          "f0_span": 6.17,
+          "f0_median": 127.1,
+          "identity": 0.724,
+          "asr": 1.0,
+          "heard": "It's a wording question.",
+          "score": 0.88931
+        },
+        {
+          "ref": "refb",
+          "seed": 3600,
+          "wav": "cast/candidates/43-Andrew-refb-3600-fe75b15f80.wav",
+          "duration_s": 1.01,
+          "f0_span": 5.32,
+          "f0_median": 108.9,
+          "identity": 0.756,
+          "asr": 0.973,
+          "heard": "It's a word in question.",
+          "score": 0.81584
+        }
+      ]
+    },
+    {
+      "turn": 44,
+      "speaker": "David",
+      "text": "I hate these.",
+      "tone": "soft",
+      "selected": {
+        "ref": "refb",
+        "seed": 325,
+        "wav": "cast/selected/44-David.wav",
+        "duration_s": 0.82,
+        "f0_span": 8.06,
+        "f0_median": 104.3,
+        "identity": 0.457,
+        "asr": 1.0,
+        "heard": "I hate these.",
+        "score": 0.77441,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 325,
+          "wav": "cast/candidates/44-David-refb-325-ff52933968.wav",
+          "duration_s": 0.82,
+          "f0_span": 8.06,
+          "f0_median": 104.3,
+          "identity": 0.457,
+          "asr": 1.0,
+          "heard": "I hate these.",
+          "score": 0.77441
+        },
+        {
+          "ref": "refb",
+          "seed": 3637,
+          "wav": "cast/candidates/44-David-refb-3637-b7c819d991.wav",
+          "duration_s": 0.84,
+          "f0_span": 6.04,
+          "f0_median": 102.6,
+          "identity": 0.508,
+          "asr": 1.0,
+          "heard": "I hate these",
+          "score": 0.65854
+        },
+        {
+          "ref": "amphion",
+          "seed": 325,
+          "wav": "cast/candidates/44-David-amphion-325-4af5be06f3.wav",
+          "duration_s": 0.82,
+          "f0_span": 5.24,
+          "f0_median": 89.3,
+          "identity": 0.425,
+          "asr": 1.0,
+          "heard": "I hate these.",
+          "score": 0.61202
+        },
+        {
+          "ref": "amphion",
+          "seed": 3637,
+          "wav": "cast/candidates/44-David-amphion-3637-a0bee7e35b.wav",
+          "duration_s": 1.03,
+          "f0_span": 6.69,
+          "f0_median": 87.3,
+          "identity": 0.537,
+          "asr": 1.0,
+          "heard": "I hate these.",
+          "score": 0.72491
+        }
+      ]
+    },
+    {
+      "turn": 45,
+      "speaker": "Marques",
+      "text": "Just think about it.",
+      "tone": "neutral",
+      "selected": {
+        "ref": "refa",
+        "seed": 3674,
+        "wav": "cast/selected/45-Marques.wav",
+        "duration_s": 0.61,
+        "f0_span": 14.61,
+        "f0_median": 117.0,
+        "identity": 0.619,
+        "asr": 1.0,
+        "heard": "Just think about it.",
+        "score": 0.93561,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 711,
+          "wav": "cast/candidates/45-Marques-amphion-711-5869d6de47.wav",
+          "duration_s": 0.7,
+          "f0_span": 5.14,
+          "f0_median": 102.5,
+          "identity": 0.611,
+          "asr": 1.0,
+          "heard": "Just think about it.",
+          "score": 0.5883
+        },
+        {
+          "ref": "amphion",
+          "seed": 3674,
+          "wav": "cast/candidates/45-Marques-amphion-3674-4376293a0e.wav",
+          "duration_s": 0.72,
+          "f0_span": 6.14,
+          "f0_median": 95.6,
+          "identity": 0.663,
+          "asr": 1.0,
+          "heard": "Just think about it.",
+          "score": 0.6605
+        },
+        {
+          "ref": "refa",
+          "seed": 711,
+          "wav": "cast/candidates/45-Marques-refa-711-11110d366c.wav",
+          "duration_s": 0.61,
+          "f0_span": 24.67,
+          "f0_median": 172.1,
+          "identity": 0.489,
+          "asr": 1.0,
+          "heard": "Just think about it.",
+          "score": 0.71232
+        },
+        {
+          "ref": "refa",
+          "seed": 3674,
+          "wav": "cast/candidates/45-Marques-refa-3674-9f31d3c1f1.wav",
+          "duration_s": 0.61,
+          "f0_span": 14.61,
+          "f0_median": 117.0,
+          "identity": 0.619,
+          "asr": 1.0,
+          "heard": "Just think about it.",
+          "score": 0.93561
+        }
+      ]
+    },
+    {
+      "turn": 46,
+      "speaker": "Inner",
+      "text": "Classic: you can subtract five from twenty-five five times, then it's zero. But trick: after the first subtraction, the number is twenty, not twenty-five. So... 'from twenty-five'? Only once. Actually, you can do it once to get twenty. After that, you're subtracting from twenty, not from twenty-five. So the answer is once.",
+      "tone": "neutral",
+      "selected": {
+        "ref": "amphion",
+        "seed": 5729,
+        "wav": "cast/selected/46-Inner.wav",
+        "duration_s": 14.43,
+        "f0_span": 6.81,
+        "f0_median": 105.7,
+        "identity": 0.0,
+        "asr": 0.962,
+        "heard": "Classic you can subtract five from twenty five five times, then it's zero.  But trick after the first subtraction, the number is twenty, not twenty five.  So from twenty five only once, actually you can do it once to get twenty.  After that you're subtracting from twenty, not from twenty five.  So the answer is once.",
+        "score": 1.00246,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 339,
+          "wav": "cast/candidates/46-Inner-amphion-339-ed343092a7.wav",
+          "duration_s": 14.15,
+          "f0_span": 5.81,
+          "f0_median": 108.2,
+          "identity": 0.0,
+          "asr": 0.933,
+          "heard": "Classic you can subtract five from twenty five five times, then it's zero.  But trick after the first subtraction, the number's twenty, not twenty five.  So from twenty five only once, actually.  You can do it once to get twenty.  After that you're subtracting from twenty, not from twenty five.  So the answer is once.",
+          "score": 0.8784
+        },
+        {
+          "ref": "amphion",
+          "seed": 3711,
+          "wav": "cast/candidates/46-Inner-amphion-3711-9311a51d2d.wav",
+          "duration_s": 14.71,
+          "f0_span": 6.5,
+          "f0_median": 108.6,
+          "identity": 0.0,
+          "asr": 0.962,
+          "heard": "Classic, you can subtract five from twenty five five times, then it's zero.  But trick after the first subtraction, the number is twenty, not twenty-five.  So from twenty five only once.  Actually you can do it once to get twenty.  After that you're subtracting from twenty, not from twenty five.  So the answer is once.",
+          "score": 0.96562
+        },
+        {
+          "ref": "amphion",
+          "seed": 4720,
+          "wav": "cast/candidates/46-Inner-amphion-4720-3b1458bc54.wav",
+          "duration_s": 14.89,
+          "f0_span": 6.16,
+          "f0_median": 107.9,
+          "identity": 0.0,
+          "asr": 0.933,
+          "heard": "Classic, you can subtract five from twenty five, five times, then it's zero.  But trick after the first subtraction, the number's twenty, not twenty five, so from twenty five only once.  Actually you can do it once to get twenty.  After that you're subtracting from twenty, not from twenty five.  So the answer is once.",
+          "score": 0.92
+        },
+        {
+          "ref": "amphion",
+          "seed": 5729,
+          "wav": "cast/candidates/46-Inner-amphion-5729-721c41fa08.wav",
+          "duration_s": 14.43,
+          "f0_span": 6.81,
+          "f0_median": 105.7,
+          "identity": 0.0,
+          "asr": 0.962,
+          "heard": "Classic you can subtract five from twenty five five times, then it's zero.  But trick after the first subtraction, the number is twenty, not twenty five.  So from twenty five only once, actually you can do it once to get twenty.  After that you're subtracting from twenty, not from twenty five.  So the answer is once.",
+          "score": 1.00246
+        }
+      ]
+    },
+    {
+      "turn": 47,
+      "speaker": "David",
+      "text": "Once. Because after that, you're subtracting from twenty, not from twenty-five.",
+      "tone": "warm",
+      "selected": {
+        "ref": "refb",
+        "seed": 346,
+        "wav": "cast/selected/47-David.wav",
+        "duration_s": 5.3,
+        "f0_span": 10.75,
+        "f0_median": 95.0,
+        "identity": 0.81,
+        "asr": 1.0,
+        "heard": "Once because after that you're subtracting from twenty, not from twenty-five.",
+        "score": 0.97922,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 346,
+          "wav": "cast/candidates/47-David-refb-346-a525d8bea9.wav",
+          "duration_s": 5.3,
+          "f0_span": 10.75,
+          "f0_median": 95.0,
+          "identity": 0.81,
+          "asr": 1.0,
+          "heard": "Once because after that you're subtracting from twenty, not from twenty-five.",
+          "score": 0.97922
+        },
+        {
+          "ref": "refb",
+          "seed": 3748,
+          "wav": "cast/candidates/47-David-refb-3748-9caa85a27d.wav",
+          "duration_s": 3.43,
+          "f0_span": 6.98,
+          "f0_median": 86.1,
+          "identity": 0.784,
+          "asr": 1.0,
+          "heard": "once because after that you're subtracting from twenty not from twenty five.",
+          "score": 0.75756
+        },
+        {
+          "ref": "amphion",
+          "seed": 346,
+          "wav": "cast/candidates/47-David-amphion-346-90f57a5958.wav",
+          "duration_s": 3.97,
+          "f0_span": 6.81,
+          "f0_median": 89.6,
+          "identity": 0.752,
+          "asr": 1.0,
+          "heard": "once because after that you're subtracting from twenty not from twenty five.",
+          "score": 0.7214
+        },
+        {
+          "ref": "amphion",
+          "seed": 3748,
+          "wav": "cast/candidates/47-David-amphion-3748-def6c332e2.wav",
+          "duration_s": 3.57,
+          "f0_span": 7.08,
+          "f0_median": 99.2,
+          "identity": 0.774,
+          "asr": 1.0,
+          "heard": "once because after that you're subtracting from twenty, not from twenty five.",
+          "score": 0.7413
+        }
+      ]
+    },
+    {
+      "turn": 48,
+      "speaker": "Marques",
+      "text": "Once. There he is.",
+      "tone": "bright",
+      "selected": {
+        "ref": "refa",
+        "seed": 353,
+        "wav": "cast/selected/48-Marques.wav",
+        "duration_s": 1.04,
+        "f0_span": 14.42,
+        "f0_median": 116.0,
+        "identity": 0.607,
+        "asr": 1.0,
+        "heard": "Once there he is.",
+        "score": 0.9201,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 353,
+          "wav": "cast/candidates/48-Marques-amphion-353-256d96fc0a.wav",
+          "duration_s": 1.84,
+          "f0_span": 3.3,
+          "f0_median": 108.5,
+          "identity": 0.731,
+          "asr": 1.0,
+          "heard": "once there he is",
+          "score": 0.50233
+        },
+        {
+          "ref": "amphion",
+          "seed": 3785,
+          "wav": "cast/candidates/48-Marques-amphion-3785-da23ca357a.wav",
+          "duration_s": 1.83,
+          "f0_span": 5.78,
+          "f0_median": 102.6,
+          "identity": 0.783,
+          "asr": 0.929,
+          "heard": "if once there he is.",
+          "score": 0.63232
+        },
+        {
+          "ref": "refa",
+          "seed": 353,
+          "wav": "cast/candidates/48-Marques-refa-353-de74cc9739.wav",
+          "duration_s": 1.04,
+          "f0_span": 14.42,
+          "f0_median": 116.0,
+          "identity": 0.607,
+          "asr": 1.0,
+          "heard": "Once there he is.",
+          "score": 0.9201
+        },
+        {
+          "ref": "refa",
+          "seed": 3785,
+          "wav": "cast/candidates/48-Marques-refa-3785-e6846fdbb3.wav",
+          "duration_s": 0.98,
+          "f0_span": 6.04,
+          "f0_median": 99.7,
+          "identity": 0.614,
+          "asr": 1.0,
+          "heard": "Once there he is.",
+          "score": 0.64518
+        }
+      ]
+    },
+    {
+      "turn": 49,
+      "speaker": "David",
+      "text": "I'd argue I taught myself.",
+      "tone": "soft",
+      "selected": {
+        "ref": "amphion",
+        "seed": 3822,
+        "wav": "cast/selected/49-David.wav",
+        "duration_s": 1.31,
+        "f0_span": 12.22,
+        "f0_median": 131.5,
+        "identity": 0.619,
+        "asr": 1.0,
+        "heard": "I'd argue I taught myself.",
+        "score": 0.92468,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 360,
+          "wav": "cast/candidates/49-David-refb-360-cb32626d6d.wav",
+          "duration_s": 1.14,
+          "f0_span": 7.7,
+          "f0_median": 89.8,
+          "identity": 0.707,
+          "asr": 1.0,
+          "heard": "I'd argue I taught myself.",
+          "score": 0.80194
+        },
+        {
+          "ref": "refb",
+          "seed": 3822,
+          "wav": "cast/candidates/49-David-refb-3822-f85e4ebb63.wav",
+          "duration_s": 1.3,
+          "f0_span": 8.81,
+          "f0_median": 107.5,
+          "identity": 0.72,
+          "asr": 1.0,
+          "heard": "I'd argue I taught myself.",
+          "score": 0.87381
+        },
+        {
+          "ref": "amphion",
+          "seed": 360,
+          "wav": "cast/candidates/49-David-amphion-360-986098acdc.wav",
+          "duration_s": 1.24,
+          "f0_span": 9.73,
+          "f0_median": 135.1,
+          "identity": 0.583,
+          "asr": 1.0,
+          "heard": "I'd argue I taught myself.",
+          "score": 0.92383
+        },
+        {
+          "ref": "amphion",
+          "seed": 3822,
+          "wav": "cast/candidates/49-David-amphion-3822-91270d0ff8.wav",
+          "duration_s": 1.31,
+          "f0_span": 12.22,
+          "f0_median": 131.5,
+          "identity": 0.619,
+          "asr": 1.0,
+          "heard": "I'd argue I taught myself.",
+          "score": 0.92468
+        }
+      ]
+    },
+    {
+      "turn": 50,
+      "speaker": "Andrew",
+      "text": "With an audience.",
+      "tone": "deadpan",
+      "selected": {
+        "ref": "amphion",
+        "seed": 3859,
+        "wav": "cast/selected/50-Andrew.wav",
+        "duration_s": 0.78,
+        "f0_span": 6.36,
+        "f0_median": 123.2,
+        "identity": 0.581,
+        "asr": 1.0,
+        "heard": "With an audience.",
+        "score": 0.90613,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 367,
+          "wav": "cast/candidates/50-Andrew-amphion-367-7ae7b7255e.wav",
+          "duration_s": 0.88,
+          "f0_span": 6.64,
+          "f0_median": 127.9,
+          "identity": 0.59,
+          "asr": 1.0,
+          "heard": "With an audience?",
+          "score": 0.88399
+        },
+        {
+          "ref": "amphion",
+          "seed": 3859,
+          "wav": "cast/candidates/50-Andrew-amphion-3859-a426fb3617.wav",
+          "duration_s": 0.78,
+          "f0_span": 6.36,
+          "f0_median": 123.2,
+          "identity": 0.581,
+          "asr": 1.0,
+          "heard": "With an audience.",
+          "score": 0.90613
+        },
+        {
+          "ref": "refb",
+          "seed": 367,
+          "wav": "cast/candidates/50-Andrew-refb-367-013c78dd24.wav",
+          "duration_s": 0.71,
+          "f0_span": 4.46,
+          "f0_median": 110.8,
+          "identity": 0.62,
+          "asr": 1.0,
+          "heard": "with an audience.",
+          "score": 0.71983
+        },
+        {
+          "ref": "refb",
+          "seed": 3859,
+          "wav": "cast/candidates/50-Andrew-refb-3859-059707913a.wav",
+          "duration_s": 0.67,
+          "f0_span": 4.91,
+          "f0_median": 109.8,
+          "identity": 0.58,
+          "asr": 1.0,
+          "heard": "With an audience.",
+          "score": 0.76715
+        }
+      ]
+    },
+    {
+      "turn": 51,
+      "speaker": "David",
+      "text": "With an audience.",
+      "tone": "soft",
+      "selected": {
+        "ref": "amphion",
+        "seed": 374,
+        "wav": "cast/selected/51-David.wav",
+        "duration_s": 0.78,
+        "f0_span": 7.27,
+        "f0_median": 94.0,
+        "identity": 0.726,
+        "asr": 1.0,
+        "heard": "With an audience?",
+        "score": 0.79977,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 374,
+          "wav": "cast/candidates/51-David-refb-374-5fe940274d.wav",
+          "duration_s": 0.74,
+          "f0_span": 4.87,
+          "f0_median": 78.8,
+          "identity": 0.63,
+          "asr": 1.0,
+          "heard": "With an audience.",
+          "score": 0.58896
+        },
+        {
+          "ref": "refb",
+          "seed": 3896,
+          "wav": "cast/candidates/51-David-refb-3896-d4a22c702f.wav",
+          "duration_s": 0.94,
+          "f0_span": 4.97,
+          "f0_median": 88.9,
+          "identity": 0.632,
+          "asr": 1.0,
+          "heard": "with an audience.",
+          "score": 0.61657
+        },
+        {
+          "ref": "amphion",
+          "seed": 374,
+          "wav": "cast/candidates/51-David-amphion-374-e0aa02b99c.wav",
+          "duration_s": 0.78,
+          "f0_span": 7.27,
+          "f0_median": 94.0,
+          "identity": 0.726,
+          "asr": 1.0,
+          "heard": "With an audience?",
+          "score": 0.79977
+        },
+        {
+          "ref": "amphion",
+          "seed": 3896,
+          "wav": "cast/candidates/51-David-amphion-3896-1dd43b8512.wav",
+          "duration_s": 1.11,
+          "f0_span": 6.12,
+          "f0_median": 91.0,
+          "identity": 0.729,
+          "asr": 1.0,
+          "heard": "With an audience.",
+          "score": 0.72774
+        }
+      ]
+    },
+    {
+      "turn": 52,
+      "speaker": "Marques",
+      "text": "So. Fast: zero for three.",
+      "tone": "neutral",
+      "selected": {
+        "ref": "refa",
+        "seed": 3933,
+        "wav": "cast/selected/52-Marques.wav",
+        "duration_s": 2.55,
+        "f0_span": 6.98,
+        "f0_median": 102.6,
+        "identity": 0.615,
+        "asr": 1.0,
+        "heard": "So fast zero for three.",
+        "score": 0.69418,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 381,
+          "wav": "cast/candidates/52-Marques-amphion-381-cf949ba3c2.wav",
+          "duration_s": 1.76,
+          "f0_span": 5.99,
+          "f0_median": 96.5,
+          "identity": 0.625,
+          "asr": 1.0,
+          "heard": "so fast zero for three.",
+          "score": 0.6607
+        },
+        {
+          "ref": "amphion",
+          "seed": 3933,
+          "wav": "cast/candidates/52-Marques-amphion-3933-10a368459d.wav",
+          "duration_s": 1.91,
+          "f0_span": 5.43,
+          "f0_median": 95.5,
+          "identity": 0.581,
+          "asr": 1.0,
+          "heard": "so fast, zero for three.",
+          "score": 0.62051
+        },
+        {
+          "ref": "refa",
+          "seed": 381,
+          "wav": "cast/candidates/52-Marques-refa-381-dccca3f627.wav",
+          "duration_s": 1.48,
+          "f0_span": 6.95,
+          "f0_median": 105.9,
+          "identity": 0.615,
+          "asr": 1.0,
+          "heard": "So fast zero for three.",
+          "score": 0.6925
+        },
+        {
+          "ref": "refa",
+          "seed": 3933,
+          "wav": "cast/candidates/52-Marques-refa-3933-201ed566f2.wav",
+          "duration_s": 2.55,
+          "f0_span": 6.98,
+          "f0_median": 102.6,
+          "identity": 0.615,
+          "asr": 1.0,
+          "heard": "So fast zero for three.",
+          "score": 0.69418
+        }
+      ]
+    },
+    {
+      "turn": 53,
+      "speaker": "David",
+      "text": "Careful: three for three.",
+      "tone": "warm",
+      "selected": {
+        "ref": "refb",
+        "seed": 388,
+        "wav": "cast/selected/53-David.wav",
+        "duration_s": 1.05,
+        "f0_span": 10.21,
+        "f0_median": 103.9,
+        "identity": 0.632,
+        "asr": 1.0,
+        "heard": "Careful three for three.",
+        "score": 0.91261,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 388,
+          "wav": "cast/candidates/53-David-refb-388-4b02f2f56b.wav",
+          "duration_s": 1.05,
+          "f0_span": 10.21,
+          "f0_median": 103.9,
+          "identity": 0.632,
+          "asr": 1.0,
+          "heard": "Careful three for three.",
+          "score": 0.91261
+        },
+        {
+          "ref": "refb",
+          "seed": 3970,
+          "wav": "cast/candidates/53-David-refb-3970-c49e5db518.wav",
+          "duration_s": 1.22,
+          "f0_span": 9.95,
+          "f0_median": 87.9,
+          "identity": 0.574,
+          "asr": 1.0,
+          "heard": "Careful three for three.",
+          "score": 0.88608
+        },
+        {
+          "ref": "amphion",
+          "seed": 388,
+          "wav": "cast/candidates/53-David-amphion-388-c064ef748d.wav",
+          "duration_s": 1.28,
+          "f0_span": 3.74,
+          "f0_median": 89.5,
+          "identity": 0.496,
+          "asr": 1.0,
+          "heard": "Careful three for three.",
+          "score": 0.49393
+        },
+        {
+          "ref": "amphion",
+          "seed": 3970,
+          "wav": "cast/candidates/53-David-amphion-3970-bd74b82828.wav",
+          "duration_s": 1.34,
+          "f0_span": 5.66,
+          "f0_median": 91.9,
+          "identity": 0.523,
+          "asr": 1.0,
+          "heard": "Careful three for three.",
+          "score": 0.60957
+        }
+      ]
+    },
+    {
+      "turn": 54,
+      "speaker": "Andrew",
+      "text": "Same model. Same voice. Same questions. The only thing that changed was a couple of extra seconds — and a little room to think.",
+      "tone": "neutral",
+      "selected": {
+        "ref": "refb",
+        "seed": 395,
+        "wav": "cast/selected/54-Andrew.wav",
+        "duration_s": 6.05,
+        "f0_span": 8.08,
+        "f0_median": 110.2,
+        "identity": 0.884,
+        "asr": 1.0,
+        "heard": "Same model, same voice, same questions.  The only thing that changed was a couple of extra seconds and a little room to think.",
+        "score": 0.94152,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 395,
+          "wav": "cast/candidates/54-Andrew-amphion-395-213a76c07a.wav",
+          "duration_s": 6.47,
+          "f0_span": 6.16,
+          "f0_median": 121.3,
+          "identity": 0.809,
+          "asr": 1.0,
+          "heard": "Same model, same voice, same questions.  The only thing that changed was a couple of extra seconds and a little room to think.",
+          "score": 0.80758
+        },
+        {
+          "ref": "amphion",
+          "seed": 4007,
+          "wav": "cast/candidates/54-Andrew-amphion-4007-660076ce3f.wav",
+          "duration_s": 6.26,
+          "f0_span": 6.37,
+          "f0_median": 117.7,
+          "identity": 0.84,
+          "asr": 1.0,
+          "heard": "Same model, same voice, same questions.  The only thing that changed was a couple of extra seconds and a little room to think.",
+          "score": 0.82897
+        },
+        {
+          "ref": "refb",
+          "seed": 395,
+          "wav": "cast/candidates/54-Andrew-refb-395-dcc170f4ed.wav",
+          "duration_s": 6.05,
+          "f0_span": 8.08,
+          "f0_median": 110.2,
+          "identity": 0.884,
+          "asr": 1.0,
+          "heard": "Same model, same voice, same questions.  The only thing that changed was a couple of extra seconds and a little room to think.",
+          "score": 0.94152
+        },
+        {
+          "ref": "refb",
+          "seed": 4007,
+          "wav": "cast/candidates/54-Andrew-refb-4007-52cba2d1db.wav",
+          "duration_s": 6.08,
+          "f0_span": 6.78,
+          "f0_median": 110.0,
+          "identity": 0.889,
+          "asr": 1.0,
+          "heard": "Same model, same voice, same questions.  The only thing that changed was a couple of extra seconds and a little room to think.",
+          "score": 0.84844
+        }
+      ]
+    },
+    {
+      "turn": 55,
+      "speaker": "David",
+      "text": "And a narrator.",
+      "tone": "soft",
+      "selected": {
+        "ref": "amphion",
+        "seed": 402,
+        "wav": "cast/selected/55-David.wav",
+        "duration_s": 0.96,
+        "f0_span": 6.58,
+        "f0_median": 114.3,
+        "identity": 0.597,
+        "asr": 1.0,
+        "heard": "and a narrator",
+        "score": 0.73004,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "refb",
+          "seed": 402,
+          "wav": "cast/candidates/55-David-refb-402-f129040f2e.wav",
+          "duration_s": 0.98,
+          "f0_span": 4.85,
+          "f0_median": 107.8,
+          "identity": 0.59,
+          "asr": 1.0,
+          "heard": "and a narrator.",
+          "score": 0.60068
+        },
+        {
+          "ref": "refb",
+          "seed": 4044,
+          "wav": "cast/candidates/55-David-refb-4044-1dcdb58371.wav",
+          "duration_s": 1.0,
+          "f0_span": 5.22,
+          "f0_median": 107.1,
+          "identity": 0.57,
+          "asr": 1.0,
+          "heard": "And a narrator.",
+          "score": 0.61977
+        },
+        {
+          "ref": "amphion",
+          "seed": 402,
+          "wav": "cast/candidates/55-David-amphion-402-a22369a482.wav",
+          "duration_s": 0.96,
+          "f0_span": 6.58,
+          "f0_median": 114.3,
+          "identity": 0.597,
+          "asr": 1.0,
+          "heard": "and a narrator",
+          "score": 0.73004
+        },
+        {
+          "ref": "amphion",
+          "seed": 4044,
+          "wav": "cast/candidates/55-David-amphion-4044-820ddfba5c.wav",
+          "duration_s": 0.97,
+          "f0_span": 6.16,
+          "f0_median": 95.7,
+          "identity": 0.551,
+          "asr": 1.0,
+          "heard": "and a narrator.",
+          "score": 0.69463
+        }
+      ]
+    },
+    {
+      "turn": 56,
+      "speaker": "Andrew",
+      "text": "And a narrator.",
+      "tone": "deadpan",
+      "selected": {
+        "ref": "amphion",
+        "seed": 4081,
+        "wav": "cast/selected/56-Andrew.wav",
+        "duration_s": 1.0,
+        "f0_span": 4.7,
+        "f0_median": 118.3,
+        "identity": 0.581,
+        "asr": 1.0,
+        "heard": "and a narrator.",
+        "score": 0.71098,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 409,
+          "wav": "cast/candidates/56-Andrew-amphion-409-22f725c15a.wav",
+          "duration_s": 1.02,
+          "f0_span": 1.83,
+          "f0_median": 115.4,
+          "identity": 0.583,
+          "asr": 1.0,
+          "heard": "And a narrator",
+          "score": 0.4581
+        },
+        {
+          "ref": "amphion",
+          "seed": 4081,
+          "wav": "cast/candidates/56-Andrew-amphion-4081-faa3a1f359.wav",
+          "duration_s": 1.0,
+          "f0_span": 4.7,
+          "f0_median": 118.3,
+          "identity": 0.581,
+          "asr": 1.0,
+          "heard": "and a narrator.",
+          "score": 0.71098
+        },
+        {
+          "ref": "refb",
+          "seed": 409,
+          "wav": "cast/candidates/56-Andrew-refb-409-223a887840.wav",
+          "duration_s": 0.89,
+          "f0_span": 2.62,
+          "f0_median": 112.1,
+          "identity": 0.54,
+          "asr": 1.0,
+          "heard": "And a narrator",
+          "score": 0.53922
+        },
+        {
+          "ref": "refb",
+          "seed": 4081,
+          "wav": "cast/candidates/56-Andrew-refb-4081-26d0cb5da1.wav",
+          "duration_s": 0.87,
+          "f0_span": 3.55,
+          "f0_median": 129.1,
+          "identity": 0.436,
+          "asr": 1.0,
+          "heard": "And a narrator.",
+          "score": 0.60049
+        }
+      ]
+    },
+    {
+      "turn": 57,
+      "speaker": "Marques",
+      "text": "DeepThink with David. Same voice. More going on upstairs.",
+      "tone": "warm",
+      "selected": {
+        "ref": "refa",
+        "seed": 4118,
+        "wav": "cast/selected/57-Marques.wav",
+        "duration_s": 2.51,
+        "f0_span": 10.14,
+        "f0_median": 119.2,
+        "identity": 0.782,
+        "asr": 1.0,
+        "heard": "Deep Think with David, same voice, more going on upstairs.",
+        "score": 0.90467,
+        "clean": true,
+        "chosen_from": "asr-pass"
+      },
+      "candidates": [
+        {
+          "ref": "amphion",
+          "seed": 416,
+          "wav": "cast/candidates/57-Marques-amphion-416-ade3921c90.wav",
+          "duration_s": 3.18,
+          "f0_span": 6.3,
+          "f0_median": 96.3,
+          "identity": 0.785,
+          "asr": 1.0,
+          "heard": "Deep think with David, same voice more going on upstairs.",
+          "score": 0.71007
+        },
+        {
+          "ref": "amphion",
+          "seed": 4118,
+          "wav": "cast/candidates/57-Marques-amphion-4118-9a37c34e68.wav",
+          "duration_s": 3.04,
+          "f0_span": 5.69,
+          "f0_median": 99.1,
+          "identity": 0.791,
+          "asr": 1.0,
+          "heard": "Deep Think with David, same voice, more going on upstairs.",
+          "score": 0.67708
+        },
+        {
+          "ref": "refa",
+          "seed": 416,
+          "wav": "cast/candidates/57-Marques-refa-416-4ec9279bb6.wav",
+          "duration_s": 3.09,
+          "f0_span": 9.98,
+          "f0_median": 109.0,
+          "identity": 0.754,
+          "asr": 1.0,
+          "heard": "Deep Think with David, same voice, more going on upstairs.",
+          "score": 0.89011
+        },
+        {
+          "ref": "refa",
+          "seed": 4118,
+          "wav": "cast/candidates/57-Marques-refa-4118-29f9d7830b.wav",
+          "duration_s": 2.51,
+          "f0_span": 10.14,
+          "f0_median": 119.2,
+          "identity": 0.782,
+          "asr": 1.0,
+          "heard": "Deep Think with David, same voice, more going on upstairs.",
+          "score": 0.90467
+        }
+      ]
+    }
+  ]
+}

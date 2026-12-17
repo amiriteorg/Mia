@@ -455,6 +455,7 @@ def main() -> int:
     if not turns:
         raise SystemExit("script has no turns")
     overlap_mode = show.get("timeline") == "overlap"
+    world_inflect = bool(show.get("world_inflect", True))
     for i, t in enumerate(turns):
         if t.get("speaker") not in VOICE_BASE:
             raise SystemExit(f"turn {i}: unknown speaker {t.get('speaker')!r}")
@@ -473,11 +474,28 @@ def main() -> int:
         if d:
             d.mkdir(parents=True, exist_ok=True)
 
+    # Optional casting pass (studio/fish/cast_takes.py): selected natural takes
+    # override the script's ref/seed and bypass TTS rendering here.
+    cast_turns = None
+    if work is not None and (work / "cast" / "selection.json").exists():
+        cast_file = work / "cast" / "selection.json"
+        cast = json.loads(cast_file.read_text())
+        cast_turns = cast.get("turns", [])
+        if len(cast_turns) != len(turns):
+            raise SystemExit(f"{cast_file}: {len(cast_turns)} cast turns, script has {len(turns)}; "
+                             "rerun studio/fish/cast_takes.py")
+        for i, (entry, t) in enumerate(zip(cast_turns, turns)):
+            if entry.get("speaker") != t["speaker"] or entry.get("text") != t["text"]:
+                raise SystemExit(f"{cast_file}: turn {i} is stale (speaker/text changed); rerun cast_takes.py")
+            if not (work / entry["selected"]["wav"]).exists():
+                raise SystemExit(f"{cast_file}: missing selected take {entry['selected']['wav']}; rerun cast_takes.py")
+        print(f"using cast selection: {cast_file} ({len(cast_turns)} turns)", flush=True)
+
     # Resolve only the references actually requested.
     ref_cache: dict[tuple[str, str], tuple[str, str]] = {}
     turn_ref_names = []
     for i, t in enumerate(turns):
-        refname = t.get("ref", "amphion")
+        refname = cast_turns[i]["selected"]["ref"] if cast_turns else t.get("ref", "amphion")
         turn_ref_names.append(refname)
         key = (t["speaker"], refname)
         if key not in ref_cache:
@@ -488,10 +506,14 @@ def main() -> int:
     for i, t in enumerate(turns):
         spk = t["speaker"]
         refname = turn_ref_names[i]
-        seed = int(t.get("seed", args.seed + i * 7))
         text = clean_for_tts(t["text"])
-        key = hashlib.sha1(f"{spk}|{refname}|{seed}|{text}".encode()).hexdigest()[:10]
-        path = raw_dir / f"{i:02d}-{spk}-{refname}-{seed}-{key}.wav" if raw_dir else None
+        if cast_turns:
+            seed = int(cast_turns[i]["selected"]["seed"])
+            path = work / cast_turns[i]["selected"]["wav"]
+        else:
+            seed = int(t.get("seed", args.seed + i * 7))
+            key = hashlib.sha1(f"{spk}|{refname}|{seed}|{text}".encode()).hexdigest()[:10]
+            path = raw_dir / f"{i:02d}-{spk}-{refname}-{seed}-{key}.wav" if raw_dir else None
         seeds.append(seed)
         texts.append(text)
         cache_paths[i] = path
@@ -538,17 +560,24 @@ def main() -> int:
         fixed_boost = t.get("inflect_boost")
         fixed_boost = float(fixed_boost) if fixed_boost is not None else None
         inflect_scale = float(t.get("inflect_scale", 1.0))
+        inflect_off = {"f0_boost": 1.0, "f0_span_before": None, "f0_span_after": None, "f0_resynth": False}
         if spk in INNER_SPEAKERS:
             target_span = INNER_TARGET_SPAN * inflect_scale
-            y, f0info = inflect_pitch(mono, SR, target_span, max_boost=1.2, fixed_boost=fixed_boost)
+            if world_inflect or fixed_boost is not None:
+                y, f0info = inflect_pitch(mono, SR, target_span, max_boost=1.2, fixed_boost=fixed_boost)
+            else:
+                y, f0info = mono, dict(inflect_off)
             clip = inner_fx(y, SR, seed=seed + 1000)
         else:
             target_span = CORPUS_F0_SPAN[spk] * STYLE_INFLECT_SCALE.get(tone, 1.0) * inflect_scale
             y = expand(mono, dyn, SR) if dyn > 0 else mono
             y = apply_tone(y, tone, SR)
-            y, f0info = inflect_pitch(y, SR, target_span,
-                                       max_boost=float(t.get("inflect_max", 1.5)),
-                                       fixed_boost=fixed_boost)
+            if world_inflect or fixed_boost is not None:
+                y, f0info = inflect_pitch(y, SR, target_span,
+                                           max_boost=float(t.get("inflect_max", 1.5)),
+                                           fixed_boost=fixed_boost)
+            else:
+                f0info = dict(inflect_off)
             clip = to_stereo(y)
         clip = fade(clip, SR, ms_in=6, ms_out=16)
         if abs(gain_db) > 1e-6:
@@ -556,12 +585,22 @@ def main() -> int:
         clips.append(clip)
         if clip_dir is not None:
             sf.write(clip_dir / f"{i:02d}-{spk}.wav", clip, SR, subtype="PCM_16")
-        meta.append({
+        entry = {
             "turn": i, "speaker": spk, "text": t["text"], "ref": refname, "tone": tone,
             "gain_db": round(gain_db, 2), "dyn": round(dyn, 2), "seed": seed,
             "words": len(texts[i].split()), "audio_s": round(len(clip) / SR, 3),
             "target_f0_span": round(target_span, 2), **f0info,
-        })
+        }
+        if cast_turns:
+            sel = cast_turns[i]["selected"]
+            entry.update({
+                "cast_score": sel.get("score"),
+                "cast_asr": sel.get("asr"),
+                "cast_identity": sel.get("identity"),
+                "cast_f0_span": sel.get("f0_span"),
+                "cast_candidates": len(cast_turns[i].get("candidates", [])),
+            })
+        meta.append(entry)
         if gen_s is not None:
             print(f"  {i:02d} {spk:7} {refname:7} {len(clip)/SR:5.2f}s  {label}  {texts[i][:52]}", flush=True)
 

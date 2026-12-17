@@ -5,10 +5,17 @@ Waveform voice clones. David answers three trick questions twice — fast
 (instinct, no thinking) and careful (real `<think>` trace, narrated by Andrew
 through an "inside David's head" effect) — then gives the answer.
 
+- **v4, the casting pass — cake and eat it:** `samples/fish-realtime/deepthink-with-david-v4.m4a`
+  — 2:52, v2 acting/timeline + v3 wording, but inflection comes from
+  auditioning straight TTS takes across host references and seeds (ASR,
+  natural f0 span, ECAPA identity) instead of processing the voice. No WORLD
+  vocoder on any selected take. Script: `deepthink-with-david-v4.json`;
+  casting: `cast_takes.py`. Report: `reports/deepthink-with-david-v4.md`.
 - **v3, the inflection pass:** `samples/fish-realtime/deepthink-with-david-v3.m4a`
   — 2:55, v2 dialogue/timeline plus per-line pitch-contour widening toward
   each host's corpus f0 span. Script: `deepthink-with-david-v3.json`.
-  Report: `reports/deepthink-with-david-v3.md`.
+  Report: `reports/deepthink-with-david-v3.md`. (WORLD cost voice identity;
+  kept for comparison, superseded by v4.)
 - **v2, the acting pass:** `samples/fish-realtime/deepthink-with-david-v2.m4a`
   — 2:55, looser dialogue, overlaps/interruptions, alternate references,
   per-line tone/level/dynamics. Script: `deepthink-with-david-v2.json`.
@@ -17,7 +24,7 @@ through an "inside David's head" effect) — then gives the answer.
   same real Fish takes, flatter assembly. Script: `deepthink-with-david.json`.
   Report: `reports/deepthink-with-david.md`.
 
-Raw evidence for all three lives in `reports/deepthink-with-david*/`.
+Raw evidence for all four lives in `reports/deepthink-with-david*/`.
 
 ## Cast and references
 
@@ -120,6 +127,59 @@ on a turn, or re-render v2 JSON unchanged.
 `build_show.py` applies, in order: raw trim → dynamics expansion → tone color →
 WORLD inflection (if needed) → 5 ms/16 ms fades → gain (`Inner` instead gets
 inflection → filter+stereo reverb FX) → mix.
+
+## Casting natural inflection (v4)
+
+WORLD bought f0 span by resynthesising the voice, which cost quality. v4 gets
+inflection at **generation time** instead — no vocoder, waveforms untouched:
+
+```sh
+.venv/bin/python studio/fish/cast_takes.py \
+  studio/fish/deepthink-with-david-v4.json --work /tmp/deepthink-v4-work
+.venv/bin/python studio/fish/build_show.py \
+  studio/fish/deepthink-with-david-v4.json --work /tmp/deepthink-v4-work \
+  --out /tmp/deepthink-v4-raw.wav
+```
+
+`cast_takes.py` generates candidate takes for every turn across the host's
+safe references and seeds (default 2 refs × 2 seeds; Inner 1 ref × 4 seeds —
+232 candidates for v4), then evaluates each with:
+
+- **ASR match** (Parakeet, padded; contractions/"DeepThink"/"alright" normalised;
+  anything below 0.86 is rejected, with extra seeds if nothing passes);
+- **natural f0 span** (p10–p90 st from a WORLD *analysis*-only harvest; no
+  synthesis);
+- **ECAPA speaker cosine** to corpus anchors (for clips ≥ 0.8 s; downweighted
+  on short lines where embeddings are noisy);
+- **duration** sanity (runaway guard already rejects loops).
+
+Takes are scored toward the same host/style targets as v3: width up to 1.15×
+target earns full credit, flat takes get partial credit, over-wide takes
+(> 1.30× target) are penalised. The best take per turn goes to
+`<work>/cast/selected/` with full candidate metrics in
+`<work>/cast/selection.json`. `build_show.py --work` picks that up
+automatically and skips TTS; the JSON sets `"world_inflect": false` so no WORLD
+is applied. It also works for any script using the same turn format.
+
+v4 results on the final mix (same measurements as v2/v3):
+
+| | real corpus | v2 | v3 (WORLD) | **v4 (cast)** |
+|---|---:|---:|---:|---:|
+| Marques f0 span | 9.62 st | 7.49 | 8.76 | **10.84** |
+| Andrew f0 span | 7.45 st | 4.56 | 6.82 | **6.51** |
+| David f0 span | 9.39 st | 6.62 | 8.55 | **9.22** |
+| Inner f0 span | 6.0 target | 5.58 | 5.90 | 6.19 |
+| voices pooled | — | 6.54 | 7.92 | **8.10** |
+| identity (Marques/Andrew/David) | — | .626/.648/.587 | .591/.621/.564 | **.632/.663/.586** |
+| voices identity mean | — | 0.615 | 0.587 | **0.620** |
+
+So v4 matches v3's inflection (slightly wider overall) while identity is
+**above v2** — because every selected waveform is plain Qwen3-TTS output. Cast
+picks: Marques refa 16 / amphion 1, David refb 15 / amphion 8, Andrew amphion
+7 / refb 7, Inner amphion 4; 58/58 selected takes were ASR-clean, and no
+selected line exceeded 16.5 st. Trade-off: per-turn f0 span is linear with
+4 candidates; more seeds/refs or relaxed `min_asr` changes the pool. See
+`reports/deepthink-with-david-v4.md` for numbers and caveats.
 In overlap mode, a turn after a ding can start at `gap_before: -0.22`, riding
 the decaying bell; `gap_before: -0.22` after an Inner line starts the reply in
 the reverb tail, after the dry words have finished.
@@ -127,27 +187,32 @@ the reverb tail, after the dry words have finished.
 ## Render
 
 ```sh
-# v3 inflection pass
+# v4: cast natural takes, then build the raw mix (no WORLD on voices)
+.venv/bin/python studio/fish/cast_takes.py \
+  studio/fish/deepthink-with-david-v4.json --work /tmp/deepthink-v4-work
 .venv/bin/python studio/fish/build_show.py \
-  studio/fish/deepthink-with-david-v3.json \
-  --work /tmp/deepthink-v3-work --out /tmp/deepthink-v3-raw.wav
+  studio/fish/deepthink-with-david-v4.json --work /tmp/deepthink-v4-work \
+  --out /tmp/deepthink-v4-raw.wav
 ```
 
-Takes are cached in `--work/raw` keyed by voice + ref + seed + text, so acting,
-inflection or mix edits and single-line seed changes don't re-render TTS
-(only the fast processing/scheduling pass reruns). `--work/timeline.json`
-records every clip/SFX start/end, ref, tone, gain, seed and f0 boost. Master
-to 48 kHz AAC with two-pass `loudnorm`:
+Candidates are cached in `--work/cast/candidates` keyed by turn/ref/seed/text;
+TTS takes in `--work/raw` keyed by voice + ref + seed + text, so acting, mix or
+single-line changes don't re-render everything. `--work/timeline.json` records
+every clip/SFX start/end, ref, tone, gain, seed, cast score and f0 info.
+Master to 48 kHz AAC with two-pass `loudnorm`:
 
 ```sh
-ffmpeg -y -i /tmp/deepthink-v3-raw.wav \
-  -af "loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=-19.89:measured_TP=-0.26:measured_LRA=9.30:measured_thresh=-30.26:offset=0.67:linear=true,aresample=48000" \
+ffmpeg -y -i /tmp/deepthink-v4-raw.wav \
+  -af "loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=-19.26:measured_TP=0.26:measured_LRA=10.30:measured_thresh=-29.82:offset=0.97:linear=true,aresample=48000" \
   -ar 48000 -c:a aac -b:a 256k -movflags +faststart out.m4a
 ```
 
-(The measured values come from the first-pass `loudnorm` run; they are saved
-in `reports/deepthink-with-david-v3/loudnorm-pass1.json`. For v2 the values
-are `-19.75 / -0.23 / 9.60 / -30.13 / 0.61`.)
+(Measured values come from the first-pass `loudnorm` run and are saved in
+`reports/deepthink-with-david-v4/loudnorm-pass1.json`; raw true peak is
+slightly over 0 dBFS before limiting because of float overlap sums, loudnorm
+brings it to −1.4 dBFS. v3 values: `-19.89 / -0.26 / 9.30 / -30.26 / 0.67`;
+v2: `-19.75 / -0.23 / 9.60 / -30.13 / 0.61`.) For v3, `build_show.py` alone
+renders the WORLD-inflected version without a casting pass.
 
 ## Production notes
 
