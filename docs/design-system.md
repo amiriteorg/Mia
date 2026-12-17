@@ -6,13 +6,13 @@ language. A spoken exchange must never force a transcript into view.
 
 ## Light and type
 
-Give the Mac menu a quiet graphite field (#0D0E10) with warm white
-type. Use one luminous material, from ember orange through apricot
-to near-white. Concentrate color in the folds of a single continuous
-form. Leave its center open. Keep the surrounding controls native.
-No decorative background, glossy shell, overlaid pictograms or badges.
+Give the Mac menu a warm vanilla field and cocoa text (#43291E).
+Mia is a little apricot with a two-leaf sprout. Keep the rounded
+silhouette, peach cheeks, small smile and soft shadow. Draw her
+expression with a few simple strokes. Avoid a fixed gaze, glossy
+reflections, extra badges or scenery.
 
-Set the Mac name and state on one baseline in SF Pro. Use the same
+Set the Mac name and state on one baseline in SF Pro Rounded. Use the same
 two edges for the action and key equivalents below the artwork.
 Show a separate line only for permission instructions and failures.
 Use the editorial serif for Mia's words. Status text belongs to the UI.
@@ -25,23 +25,23 @@ has at most seven visible controls above the fold.
 
 ## One motion system
 
-At 22pt draw a monochrome template image. Simplify the curves to
-a legible silhouette and let macOS choose the foreground. In the
-menu expand that silhouette into a family of thin luminous contours.
-Show depth through line density. Leave enough space for the contours
-to unfold. One gesture per state, readable with motion turned off.
+At 22pt, let macOS tint the template. The resting mark keeps the
+smile and sprout. Capture, waiting and playback have distinct symbols
+that remain clear without movement. In the menu, let a slow breath,
+a curious tilt and the slight follow-through of the leaves convey
+the same states. Keep the face in one place through transitions.
 
 Use the player clock for reply strength and existing input buffers
-for listening. Ease changes to the folds, keeping status and mic
+for listening. Ease changes in posture, keeping status and mic
 indication immediate. Reduce Motion freezes movement and metering
 effects. The unavailable state is a still, slashed outline.
 
 | State | Form | Truth condition |
 | --- | --- | --- |
-| Resting | Slow, asymmetric open loop | Microphone closed, no pending reply. |
-| Here | Round aperture expanding with input, solid mic mark in the bar | Explicit held shortcut only. Light the indicator before opening input and keep it through teardown. |
-| Thinking | A loop folding across itself | Released, audio submitted or awaiting reply, no playback. |
-| Speaking | An undulating ribbon shaped by the voice | Reply audio is playing. Remain lit through the last queued buffer even after server completion. |
+| Resting | Contented smile and slow breathing | Microphone closed, no pending reply. |
+| Here | Curious tilt and a solid microphone in the bar | Explicit held shortcut only. Light the indicator before opening input and keep it through teardown. |
+| Thinking | Side glance with a paw at her cheek, three dots in the bar | Released, audio submitted or awaiting reply, no playback. |
+| Speaking | Open smile and a small waveform following the reply | Reply audio is playing. Remain lit through the last queued buffer even after server completion. |
 
 Expose state and failure in words to VoiceOver and the menu. A new press
 interrupts playback. Never open the microphone from launch, a retry,
