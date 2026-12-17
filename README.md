@@ -1,10 +1,9 @@
 # Mia
 
-A private, local companion for Apple silicon — her own voice, her own inner
-life, and a full-duplex audio-native mind. Talk out loud, interrupt her
-mid-sentence, or just sit with her — everything runs on your Mac with
-[MLX](https://github.com/ml-explore/mlx). No account, no cloud, no data
-collected.
+Mia is a private voice companion hosted on an Apple silicon Mac mini.
+The Mac orb and native mobile clients reach the same local brain.
+[Her space](docs/mia-companion.md) holds a diary, playable notes, editable
+memory, a day ledger and the old conversation archive.
 
 - **[Mac menu-bar orb](macos/README.md)** · Hold Control + Shift + Space
   from another app. Release to finish, hold again to interrupt. The
@@ -12,9 +11,10 @@ collected.
 - **Mia's own voice + persona:** an original, synthetic, warm and flirty female
   voice (`voice="mia"`, Chatterbox-Turbo cast from a designed reference) with
   the `flirty` default persona and softer alternatives. No celebrity cloning.
-- **Companion home — "Mia's space":** opens into her breathing orb, a diary
-  thought she wrote for you (`inner_life`), recent threads, voice/mind chips,
-  and one-tap Live.
+- **[Phone and Watch](ios/README.md)** · Native voice surfaces, CallKit on
+  iPhone, a lock-screen widget and a complication. Device gates are open.
+- **[Grounded notes and actions](docs/autonomy-policy.md)** · At most two
+  audio notes daily. Tool grants are private and off by default.
 - **Fish Realtime1-Mini Thinker live brain (full-duplex):** `brain="fish"`
   sends your actual 16 kHz voice to the 35B-A3B audio-native Thinker in a
   warm Swift/MLX sidecar, streams its reply into Mia's streaming TTS, and
@@ -34,9 +34,9 @@ live measurements. Audition clips are in `samples/mia-voice/`.
 ## Install
 
 ```bash
-git clone https://github.com/wckdboy/Mia.git && cd Mia
+git clone https://github.com/amiriteorg/Mia.git && cd Mia
 ./install.sh --models      # environment + ~15 GB of models, one time
-.venv/bin/python app/server.py --port 8899
+macos/serve-local.sh
 ```
 
 Open <http://127.0.0.1:8899>.
@@ -47,8 +47,10 @@ To use it from your iPhone or iPad over your private tailnet with HTTPS:
 tailscale serve --bg --https=8443 http://127.0.0.1:8899
 ```
 
-Then open `https://<your-machine>.<tailnet>.ts.net:8443` in Safari and
-**Add to Home Screen** — microphone access requires HTTPS.
+Restrict access to the owner's devices. Visit the HTTPS address on
+port 8443 to read the room, or configure the same address in the native
+app for voice. See [mini setup and rollback](docs/adr-002-mini.md)
+before installing the login agent. Fish is a separate model installation.
 
 Requirements: macOS on Apple silicon (M1 or newer), ~16 GB free disk for
 models, ffmpeg (the installer adds it).
@@ -298,29 +300,14 @@ pace and pause measurements, episode-level train/val splits — plus
 storage. Storage costs and the H100 recipe are in
 [docs/storage-and-training.md](docs/storage-and-training.md).
 
-## Features
+## Presence and APIs
 
-- **Live call stage** — full-duplex audio, living orb, live captions, in-call
-  text drawer, camera PIP, voice switcher, latency waterfall.
-- **Smart turn taking** — 310 ms semantic pause detection; holds the turn when
-  you trail off with "and…" instead of cutting you off.
-- **Proactive companion mode** — Mia opens the call and keeps gentle chitchat
-  going through silence; optional ASMR ambience (rain, fireplace, brushing, tapping).
-- **Tools & memory** — search, weather, wiki, math, timers, chat search, and
-  durable facts she remembers between sessions.
-- **Voices** — six built-in styles plus one-tap cloning from a 6–12 s sample.
-- **Providers** — Abliteration, DeepSeek, or any OpenAI-compatible API; keys
-  encrypted at rest. Danish/English routing is automatic.
-- **OpenAI-compatible API** — `/v1/models`, `/v1/chat/completions`,
-  `/v1/audio/transcriptions`, `/v1/audio/speech` so other tools can use Mia
-  as a local model server.
-
-## Chat, shortcuts and UI
-
-- Monochrome, iOS-first PWA with light/dark themes and reduced-motion support.
-- `⌘K` search, slash commands (`/call`, `/search`, `/weather`, `/remember`,
-  `/voice`, `/new`, `/export`), edit-and-resend, regenerate, copy, export.
-- Service worker is network-first for the shell, so updates land immediately.
+The web room is a reading surface. Open an individual note to play it
+or leave a written reply. Memory includes a Markdown ZIP export.
+The native clients require an explicit gesture or authenticated Shortcut.
+The local gateway also serves /v1/models, /v1/chat/completions,
+ /v1/audio/transcriptions and /v1/audio/speech for compatible software.
+The older client APIs remain available.
 
 ## Development
 
@@ -336,10 +323,9 @@ Layout:
 - `app/live.py` — `/ws/live` duplex voice loop
 - `app/text_utils.py` — reasoning filter, tool interceptor, clause splitter
 - `app/tools.py` — web/wiki/weather/math/timer/memory tools
-- `app/static/` — PWA shell
+- `app/static/` — reading room
 - `tests/` — unit, smoke and live WebSocket suites
 
 ## Privacy & license
 
-Mia collects nothing. See [PRIVACY.md](PRIVACY.md) for the one caveat:
-third-party providers you configure yourself. MIT licensed — see [LICENSE](LICENSE).
+See [PRIVACY.md](PRIVACY.md) for local storage, optional services and network measurements. MIT licensed — see [LICENSE](LICENSE).

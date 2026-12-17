@@ -92,3 +92,9 @@ with the local server listening.
 ```sh
 /usr/bin/sandbox-exec -f macos/local-server.sb .venv/bin/python tests/check_orb_sandbox.py
 ```
+
+For the persistent mini configuration see [ADR 002](../docs/adr-002-mini.md).
+The menu opens Her space, offers playback for an eligible voice note,
+and keeps that note as context for the next hold within two minutes.
+The agent starts the gateway on login. The visible menu accessory still
+needs to be running in the user's graphical session.

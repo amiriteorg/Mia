@@ -8,18 +8,15 @@ usage tracking in Mia. Nothing is ever sent to us.
 
 ## What stays on your machine
 
-Everything, by default:
+The mini handles inference, recognition, synthesis and conversation
+storage. Native clients stream speech over the selected connection.
+The room cannot open the camera or microphone. The private state root
+under Library/Application Support/Mia holds notes, ledger, intentions,
+grants and a separate Git history of Markdown memories. Transcripts and
+the existing diary remain in app/medvoice.db. Avoid sharing the checkout
+or state directory with another user.
 
-- Microphone and camera input
-- Audio recordings and live PCM streams
-- Transcripts and chat messages
-- Conversations, memories, voice clones and settings
-- All model inference (speech recognition, language model, speech synthesis)
-
-These live in a SQLite database on your computer (`app/medvoice.db`) and in
-local model files under `models/`. They are never uploaded.
-
-## The one exception: providers you configure yourself
+## Optional providers
 
 Mia can optionally talk to third-party, OpenAI-compatible model providers
 (for example Abliteration, DeepSeek, or OpenAI). This is **off by default**.
@@ -31,8 +28,7 @@ If — and only if — you add a provider and select it for a conversation:
 - audio is **not** sent to providers; speech recognition always stays local.
 
 Provider API keys are stored encrypted (Fernet/AES) in the local database;
-the encryption key never leaves your machine. Remove a provider in Settings
-to delete its stored key.
+the encryption key never leaves your machine. The legacy provider API can remove a stored provider.
 
 ## Network access
 
@@ -69,15 +65,31 @@ proxies running on loopback or unrelated system services.
 
 ## Access control
 
-Mia binds to loopback and is normally exposed only inside your private
-Tailscale tailnet over HTTPS. It is not a public service; the operator of the
-machine controls who can reach it.
+The tested agent binds loopback. Restrict any Tailscale Serve route
+to the owner's devices. There is no independent account login.
+Network access confers access to the private API, including pause and
+resume. Browser origin checks and the control header do not authenticate
+the owner. Do not expose this service publicly. No browser endpoint may
+grant tool permissions.
 
-## Data deletion
+## Phone and Watch
 
-Delete a conversation in the app to remove it from the database. Delete
-`app/medvoice.db` to remove everything at once. Voice clones and downloaded
-models live under `models/` and can be deleted the same way.
+CallKit activation follows an explicit call request. The watch stops
+capture when its scene becomes inactive. Pairing and timeline snapshots
+use local preferences. Lock-screen thoughts are opt-in. The optional
+push helper contacts Apple with an app ID, device token, generic alert
+and note identifier. The notification extension downloads audio directly
+from the mini. The system can retain notification attachments. No push
+credential or remote feed is needed for local Mac use.
+
+## Data removal
+
+Removing an active memory leaves older versions in private Git history.
+The room export contains current records. Removing a conversation through
+the legacy API does not erase its diary summaries, derived memories,
+personal backups, trace history or audio notes. The reading archive is
+read-only. See the [state layout](docs/adr-002-mini.md) before retiring
+the installation.
 
 ## Questions
 
@@ -114,3 +126,15 @@ menu controls counted 66 snapshots, all 66 with the native process,
 output. This covers the recorded client path and the sampled processes.
 It does not establish physical microphone behavior or continuous
 isolation. See [measurements](reports/mac-presence.md).
+
+
+### Internal mini deployment · December 17
+
+Two runs of the restricted recorded-turn probe produced 65 and 54
+snapshots, 198 and 164 loopback rows, and zero other rows each. The
+second run saw a native process in 51 snapshots. In a separate live
+room visit, Chromium and WebKit each recorded zero non-loopback page
+requests. The API returned private, no-store and rejected an unrelated
+browser origin. No physical input was captured. These measurements do
+not cover device calls, Tailscale relay, APNs, every process, transient
+connections or external tool egress. Those checks remain open.

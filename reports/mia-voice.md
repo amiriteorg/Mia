@@ -162,3 +162,11 @@ MIA_FISH_DEBUG=1 .venv/bin/python app/server.py --port 8899
 curl -s http://127.0.0.1:8899/api/voices | python3 -m json.tool | head
 curl -s http://127.0.0.1:8899/api/mia/home | python3 -m json.tool | head
 ```
+
+## December 17 · internal mini
+
+The two warm Fish replay probes reached first scheduled audio in 487
+and 466 ms. Deep took 888 and 786 ms. Playback was muted. No physical
+barge-in, blind winner, margin, long-session drift or cellular result
+can be inferred. See [conditions](presence.md) and the [isolated test
+note](mia-note-fixture.m4a).

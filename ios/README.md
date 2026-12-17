@@ -32,3 +32,15 @@ negative signal. No inline voice response. A lost relay attempt is logged
 as unconfirmed and never retried automatically. The recording remains in the
 room. Test the real device, Focus, relay RTT, call interruptions, lock-screen
 audio, signing and notification behavior before enabling everyday use.
+
+## Watch and Shortcuts
+
+The Wrist scheme builds a standalone watchOS app and circular light.
+The watch needs its own reachable HTTPS route to the mini. The dot
+reflects only a recent reachability sample. A tap requests a foreground
+voice turn. Losing focus stops capture. Direct routing from Watch to the
+mini has not been demonstrated. A paired iPhone relay may be needed.
+
+The phone provides Talk to Mia and Call Mia App Shortcuts. These are
+system invocations. No custom background listener is installed. Actual
+earbud and car invocation, including unlock behavior, remain unverified.
