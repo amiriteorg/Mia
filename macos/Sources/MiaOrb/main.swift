@@ -18,6 +18,7 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
   private var menuOpen = false
   private var timerRate = 0.0
   private var previousTime = ProcessInfo.processInfo.systemUptime
+  private var previousLight: Light?
   private var changedAt = 0.0
   private var phase = 0.0
   private var strength = 0.0
@@ -29,6 +30,8 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let menu = NSMenu()
     menu.delegate = self
     let header = NSMenuItem()
+    art.setAccessibilityElement(true)
+    art.setAccessibilityRole(.image)
     header.view = art
     menu.addItem(header)
     menu.addItem(status)
@@ -135,7 +138,7 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
     switch AVCaptureDevice.authorizationStatus(for: .audio) {
     case .notDetermined:
-      show(.resting, "Allow microphone access, then hold again")
+      show(.resting, "Allow microphone access, then hold again", detail: true)
       AVCaptureDevice.requestAccess(for: .audio) { granted in
         Task { @MainActor in
           if self.turn == nil {
@@ -147,7 +150,7 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
     case .authorized:
       let current = Turn(gateway: gateway)
       turn = current
-      current.onState = { [weak self] in self?.show($0, $1) }
+      current.onState = { [weak self] in self?.show($0, $1, detail: $1.contains("fallback")) }
       current.onFinish = { [weak self] reason in
         self?.turn = nil
         self?.show(.resting, reason ?? "Resting", error: reason != nil)
@@ -175,14 +178,17 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
     if let key { UnregisterEventHotKey(key) }
   }
 
-  private func show(_ state: Light, _ label: String, error: Bool = false) {
+  private func show(_ state: Light, _ label: String, error: Bool = false, detail: Bool = false) {
     if light != state {
+      previousLight = light
       changedAt = ProcessInfo.processInfo.systemUptime
       strength = 0
     }
     light = state
     unavailable = error
     status.title = label
+    status.isHidden = !error && !detail
+    art.setAccessibilityLabel("Mia, \(label). \(shortcut)")
     item.button?.toolTip = "Mia · \(label) · \(shortcut)"
     item.button?.setAccessibilityLabel("Mia, \(label). \(shortcut)")
     draw(force: true)
@@ -191,20 +197,19 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
   private func draw(force: Bool = false) {
     guard let button = item.button else { return }
     let still = unavailable || NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
-    let dark = button.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
     schedule(still: still)
     let now = ProcessInfo.processInfo.systemUptime
     let dt = min(now - previousTime, 0.12)
     previousTime = now
     let level = still ? 0 : (turn?.level ?? 0)
     strength += (level - strength) * (1 - exp(-dt / (level > strength ? 0.036 : 0.15)))
-    phase += dt * (light == .resting ? 0.92 : 2.45)
+    phase += dt * (light == .resting ? 0.82 : 1.64)
     let age = now - changedAt
     let swell = still ? 0.0 : 1.8 * exp(-age * 7) * sin(age * 14)
     let orb = Orb(
       state: light, time: still ? 0 : phase, level: still ? 0 : strength,
-      swell: swell, unavailable: unavailable)
-    button.image = orb.image(dark: dark)
+      swell: swell, unavailable: unavailable, origin: still ? nil : previousLight, age: age)
+    button.image = orb.image()
     art.orb = orb
     if menuOpen { art.needsDisplay = true }
     if force { button.displayIfNeeded() }

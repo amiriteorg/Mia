@@ -66,9 +66,9 @@ login item was enabled.
 
 ## Orb motion verification · 2026-12-17
 
-The [status item proof](../docs/design/orb-states.png) uses 22-point
-icons on dark and light backgrounds. The [motion study](../docs/design/mia-motion.mp4)
-renders 180 frames at 30 fps with synthetic input and output levels.
+The [glass version](../docs/design/orb-glass.png) used 22-point
+icons on dark and light backgrounds. Its original study rendered
+180 frames at 30 fps with synthetic input and output levels.
 The menu bar targets 10 fps at rest and 30 fps during a turn or with
 the menu open. These are timer settings, not measured display rates.
 
@@ -92,3 +92,14 @@ The first request had a long delay. The capture does not establish
 its cause. Across 231 network samples, the probe counted 610 loopback
 rows and zero other rows. This run covers muted output only. The
 physical mic, audible synchrony and workday gates remain open.
+
+## Contour revision · 2026-12-17
+
+The [updated icons](../docs/design/orb-states.png) show the template
+silhouettes against two backgrounds. The [motion study](../docs/design/mia-motion.mp4)
+now follows one turn at 30 fps for 300 frames. Each of four states lasts
+2.5 seconds, including 440 ms for the contours to change shape. The
+label and small mark change at the beginning of each transition.
+Timings and voice levels in the video are simulated. The playback
+capture above tested the same audio path on the previous design.
+Owner review and physical microphone verification are still open.

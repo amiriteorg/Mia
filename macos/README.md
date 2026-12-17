@@ -18,24 +18,26 @@ open -g build/Mia.app
 
 Hold **Control + Shift + Space** in any app. On first use, allow microphone
 access, release the keys and press again. The permission callback cannot
-start a recording. The mint ring and bright core mark the mic hold. Release to
+start a recording. A solid dot marks the mic hold. Release to
 close input and finish your turn. Hold again during a reply to interrupt.
 The menu offers Stop and Quit. A slashed light means something failed.
 Hover or open the menu for the reason. No login item is registered.
 
 ![Four states on dark and light backgrounds](../docs/design/orb-states.png)
 
-Click the orb to see a larger version in the menu. From left to right
-the icon shows drifting cyan and violet at rest, a mint ring while
-listening, three orbiting lights while thinking and a coral waveform
-during playback. The ring follows input strength. The wave follows
-the audio player's clock, even when Fish sends a whole phrase at once.
-macOS Reduce Motion keeps the four shapes still.
+Click the menu-bar mark for a larger view. The four shapes above use
+the system foreground. At rest two outlines move slowly. A solid dot
+marks active input, a folded loop signals thinking and a wave follows
+playback. In the menu, 47 fine copper curves open with your voice and
+unroll into a wave with Mia’s. The player clock drives the wave even
+when Fish sends a whole phrase at once. Reduce Motion freezes the
+curves. Labels and the menu-bar mark always change immediately.
 
-Compare the [previous design](../docs/design/orb-before.png) with the
-[six-second motion study](../docs/design/mia-motion.mp4). The study uses
-the native renderer with simulated levels to show all four states
-together. See the [design system](../docs/design-system.md).
+Compare the [first design](../docs/design/orb-before.png) and the
+[glass version](../docs/design/orb-glass.png) with the
+[ten-second motion study](../docs/design/mia-motion.mp4). The study uses
+the native renderer with simulated levels and turn timing. See the
+[design system](../docs/design-system.md).
 
 ## Boundaries
 
