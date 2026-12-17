@@ -1,0 +1,445 @@
+{
+  "text": "Okay, so new experiment, same brain, same ears, same voice, two gears.  Fast and careful.  Fast and careful, fast doesn't think.  Careful takes a while.  He's gonna narrate, isn't he?  Somebody has to read what's in your head.  It's not a fun place.  Three questions.  First answer comes fast.  Second one gets to think.  Andrew reads the thinking.  Let's go.  A farmer has seventeen sheep, all but nine run away.  How many are left?  Don't think, just answer eight sheep are left.  Eight, he said, eight.  I stand by it.  No, you won't Okay.  Take a second.  Okay.  Okay, thinking.  All but nine run away means nine remain.  Let's parse all but nine runaway.  All except nine run away.  So nine are left.  Answer nine sheep.  Nine sheep are left.  There it is.  Took the scenic route.  I got there.  We heard Okay, a snail climbs three meters up a wall every day and slips back two meters every night, ten meter wall.  How many days No thinking.  It takes six days to reach the top.  Each day the snail gains a net one meter, three meters climbed, minus two meters slipped back.  But on the final day it reaches eight meters and climbs the last two meters without slipping back.  Completing the ten meter wall in six days.  Six?  No.  Six days.  It was a very clean proof.  It was a very confident proof.  All right, think about this one.  I'm thinking.  We need to answer classic snail problem.  Need be careful.  It climbs three meters each day and slips back two each night.  Net per full day and night is one meter, but on the final day it reaches the top before after seven days and nights.  It's at seven meters.  On day eight it starts at seven meters, climbs three to ten meters and reaches the top.  So eight days.  Eight days.  Each full day and night cycle gains the snail a net one meter.  After seven days and nights, it's at seven meters.  On the eighth day, it climbs three meters from seven meters and reaches ten.  No slipping back that night.  The last day gets everybody it got me twice.  We're moving on.  Last one.  How many times can you subtract five from twenty-five?  No thinking.  You can subtract five from twenty-five, exactly five times, because after each subtraction, the result drops to zero.  Twenty-five, twenty, fifteen, ten, five, then zero.  Once it reaches zero, you cannot take away another five without going negative.  So the answer is five.  Nope.  What do you mean nope?  Nope.  It's a wording question.  I hate these.  Just think about it.  Classic.  You can subtract five from twenty-five five times, then it's zero.  But trick after the first subtraction, the number's twenty, not twenty-five.  So from twenty-five only once, actually.  You can do it once to get twenty.  After that, you're subtracting from twenty, not from twenty-five.  So the answer is once.  Once, because after that, you're subtracting from 20, not from 25.  Once there he is.  I'd argue I taught myself with an audience.  With an audience.  So fast, zero for three.  Careful, three for three.  Same model, same voice, same questions.  The only thing that changed was a couple of extra seconds and a little room to think.  And a narrator.  And a narrator.  Deep think with David, same voice more going on upstairs.",
+  "sentences": [
+    {
+      "start": 2.0,
+      "end": 6.32,
+      "text": " Okay, so new experiment, same brain, same ears, same voice, two gears."
+    },
+    {
+      "start": 6.32,
+      "end": 7.68,
+      "text": " Fast and careful."
+    },
+    {
+      "start": 7.68,
+      "end": 9.68,
+      "text": " Fast and careful, fast doesn't think."
+    },
+    {
+      "start": 9.68,
+      "end": 10.72,
+      "text": " Careful takes a while."
+    },
+    {
+      "start": 10.72,
+      "end": 12.0,
+      "text": " He's gonna narrate, isn't he?"
+    },
+    {
+      "start": 12.0,
+      "end": 13.440000000000001,
+      "text": " Somebody has to read what's in your head."
+    },
+    {
+      "start": 13.440000000000001,
+      "end": 14.799999999999999,
+      "text": " It's not a fun place."
+    },
+    {
+      "start": 14.8,
+      "end": 15.68,
+      "text": " Three questions."
+    },
+    {
+      "start": 15.68,
+      "end": 16.96,
+      "text": " First answer comes fast."
+    },
+    {
+      "start": 16.96,
+      "end": 18.16,
+      "text": " Second one gets to think."
+    },
+    {
+      "start": 18.16,
+      "end": 19.36,
+      "text": " Andrew reads the thinking."
+    },
+    {
+      "start": 19.36,
+      "end": 20.0,
+      "text": " Let's go."
+    },
+    {
+      "start": 20.16,
+      "end": 23.759999999999998,
+      "text": " A farmer has seventeen sheep, all but nine run away."
+    },
+    {
+      "start": 23.759999999999998,
+      "end": 24.64,
+      "text": " How many are left?"
+    },
+    {
+      "start": 24.64,
+      "end": 27.2,
+      "text": " Don't think, just answer eight sheep are left."
+    },
+    {
+      "start": 27.200000000000003,
+      "end": 28.4,
+      "text": " Eight, he said, eight."
+    },
+    {
+      "start": 28.4,
+      "end": 29.36,
+      "text": " I stand by it."
+    },
+    {
+      "start": 29.36,
+      "end": 30.8,
+      "text": " No, you won't Okay."
+    },
+    {
+      "start": 30.8,
+      "end": 31.84,
+      "text": " Take a second."
+    },
+    {
+      "start": 31.84,
+      "end": 32.39999999999999,
+      "text": " Okay."
+    },
+    {
+      "start": 32.4,
+      "end": 33.68,
+      "text": " Okay, thinking."
+    },
+    {
+      "start": 33.68,
+      "end": 36.64000000000001,
+      "text": " All but nine run away means nine remain."
+    },
+    {
+      "start": 36.64,
+      "end": 38.72,
+      "text": " Let's parse all but nine runaway."
+    },
+    {
+      "start": 38.96,
+      "end": 40.32,
+      "text": " All except nine run away."
+    },
+    {
+      "start": 40.32,
+      "end": 41.199999999999996,
+      "text": " So nine are left."
+    },
+    {
+      "start": 41.2,
+      "end": 42.48,
+      "text": " Answer nine sheep."
+    },
+    {
+      "start": 42.480000000000004,
+      "end": 43.92,
+      "text": " Nine sheep are left."
+    },
+    {
+      "start": 43.92,
+      "end": 44.64,
+      "text": " There it is."
+    },
+    {
+      "start": 44.64,
+      "end": 45.68,
+      "text": " Took the scenic route."
+    },
+    {
+      "start": 45.68,
+      "end": 46.720000000000006,
+      "text": " I got there."
+    },
+    {
+      "start": 46.72,
+      "end": 54.64,
+      "text": " We heard Okay, a snail climbs three meters up a wall every day and slips back two meters every night, ten meter wall."
+    },
+    {
+      "start": 54.64,
+      "end": 56.48,
+      "text": " How many days No thinking."
+    },
+    {
+      "start": 56.48,
+      "end": 58.16,
+      "text": " It takes six days to reach the top."
+    },
+    {
+      "start": 58.16,
+      "end": 62.72,
+      "text": " Each day the snail gains a net one meter, three meters climbed, minus two meters slipped back."
+    },
+    {
+      "start": 62.72,
+      "end": 67.03999999999999,
+      "text": " But on the final day it reaches eight meters and climbs the last two meters without slipping back."
+    },
+    {
+      "start": 67.04,
+      "end": 69.36,
+      "text": " Completing the ten meter wall in six days."
+    },
+    {
+      "start": 69.6,
+      "end": 70.16,
+      "text": " Six?"
+    },
+    {
+      "start": 70.16,
+      "end": 70.56,
+      "text": " No."
+    },
+    {
+      "start": 70.56,
+      "end": 71.19999999999999,
+      "text": " Six days."
+    },
+    {
+      "start": 71.2,
+      "end": 72.39999999999999,
+      "text": " It was a very clean proof."
+    },
+    {
+      "start": 72.64,
+      "end": 74.24,
+      "text": " It was a very confident proof."
+    },
+    {
+      "start": 74.24,
+      "end": 75.44,
+      "text": " All right, think about this one."
+    },
+    {
+      "start": 75.44,
+      "end": 76.24,
+      "text": " I'm thinking."
+    },
+    {
+      "start": 76.24,
+      "end": 78.16,
+      "text": " We need to answer classic snail problem."
+    },
+    {
+      "start": 78.16,
+      "end": 79.03999999999999,
+      "text": " Need be careful."
+    },
+    {
+      "start": 79.03999999999999,
+      "end": 82.0,
+      "text": " It climbs three meters each day and slips back two each night."
+    },
+    {
+      "start": 82.0,
+      "end": 87.52,
+      "text": " Net per full day and night is one meter, but on the final day it reaches the top before after seven days and nights."
+    },
+    {
+      "start": 87.52,
+      "end": 88.64,
+      "text": " It's at seven meters."
+    },
+    {
+      "start": 88.64,
+      "end": 93.6,
+      "text": " On day eight it starts at seven meters, climbs three to ten meters and reaches the top."
+    },
+    {
+      "start": 93.6,
+      "end": 94.88,
+      "text": " So eight days."
+    },
+    {
+      "start": 94.88,
+      "end": 95.83999999999999,
+      "text": " Eight days."
+    },
+    {
+      "start": 95.84,
+      "end": 98.96,
+      "text": " Each full day and night cycle gains the snail a net one meter."
+    },
+    {
+      "start": 98.96000000000001,
+      "end": 100.88,
+      "text": " After seven days and nights, it's at seven meters."
+    },
+    {
+      "start": 100.88,
+      "end": 104.0,
+      "text": " On the eighth day, it climbs three meters from seven meters and reaches ten."
+    },
+    {
+      "start": 104.0,
+      "end": 105.52,
+      "text": " No slipping back that night."
+    },
+    {
+      "start": 105.52,
+      "end": 108.56,
+      "text": " The last day gets everybody it got me twice."
+    },
+    {
+      "start": 108.8,
+      "end": 109.84,
+      "text": " We're moving on."
+    },
+    {
+      "start": 110.4,
+      "end": 111.2,
+      "text": " Last one."
+    },
+    {
+      "start": 111.2,
+      "end": 114.08,
+      "text": " How many times can you subtract five from twenty-five?"
+    },
+    {
+      "start": 114.08,
+      "end": 114.88,
+      "text": " No thinking."
+    },
+    {
+      "start": 114.88,
+      "end": 120.16,
+      "text": " You can subtract five from twenty-five, exactly five times, because after each subtraction, the result drops to zero."
+    },
+    {
+      "start": 120.16,
+      "end": 122.24,
+      "text": " Twenty-five, twenty, fifteen, ten, five, then zero."
+    },
+    {
+      "start": 122.24,
+      "end": 124.88,
+      "text": " Once it reaches zero, you cannot take away another five without going negative."
+    },
+    {
+      "start": 124.88,
+      "end": 126.16,
+      "text": " So the answer is five."
+    },
+    {
+      "start": 126.16,
+      "end": 126.56,
+      "text": " Nope."
+    },
+    {
+      "start": 126.56,
+      "end": 127.36,
+      "text": " What do you mean nope?"
+    },
+    {
+      "start": 127.12,
+      "end": 127.44,
+      "text": " Nope."
+    },
+    {
+      "start": 127.44,
+      "end": 128.56,
+      "text": " It's a wording question."
+    },
+    {
+      "start": 128.72,
+      "end": 129.68,
+      "text": " I hate these."
+    },
+    {
+      "start": 129.68,
+      "end": 130.72,
+      "text": " Just think about it."
+    },
+    {
+      "start": 130.72,
+      "end": 131.28,
+      "text": " Classic."
+    },
+    {
+      "start": 131.28,
+      "end": 134.16000000000003,
+      "text": " You can subtract five from twenty-five five times, then it's zero."
+    },
+    {
+      "start": 134.16,
+      "end": 137.28,
+      "text": " But trick after the first subtraction, the number's twenty, not twenty-five."
+    },
+    {
+      "start": 137.28,
+      "end": 139.04000000000002,
+      "text": " So from twenty-five only once, actually."
+    },
+    {
+      "start": 139.04,
+      "end": 140.32000000000002,
+      "text": " You can do it once to get twenty."
+    },
+    {
+      "start": 140.32,
+      "end": 143.60000000000002,
+      "text": " After that, you're subtracting from twenty, not from twenty-five."
+    },
+    {
+      "start": 143.6,
+      "end": 145.20000000000002,
+      "text": " So the answer is once."
+    },
+    {
+      "start": 145.2,
+      "end": 150.64000000000001,
+      "text": " Once, because after that, you're subtracting from 20, not from 25."
+    },
+    {
+      "start": 150.88,
+      "end": 152.0,
+      "text": " Once there he is."
+    },
+    {
+      "start": 152.0,
+      "end": 154.56,
+      "text": " I'd argue I taught myself with an audience."
+    },
+    {
+      "start": 154.56,
+      "end": 156.0,
+      "text": " With an audience."
+    },
+    {
+      "start": 156.0,
+      "end": 157.84,
+      "text": " So fast, zero for three."
+    },
+    {
+      "start": 157.84,
+      "end": 159.12,
+      "text": " Careful, three for three."
+    },
+    {
+      "start": 159.12,
+      "end": 162.0,
+      "text": " Same model, same voice, same questions."
+    },
+    {
+      "start": 162.0,
+      "end": 165.52,
+      "text": " The only thing that changed was a couple of extra seconds and a little room to think."
+    },
+    {
+      "start": 165.52,
+      "end": 166.48,
+      "text": " And a narrator."
+    },
+    {
+      "start": 166.48,
+      "end": 167.60000000000002,
+      "text": " And a narrator."
+    },
+    {
+      "start": 167.6,
+      "end": 171.76,
+      "text": " Deep think with David, same voice more going on upstairs."
+    }
+  ]
+}

@@ -19,6 +19,13 @@ optional fields:
     gap_before  overlap timeline: seconds from the previous event to this line;
                 negative values start this line during the previous tail
     pause_after legacy timeline: pause after this line / its SFX
+    inflect_scale  multiplies the speaker's corpus f0-span target (default 1.0).
+                A line's pitch span is measured first; if it is well below the
+                target, WORLD stretches its f0 contour (median and formants
+                untouched) by up to inflect_max (default 1.5).  Already-
+                expressive lines are left alone.
+    inflect_max    cap on the automatic f0-contour boost (default 1.5)
+    inflect_boost  force a fixed f0-contour boost instead of the auto target
 
 Turns from "Inner" use Andrew's reference with a dark, low-passed, roomy
 "inside the head" effect.  With `"timeline": "overlap"` at the top of the
@@ -53,6 +60,12 @@ VOICE_BASE = {
 }
 INNER_SPEAKERS = {"Inner"}
 TONE_CHOICES = {"neutral", "bright", "warm", "deadpan", "soft"}
+# Corpus f0 p10-p90 spans (semitones) from data/dataset/clean.jsonl: the
+# inflection target for spoken lines.  A line's own span is measured first and
+# WORLD only stretches the contour if it is more than ~13% below target.
+CORPUS_F0_SPAN = {"Marques": 9.62, "Andrew": 7.45, "David": 9.39}
+INNER_TARGET_SPAN = 6.0
+STYLE_INFLECT_SCALE = {"neutral": 1.0, "bright": 1.05, "warm": 1.0, "soft": 0.92, "deadpan": 0.82}
 
 
 # --------------------------------------------------------------------------- #
@@ -174,6 +187,62 @@ def apply_tone(mono: np.ndarray, tone: str, sr: int = SR) -> np.ndarray:
     if tone == "soft":
         return (mono - 0.08 * _band(mono, 2500, 5500, sr)).astype(np.float32)
     return mono
+
+
+def inflect_pitch(
+    mono: np.ndarray,
+    sr: int,
+    target_span: float | None,
+    max_boost: float = 1.5,
+    fixed_boost: float | None = None,
+    max_dev: float = 9.0,
+) -> tuple[np.ndarray, dict]:
+    """Widen (or leave alone) a line's pitch contour using WORLD.
+
+    F0 is scaled about the line's median in semitones; spectral envelope and
+    aperiodicity are untouched, so formants/voice identity stay put while the
+    top-to-bottom movement of the line grows.  Already-expressive lines are
+    returned untouched.  `fixed_boost` forces a specific multiplier.
+    """
+    if fixed_boost is not None and fixed_boost <= 1.01:
+        return mono, {"f0_boost": 1.0, "f0_span_before": None, "f0_span_after": None, "f0_resynth": False}
+    if len(mono) < int(0.40 * sr):
+        return mono, {"f0_boost": 1.0, "f0_span_before": None, "f0_span_after": None, "f0_resynth": False}
+    if target_span is None and fixed_boost is None:
+        return mono, {"f0_boost": 1.0, "f0_span_before": None, "f0_span_after": None, "f0_resynth": False}
+    import pyworld as pw
+
+    f0, sp, ap = pw.wav2world(mono.astype(np.float64), sr, frame_period=5.0)
+    voiced = f0 > 0
+    if int(voiced.sum()) < 25:
+        return mono, {"f0_boost": 1.0, "f0_span_before": None, "f0_span_after": None, "f0_resynth": False}
+    med = float(np.median(f0[voiced]))
+    st = 12.0 * np.log2(f0[voiced] / med)
+    before = float(np.percentile(st, 90) - np.percentile(st, 10))
+    if fixed_boost is not None:
+        need = float(fixed_boost)
+    else:
+        need = float(target_span) / max(before, 1e-3)
+    if need <= 1.15 and fixed_boost is None:
+        return mono, {"f0_boost": 1.0, "f0_span_before": round(before, 2),
+                      "f0_span_after": round(before, 2), "f0_resynth": False}
+    boost = float(np.clip(need, 1.0, max_boost if fixed_boost is None else 1.7))
+    if boost <= 1.01:
+        return mono, {"f0_boost": 1.0, "f0_span_before": round(before, 2),
+                      "f0_span_after": round(before, 2), "f0_resynth": False}
+    st2 = np.clip(st, -max_dev, max_dev) * boost
+    f0_new = f0.copy()
+    f0_new[voiced] = med * 2.0 ** (st2 / 12.0)
+    out = pw.synthesize(f0_new, sp, ap, sr, frame_period=5.0).astype(np.float32)
+    if len(out) < len(mono):
+        out = np.pad(out, (0, len(mono) - len(out)))
+    out = out[: len(mono)]
+    rms_in = float(np.sqrt(np.mean(mono.astype(np.float32) ** 2) + 1e-12))
+    rms_out = float(np.sqrt(np.mean(out ** 2) + 1e-12))
+    out *= np.float32(rms_in / max(rms_out, 1e-9))
+    after = float(np.percentile(st2, 90) - np.percentile(st2, 10))
+    return out, {"f0_boost": round(boost, 2), "f0_span_before": round(before, 2),
+                 "f0_span_after": round(after, 2), "f0_resynth": True}
 
 
 def inner_fx(mono: np.ndarray, sr: int, seed: int = 7) -> np.ndarray:
@@ -466,11 +535,20 @@ def main() -> int:
         dyn = float(t.get("dyn", default_dyn))
         tone = t.get("tone", "neutral")
         gain_db = float(t.get("gain_db", 0.0))
+        fixed_boost = t.get("inflect_boost")
+        fixed_boost = float(fixed_boost) if fixed_boost is not None else None
+        inflect_scale = float(t.get("inflect_scale", 1.0))
         if spk in INNER_SPEAKERS:
-            clip = inner_fx(mono, SR, seed=seed + 1000)
+            target_span = INNER_TARGET_SPAN * inflect_scale
+            y, f0info = inflect_pitch(mono, SR, target_span, max_boost=1.2, fixed_boost=fixed_boost)
+            clip = inner_fx(y, SR, seed=seed + 1000)
         else:
+            target_span = CORPUS_F0_SPAN[spk] * STYLE_INFLECT_SCALE.get(tone, 1.0) * inflect_scale
             y = expand(mono, dyn, SR) if dyn > 0 else mono
             y = apply_tone(y, tone, SR)
+            y, f0info = inflect_pitch(y, SR, target_span,
+                                       max_boost=float(t.get("inflect_max", 1.5)),
+                                       fixed_boost=fixed_boost)
             clip = to_stereo(y)
         clip = fade(clip, SR, ms_in=6, ms_out=16)
         if abs(gain_db) > 1e-6:
@@ -482,9 +560,17 @@ def main() -> int:
             "turn": i, "speaker": spk, "text": t["text"], "ref": refname, "tone": tone,
             "gain_db": round(gain_db, 2), "dyn": round(dyn, 2), "seed": seed,
             "words": len(texts[i].split()), "audio_s": round(len(clip) / SR, 3),
+            "target_f0_span": round(target_span, 2), **f0info,
         })
         if gen_s is not None:
             print(f"  {i:02d} {spk:7} {refname:7} {len(clip)/SR:5.2f}s  {label}  {texts[i][:52]}", flush=True)
+
+    boosted = [m for m in meta if m.get("f0_resynth")]
+    if boosted:
+        print(f"inflection: WORLD contour boosted on {len(boosted)}/{len(meta)} turns "
+              f"(mean boost {sum(m['f0_boost'] for m in boosted)/len(boosted):.2f}x, "
+              f"spans {sum(m['f0_span_before'] for m in boosted)/len(boosted):.1f}->"
+              f"{sum(m['f0_span_after'] for m in boosted)/len(boosted):.1f} st)", flush=True)
 
     intro, outro = (None, None) if args.no_music else make_music_bed(SR)
     bank = {"buzzer": make_buzzer(SR), "ding": make_ding(SR)}
