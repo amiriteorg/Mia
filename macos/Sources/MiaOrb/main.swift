@@ -18,7 +18,7 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
   private var menuOpen = false
   private var timerRate = 0.0
   private var previousTime = ProcessInfo.processInfo.systemUptime
-  private var previousLight: Light?
+  private var previousLight: Orb.Sunlight?
   private var changedAt = 0.0
   private var phase = 0.0
   private var strength = 0.0
@@ -180,7 +180,7 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
   private func show(_ state: Light, _ label: String, error: Bool = false, detail: Bool = false) {
     if light != state {
-      previousLight = light
+      previousLight = art.orb.sunlight
       changedAt = ProcessInfo.processInfo.systemUptime
       strength = 0
     }

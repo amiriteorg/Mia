@@ -25,14 +25,14 @@ Hover or open the menu for the reason. No login item is registered.
 
 ![Four states on dark and light backgrounds](../docs/design/orb-states.png)
 
-Click the sprout for a larger view of Mia. The menu-bar symbols above
-show a smiling apricot at rest, a microphone while recording, three
-dots while thinking and a waveform during playback. In the menu, Mia
-tilts toward your voice, glances up at the dots and smiles as she
-speaks. The player clock drives the mouth and waveform. Reduce Motion
-keeps the poses still. The label and menu-bar symbol change immediately.
+Click the sun to see the full horizon. The menu bar shows a sun at
+rest, a microphone while recording, three dots while thinking and a
+waveform during playback. The light rises with your voice and settles
+into the horizon while Mia thinks. Her reply widens the reflection in
+time with playback. Reduce Motion freezes the scene and skips the
+transition. The label and menu-bar symbol change immediately.
 
-Compare the [previous design](../docs/design/orb-contour.png) with the
+Compare the [previous design](../docs/design/orb-apricot.png) with the
 [ten-second motion study](../docs/design/mia-motion.mp4). The study uses
 the native renderer with simulated levels and turn timing. See the
 [design system](../docs/design-system.md).

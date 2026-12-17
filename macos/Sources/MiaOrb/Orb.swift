@@ -7,7 +7,7 @@ struct Orb {
   var level: Double
   var swell = 0.0
   var unavailable = false
-  var origin: Light?
+  var origin: Sunlight?
   var age = 1.0
 
   private func ink(_ rgb: Int, _ alpha: Double = 1) -> CGColor {
@@ -20,14 +20,7 @@ struct Orb {
     CGRect(x: x - rx, y: y - ry, width: 2 * rx, height: 2 * ry)
   }
 
-  private func arc(_ c: CGContext, _ x: Double, _ y: Double, _ span: Double, _ lift: Double) {
-    c.move(to: .init(x: x - span, y: y))
-    c.addQuadCurve(to: .init(x: x + span, y: y), control: .init(x: x, y: y + 2 * lift))
-    c.strokePath()
-  }
-
-  // At status-item size cut the resting face out of one solid shape.
-  // Active marks are immediate, independent of the larger character's pose.
+  // The compact status changes immediately, independently of the light's motion.
   private func symbol(_ c: CGContext) {
     c.setLineCap(.round)
     c.setLineWidth(1.8)
@@ -40,20 +33,13 @@ struct Orb {
     }
     switch state {
     case .resting:
-      c.translateBy(x: 0, y: -2)
-      c.scaleBy(x: 1, y: 1 + sin(time) * 0.033)
-      c.fillEllipse(in: oval(0, 0, 9.5, 7.3))
-      for sign in [-1.0, 1.0] {
-        c.saveGState()
-        c.translateBy(x: sign * 2.7, y: 8.65)
-        c.rotate(by: sign * 0.56)
-        c.fillEllipse(in: oval(0, 0, 3.4, 1.65))
-        c.restoreGState()
+      let lift = 0.55 * sin(time)
+      c.fillEllipse(in: oval(0, 3.8 + lift, 5.6, 5.6))
+      for (y, width) in [(-4.4, 8.6), (-7.9, 4.0 - lift)] {
+        c.move(to: .init(x: -width, y: y))
+        c.addLine(to: .init(x: width, y: y))
       }
-      c.setBlendMode(.clear)
-      for sign in [-1.0, 1.0] { c.fillEllipse(in: oval(sign * 4.2, 0.7, 1.12, 1.47)) }
-      c.setLineWidth(1.55)
-      arc(c, 0, -0.9, 2.1, -1.65)
+      c.strokePath()
     case .here:
       c.addPath(
         CGPath(
@@ -101,149 +87,180 @@ struct Orb {
     return image
   }
 
-  private func wash(_ c: CGContext, _ colors: [CGColor], at center: CGPoint, radius: Double) {
-    let gradient = CGGradient(
+  private func gradient(_ colors: [CGColor]) -> CGGradient {
+    CGGradient(
       colorsSpace: CGColorSpace(name: CGColorSpace.sRGB)!,
       colors: colors as CFArray, locations: nil)!
+  }
+
+  private func haze(
+    _ c: CGContext, _ x: Double, _ y: Double, _ width: Double,
+    _ height: Double, _ color: Int, _ strength: Double
+  ) {
+    c.saveGState()
+    c.translateBy(x: x, y: y)
+    c.scaleBy(x: width, y: height)
+    let light = gradient([
+      ink(color, strength), ink(color, strength * 0.56),
+      ink(color, strength * 0.15), ink(color, 0),
+    ])
     c.drawRadialGradient(
-      gradient, startCenter: center, startRadius: 0,
-      endCenter: center, endRadius: radius, options: [.drawsAfterEndLocation])
+      light, startCenter: .zero, startRadius: 0, endCenter: .zero,
+      endRadius: 1, options: [])
+    c.restoreGState()
   }
 
-  private func sprout(_ c: CGContext, angle: Double) {
+  // Deterministic values keep the surface still between frames. Only
+  // the crests move, so a change of voice level never reseeds the water.
+  private static let samples: [Double] = {
+    var seed: UInt64 = 317
+    return (0..<4096).map { _ in
+      seed = seed &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
+      return Double(seed >> 40) / 16777216.0
+    }
+  }()
+
+  @MainActor private static let grain: CGImage? = {
+    guard
+      let context = CGContext(
+        data: nil, width: 640, height: 600, bitsPerComponent: 8,
+        bytesPerRow: 640, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0),
+      let data = context.data?.assumingMemoryBound(to: UInt8.self)
+    else { return nil }
+    var seed: UInt64 = 317
+    for i in 0..<(640 * 600) {
+      seed = seed &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
+      data[i] = UInt8(seed >> 56)
+    }
+    return context.makeImage()
+  }()
+
+  private func water(_ c: CGContext, brightness: Double, voice: Double) {
+    let bed = gradient([ink(0x9E5152), ink(0x502F40), ink(0x271D2B), ink(0x13121C), ink(0x100F16)])
+    c.drawLinearGradient(
+      bed, start: .zero, end: .init(x: 0, y: -106), options: [.drawsAfterEndLocation])
     c.saveGState()
-    c.translateBy(x: 0, y: 61)
-    c.rotate(by: angle)
-    for right in [true, false] {
+    c.clip(to: .init(x: -160, y: -124, width: 320, height: 124))
+    haze(c, 112, -8, 160, 91, 0x24315B, 0.88)
+    haze(c, -132, -6, 190, 60, 0xA5372C, 0.8)
+    haze(c, 0, -1, 125, 39, 0xFF692E, 0.95)
+    haze(c, 0, 1, 29 + voice * 22, 88, 0xFF7C46, 0.92)
+    haze(c, 0, 0, 20 + voice * 12, 56, 0xFFD19D, brightness * 0.76)
+    let r = Self.samples
+    for i in 0..<900 {
+      let j = 4 * i
+      let z = r[j] * r[j]
+      let y = -0.5 - 83 * z
+      let x = 312 * (r[j + 1] - 0.5)
+      let h = (0.25 + 1.15 * z) * (0.5 + r[j + 2])
+      let w = 3 + (4 + 30 * z) * r[j + 3]
+      let shift = sin(time + r[j + 2] * 6.28)
+      c.setFillColor(ink(i.isMultiple(of: 2) ? 0x170F20 : 0xF5A58D, (1 - z) * 0.14))
+      c.fillEllipse(in: oval(x + shift * (1 + 5 * z), y, w, h))
+    }
+    // Perspective spreads the highlights and slows them at the horizon.
+    c.setBlendMode(.screen)
+    let shimmer = gradient([ink(0xFFD69E, 0), ink(0xFFCE8D, 0.95), ink(0xFFD69E, 0)])
+    for i in 0..<214 {
+      let j = 4 * i
+      let z = r[j] * r[j]
+      let phase = time * 2 + r[j + 3] * 2 * .pi
+      let wave = sin(phase)
+      let distance = 79 * z
+      let spread = 12 + z * 18 + voice * (7 + 34 * z)
+      let x = spread * (2 * r[j + 1] - 1 + (0.13 + 0.12 * voice) * wave)
+      let y = -0.5 - distance + z * cos(phase)
+      let w = 2 + r[j + 2] * (7 + z * 23) + voice * 7
+      let h = 0.28 + z * (0.42 + 0.6 * r[j + 2])
+      let fade = (1 - z) * (1 - z) * (0.58 + 0.4 * wave)
       c.saveGState()
-      if !right {
-        c.scaleBy(x: -0.81, y: 0.81)
-        c.rotate(by: -0.25)
-      }
-      c.move(to: .zero)
-      c.addCurve(
-        to: .init(x: 34, y: 30), control1: .init(x: -2, y: 19), control2: .init(x: 14, y: 35))
-      c.addCurve(to: .zero, control1: .init(x: 36, y: 9), control2: .init(x: 20, y: -3))
-      c.clip()
-      wash(c, [ink(0xB6D964), ink(0x7DB854), ink(0x45854A)], at: .init(x: 29, y: 31), radius: 41)
-      c.setStrokeColor(ink(0x386634, 0.25))
-      c.setLineWidth(1.6)
-      c.move(to: .zero)
-      c.addQuadCurve(to: .init(x: 23, y: 22), control: .init(x: 11, y: 15))
-      c.strokePath()
+      c.setAlpha(fade * brightness)
+      c.clip(to: .init(x: x - w, y: y - h, width: 2 * w, height: 2 * h))
+      c.drawLinearGradient(
+        shimmer, start: .init(x: x - w, y: y), end: .init(x: x + w, y: y), options: [])
       c.restoreGState()
     }
     c.restoreGState()
   }
 
-  private func apricot(_ c: CGContext) {
-    c.saveGState()
-    c.move(to: .init(x: 0, y: 63))
-    c.addCurve(
-      to: .init(x: 78, y: -9), control1: .init(x: 45, y: 63), control2: .init(x: 78, y: 31))
-    c.addCurve(
-      to: .init(x: 0, y: -64), control1: .init(x: 78, y: -49), control2: .init(x: 47, y: -64))
-    c.addCurve(
-      to: .init(x: -78, y: -9), control1: .init(x: -47, y: -64), control2: .init(x: -78, y: -49)
-    )
-    c.addCurve(
-      to: .init(x: 0, y: 63), control1: .init(x: -78, y: 31), control2: .init(x: -45, y: 63))
-    c.clip()
-    wash(
-      c, [ink(0xFFF2A5), ink(0xFFDA74), ink(0xFFAE50), ink(0xFA8048)], at: .init(x: -19, y: 35),
-      radius: 119)
-    wash(c, [ink(0xFF934D, 0.65), ink(0xFFB151, 0)], at: .init(x: 0, y: 64), radius: 17)
-    c.restoreGState()
+  // Capture the rendered light when another transition interrupts this one.
+  // The text and menu-bar symbol still reflect the new state immediately.
+  struct Sunlight {
+    let elevation: Double
+    let radius: Double
+    let brightness: Double
+    let voice: Double
   }
 
-  private func face(_ c: CGContext, listen: Double, think: Double, talk: Double) {
-    c.saveGState()
-    c.translateBy(x: 12 * think, y: 3 + 10 * think + 3 * listen)
-    let cocoa = ink(0x512A1E)
-    c.setStrokeColor(cocoa)
-    c.setLineWidth(4.3)
-    let blink = pow(max(0, cos(time - 3.9)), 160)
-    let open = max(0, listen + think + talk * 0.85) * (1 - blink)
-    for sign in [-1.0, 1.0] {
-      c.saveGState()
-      c.translateBy(x: sign * 38, y: -11)
-      c.scaleBy(x: 1, y: 0.63)
-      wash(c, [ink(0xFF6D63, 0.92), ink(0xFF7163, 0.65), ink(0xFF7968, 0)], at: .zero, radius: 16)
-      c.restoreGState()
-      let x = sign * 26
-      if open > 0.35 {
-        c.setFillColor(cocoa)
-        c.fillEllipse(in: oval(x, 3, 5.2, 7 * open))
-        c.setFillColor(ink(0xFFF5DD, open))
-        c.fillEllipse(in: oval(x - 1.45, 3 + 2.5 * open, 1.38, 1.38 * open))
-      } else {
-        arc(c, x, 2, 6.4, 4.1 * (1 - open))
-      }
-    }
-    let smile = 8.6 - 4.5 * think + 3 * talk
-    let drop = 4.8 - 3.6 * think
-    c.saveGState()
-    c.translateBy(x: 0, y: -5)
-    arc(c, 0, 0, smile, -drop)
-    if talk > 0 {
-      let depth = drop + talk * (6 + 12 * level)
-      c.move(to: .init(x: -smile, y: 0))
-      c.addQuadCurve(to: .init(x: smile, y: 0), control: .init(x: 0, y: -drop * 2))
-      c.addCurve(
-        to: .init(x: -smile, y: 0), control1: .init(x: smile, y: -depth * 4 / 3),
-        control2: .init(x: -smile, y: -depth * 4 / 3))
-      c.clip()
-      c.setFillColor(cocoa)
-      c.fill(CGRect(x: -16, y: -26, width: 32, height: 27))
-      c.setFillColor(ink(0xFF8279))
-      c.fillEllipse(in: oval(0, -depth, smile * 0.76, 6 * talk))
-    }
-    c.restoreGState()
-    c.restoreGState()
+  var sunlight: Sunlight {
+    let listen = state == .here ? 1.0 : 0
+    let think = state == .thinking ? 1.0 : 0
+    let talk = state == .speaking ? 1.0 : 0
+    let voice = level * talk
+    let breath = sin(time)
+    let target = Sunlight(
+      elevation: 44 + 2.4 * breath + listen * (17 + level * 4) - think * 34 + talk * 5,
+      radius: 30 + 0.75 * breath + 0.6 * swell + listen * (1 + level * 3) + 2 * voice,
+      brightness: 0.82 + 0.13 * listen - 0.46 * think + 0.16 * voice,
+      voice: voice)
+    guard let origin, age < 0.64 else { return target }
+    let t = max(0, age / 0.64)
+    let blend = t * t * (3 - 2 * t)
+    func mix(_ a: Double, _ b: Double) -> Double { a + (b - a) * blend }
+    return Sunlight(
+      elevation: mix(origin.elevation, target.elevation),
+      radius: mix(origin.radius, target.radius),
+      brightness: mix(origin.brightness, target.brightness),
+      voice: mix(origin.voice, target.voice))
   }
 
-  func landscape(_ c: CGContext, center: CGPoint, radius: Double) {
+  @MainActor func landscape(_ c: CGContext, in bounds: CGRect) {
     c.saveGState()
     defer { c.restoreGState() }
-    c.translateBy(x: center.x, y: center.y - 12)
-    c.setLineCap(.round)
-    if unavailable {
-      c.translateBy(x: 0, y: 12)
-      c.scaleBy(x: 3, y: 3)
-      c.setStrokeColor(ink(0x745546, 0.6))
-      symbol(c)
-      return
-    }
-    let u = origin == nil ? 1 : min(1, max(0, age / 0.38))
-    let blend = u * u * (3 - 2 * u)
-    func weight(_ target: Light) -> Double {
-      (origin == target ? 1 - blend : 0) + (state == target ? blend : 0)
-    }
-    let listen = weight(.here)
-    let think = weight(.thinking)
-    let talk = weight(.speaking)
-    let breath = sin(time)
-    let lift = 2.3 * breath + listen * (3 + 3 * level) + 4 * level * talk
+    c.translateBy(x: bounds.midX, y: bounds.minY + 112)
+    let light = sunlight
+    let elevation = light.elevation
+    let radius = light.radius
+    let brightness = light.brightness
+    let voice = light.voice
+    let sky = gradient([ink(0x191724), ink(0x382334), ink(0x91404B), ink(0xF66D51), ink(0xFCA263)])
+    c.drawLinearGradient(
+      sky, start: .init(x: 0, y: 166), end: .zero, options: [.drawsBeforeStartLocation])
+    haze(c, -131, 74, 220, 158, 0xCF3926, 0.65)
+    haze(c, 136, 68, 226, 161, 0x343862, 0.96)
+    haze(c, 4, 0, 192, 105, 0xFF793C, 0.69)
+    haze(c, 0, elevation, 156, 132, 0xFF5631, 0.57 + voice * 0.26)
     c.saveGState()
-    c.translateBy(x: 0, y: -69)
-    c.scaleBy(x: 1, y: 0.14)
-    wash(
-      c, [ink(0xCE7536, 0.33), ink(0xDF904B, 0.22), ink(0xE89542, 0)], at: .zero, radius: 68 - lift)
+    c.setBlendMode(.screen)
+    haze(c, 0, elevation, 110, 102, 0xFF8033, brightness * 0.92)
+    haze(c, 0, elevation, radius * 1.52, radius * 1.52, 0xFFE199, 0.69)
     c.restoreGState()
-    c.translateBy(x: 0, y: lift)
-    c.rotate(by: -0.15 * listen + 0.11 * think + 0.02 * sin(time * 2))
-    let stretch = 0.014 * breath + 0.022 * swell + 0.025 * level
-    c.scaleBy(x: (1 - stretch * 0.52) * radius / 84, y: (1 + stretch) * radius / 84)
-    sprout(c, angle: 0.09 * sin(time - 0.54) + 0.13 * swell - 0.13 * think)
-    apricot(c)
-    face(c, listen: listen, think: think, talk: talk)
-    if think > 0 {
-      for i in 0...2 {
-        let f = Double(i)
-        let rise = max(0, sin(3 * time - (f - 1) * 1.3))
-        c.setFillColor(ink(0x996547, think * (0.65 + 0.35 * rise)))
-        c.fillEllipse(in: oval(61 + f * 13, 52 + f * 3 + 3 * rise, 3.5, 3.5))
-      }
+    if !unavailable {
+      c.saveGState()
+      c.addEllipse(in: oval(0, elevation, radius, radius))
+      c.clip()
+      c.drawLinearGradient(
+        gradient([ink(0xFFFEF0), ink(0xFFF9E2), ink(0xFFE0A6)]),
+        start: .init(x: 0, y: elevation + radius), end: .init(x: 0, y: elevation - radius),
+        options: [])
+      c.restoreGState()
+    }
+    haze(c, 0, 2, 183, 25, 0xFFAC6B, 0.88)
+    haze(c, -54, 8, 183, 10, 0xFFBB94, 0.29)
+    water(c, brightness: unavailable ? 0 : brightness, voice: voice)
+    if let texture = Self.grain {
+      c.saveGState()
+      c.setAlpha(0.055)
+      c.draw(texture, in: .init(x: -160, y: -120, width: 320, height: 300))
+      c.restoreGState()
+    }
+    if unavailable {
+      c.setFillColor(ink(0x17141C, 0.78))
+      c.fill(.init(x: -160, y: -120, width: 320, height: 300))
+      c.translateBy(x: 0, y: 28)
+      c.scaleBy(x: 2.1, y: 2.1)
+      c.setStrokeColor(ink(0xFFF6E5, 0.8))
+      symbol(c)
     }
   }
 }

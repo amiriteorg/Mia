@@ -106,13 +106,27 @@ Owner review and physical microphone verification are still open.
 
 ## Apricot revision · 2026-12-17
 
-The [status item proof](../docs/design/orb-states.png) shows all four
+The [apricot proof](../docs/design/orb-apricot.png) shows all four
 22-point symbols on both dark and light backgrounds. The microphone
-appears immediately during a hold. The [motion study](../docs/design/mia-motion.mp4)
-uses the same Mac renderer as the app and simulated voice levels.
+appears immediately during a hold. The apricot study used the Mac
+renderer with simulated levels.
 It cycles through four 2.5-second states over 300 frames at 30 fps.
 The face takes 380 ms to settle into each pose. Reduce Motion skips
 that transition and freezes the character while preserving state changes.
 
 This pass changes only the presentation. Physical microphone testing
 and the owner’s design review remain open.
+
+## Dusk revision · 2026-12-17
+
+The [status item proof](../docs/design/orb-states.png) shows the sun,
+microphone, dots and waveform on two backgrounds. The [motion study](../docs/design/mia-motion.mp4)
+uses the Mac renderer for 300 frames at 30 fps. Voice levels and
+2.5-second turns are simulated. The label and symbol switch immediately.
+The light eases into place over 640 ms unless Reduce Motion is on.
+
+A local Swift check cycled through the four states 120 times in total,
+advancing each transition by 100 ms before starting the next. At each
+boundary, the incoming frame matched the outgoing elevation, radius,
+brightness and reflection strength. The physical microphone and
+owner review remain open.
