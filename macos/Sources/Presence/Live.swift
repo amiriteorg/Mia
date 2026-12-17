@@ -139,7 +139,17 @@ public final class Gateway {
     return data
   }
 
-  /// Forget only the local pointer. The server archive remains intact.
+  public func feedback(_ id: String, action: String) async throws {
+    guard UUID(uuidString: id) != nil else { throw LiveError.failed }
+    var request = URLRequest(url: base.appendingPathComponent("api/notes/\(id)/feedback"))
+    request.httpMethod = "POST"
+    request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+    request.httpBody = try JSONSerialization.data(withJSONObject: ["action": action])
+    let (_, response) = try await session.data(for: request)
+    guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw LiveError.failed }
+  }
+
+  /// Rotate the shared pointer at the next turn. The archive remains intact.
   public func startFresh() {
     fresh = true
     UserDefaults.standard.removeObject(forKey: key)

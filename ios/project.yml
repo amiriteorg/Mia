@@ -1,0 +1,80 @@
+name: Mia
+options:
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  Orb:
+    path: ../macos
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: 1
+    TARGETED_DEVICE_FAMILY: 1
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  Mia:
+    type: application
+    platform: iOS
+    sources: [Phone, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.amirite.mia
+    info:
+      path: Generated/Phone.plist
+      properties:
+        NSMicrophoneUsageDescription: Speak with Mia during a call you start.
+        UILaunchScreen: {}
+        UIBackgroundModes: [audio]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    entitlements:
+      path: Generated/Phone.entitlements
+      properties:
+        com.apple.security.application-groups: [group.org.amirite.mia]
+        aps-environment: development
+    dependencies:
+      - package: Orb
+        product: Presence
+      - target: Thought
+      - target: AudioNote
+  Thought:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.amirite.mia.thought
+    info:
+      path: Generated/Thought.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Generated/Thought.entitlements
+      properties:
+        com.apple.security.application-groups: [group.org.amirite.mia]
+  AudioNote:
+    type: app-extension
+    platform: iOS
+    sources: [Attachment]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.amirite.mia.audio
+    info:
+      path: Generated/AudioNote.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).Attachment
+    entitlements:
+      path: Generated/AudioNote.entitlements
+      properties:
+        com.apple.security.application-groups: [group.org.amirite.mia]
+    dependencies:
+      - package: Orb
+        product: Presence
+schemes:
+  Mia:
+    build:
+      targets:
+        Mia: all
