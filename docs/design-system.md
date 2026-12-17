@@ -7,14 +7,21 @@ language. A spoken exchange must never force a transcript into view.
 ## Light and type
 
 The Mac menu opens on a single dusk horizon. An ivory disc hangs
-above water. Warm vermilion light fades into the muted blue of the
-sky and the near-black foreground. The warmth comes from light
+above water. Rose light fades through apricot and champagne into a
+plum sky and deep ink water. The warmth comes from light
 and timing. No face, mascot, shell, decorative icons or extra panels.
 
-Set Mia’s name in a light editorial serif. Keep state, action and
+Set Mia’s name in an italic editorial serif. Keep state, action and
 key equivalents in the system sans. Place the text at the dark edges,
 leaving the center to the light. Use a separate line for permissions
 and failures. Preserve native keyboard navigation and VoiceOver.
+
+The lower edge has one glass hold target, with a mic and a keyboard
+equivalent. It lights on contact and releases when the press ends.
+Leaving the target or closing the menu during a pointer hold cancels
+the turn. Keep the keyboard shortcut independent. Show the remaining
+hold time near the limit. Offer Stop only during an active turn.
+A new conversation leaves the existing archive intact.
 
 In her room use local Newsreader for Mia’s words, including diary and
 note text, at 20–26px. Use Geist at 14–16px for structure in sentence
@@ -27,7 +34,9 @@ has at most seven visible controls above the fold.
 At 22pt use a monochrome sun above two broken lines of reflection.
 The resting mark breathes slowly. The microphone, waiting dots and
 waveform remain distinct even at a glance. In the menu, motion belongs
-to the light and its reflection. Keep the horizon and framing still.
+to the light and its reflection. Spread voice energy out along the
+water with a short trailing shimmer. Keep the horizon and framing
+still. Reuse the landscape for the application icon.
 
 Use the player clock for reply strength and existing input buffers
 for listening. Ease changes in light while keeping status and mic
