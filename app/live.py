@@ -41,6 +41,23 @@ from tools import (
 )
 
 
+def live_provider_id(cfg: dict, conv: dict):
+    # Re-check at turn time. Another surface can edit the stored provider.
+    if cfg.get("local_only"):
+        return None
+    return cfg.get("provider_id") or conv["provider_id"]
+
+
+def configure_live(cfg: dict, event: dict) -> None:
+    for key in ("conversation_id", "voice", "language", "tone", "speed", "model",
+                "provider_id", "tools", "sample_rate", "brain"):
+        if key in event:
+            cfg[key] = event[key]
+    # Opt-in lasts for this socket, including reconfiguration and local fallback.
+    if cfg.get("local_only") or event.get("local_only") is True:
+        cfg.update(local_only=True, tools=False, provider_id=None)
+
+
 def window_history(history: list[dict], max_msgs: int = 24, drop_block: int = 8) -> list[dict]:
     """Keep conversation prefix stable across turns so MLX KV cache stays warm."""
     if len(history) <= max_msgs:
@@ -205,7 +222,7 @@ async def handle_live_socket(
                 "content": PROACTIVE_PROMPTS.get(proactive_reason, PROACTIVE_PROMPTS["silence"]),
             })
 
-        provider_id = cfg.get("provider_id") or conv["provider_id"]
+        provider_id = live_provider_id(cfg, conv)
         provider = get_provider(provider_id) if provider_id else None
         model_key = str(cfg.get("model") or conv["model"] or engines.default_model_key())
         brain = str(cfg.get("brain") or "local")
@@ -595,13 +612,12 @@ async def handle_live_socket(
             if kind == "ping":
                 await send_json({"type": "pong"})
             elif kind == "config":
-                for k in ("conversation_id", "voice", "language", "tone", "speed", "model", "provider_id", "tools", "sample_rate", "brain"):
-                    if k in ev:
-                        cfg[k] = ev[k]
+                configure_live(cfg, ev)
                 if cfg.get("brain") in ("fish", "fish_deep") and engines.fish_available():
                     engines.fish_preload()
                 await send_json({
                     "type": "configured",
+                    **({"local_only": True} if cfg.get("local_only") else {}),
                     "conversation_id": cfg["conversation_id"],
                     "brain": cfg.get("brain", "local"),
                     "fish_available": engines.fish_available(),
