@@ -4,6 +4,10 @@ Accepted for local development, 17 December 2026.
 
 The presence brief supersedes the PWA-only client assumption for Mac.
 An AppKit accessory owns a single Carbon hotkey and a status item.
+The menu also accepts an explicit pointer hold. The control that starts
+a recording owns its release. Dragging out or closing the menu during
+a pointer hold cancels it. Closing it during a key hold leaves control
+with the key. Permission callbacks cannot start either hold.
 It never requires an event tap, keyboard logging, screen recording or
 foreground window. Use the existing loopback live server, persona and
 Fish runtime. A new socket per press isolates late turns after interruption.

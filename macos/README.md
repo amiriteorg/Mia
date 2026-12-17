@@ -16,12 +16,19 @@ macos/build.sh
 open -g build/Mia.app
 ```
 
-Hold **Control + Shift + Space** in any app. On first use, allow microphone
-access, release the keys and press again. The permission callback cannot
-start a recording. A microphone icon marks the hold. Release to
-close input and finish your turn. Hold again during a reply to interrupt.
-The menu offers Stop and Quit. A slashed light means something failed.
-Hover or open the menu for the reason. No login item is registered.
+Hold **Control + Shift + Space** from any app, or click the menu-bar
+sun and press **Hold to talk**. On first use, grant microphone access,
+release and hold again. The permission callback cannot start capture.
+Release the same control to finish. While holding with the pointer,
+drag away or close the menu to cancel. A keyboard hold is independent.
+The button shows the final ten seconds of the 40-second limit.
+
+Hold again during playback to interrupt and speak. **Stop reply**
+cancels without opening the microphone. **New conversation** starts
+a separate conversation on the next press and leaves the existing
+archive and shared memories intact. A slashed icon indicates a problem.
+Open the menu to see the reason and check the connection, or open
+Microphone settings if permission was denied. No login item is registered.
 
 ![Four states on dark and light backgrounds](../docs/design/orb-states.png)
 
@@ -32,7 +39,7 @@ into the horizon while Mia thinks. Her reply widens the reflection in
 time with playback. Reduce Motion freezes the scene and skips the
 transition. The label and menu-bar symbol change immediately.
 
-Compare the [previous design](../docs/design/orb-apricot.png) with the
+Compare the [earlier horizon](../docs/design/dusk.mp4) with the
 [ten-second motion study](../docs/design/mia-motion.mp4). The study uses
 the native renderer with simulated levels and turn timing. See the
 [design system](../docs/design-system.md).
@@ -47,8 +54,8 @@ the native renderer with simulated levels and turn timing. See the
   for conversation history. Fish also receives the original mono audio.
   The gateway handles voice synthesis and retains its local Qwen fallback.
   Keep the mic on channel one when using a multichannel interface.
-- The only client preference is a conversation ID. Delete that conversation
-  in the existing web archive to start fresh. The server's existing memory
+- The only client preference is a conversation ID. Starting a new
+  conversation clears this preference. The server's existing memory
   and diary retention still apply. No new audio files are saved by the app.
 - A press opens a new socket. It requires the server to acknowledge
   `local_only: true` for the same conversation before sending PCM.
@@ -62,10 +69,15 @@ the native renderer with simulated levels and turn timing. See the
 
 ```sh
 swift test --package-path macos
+macos/benchmark.sh
 ./.agents/bin/eng apple test --platform macos --workspace macos/Mia.xcworkspace --scheme MiaTests
 build/Mia.app/Contents/MacOS/MiaOrb --check-shortcut
 .venv/bin/python tests/orb_egress.py
 ```
+
+The benchmark draws all four states offscreen and schedules silent audio
+on the output device, with and without advance preparation. Times are
+in milliseconds. It does not open a microphone or contact the server.
 
 Run the shortcut check with Mia closed. It registers the actual shortcut,
 reports the activation state and exits without requesting the microphone.

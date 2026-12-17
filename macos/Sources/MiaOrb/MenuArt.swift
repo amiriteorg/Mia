@@ -1,42 +1,100 @@
 import AppKit
 import Presence
 
-/// Read-only header inside the standard status menu. The native items
-/// below it retain keyboard navigation. The header exposes its state to VoiceOver.
+/// The talk target exists only inside the native status menu. The
+/// shortcut is independent, so closing the menu never ends a key hold.
 @MainActor
 final class MenuArt: NSView {
   static let size = NSSize(width: 308, height: 286)
+  static let button = NSRect(x: 18, y: 17, width: 272, height: 43)
   var orb = Orb(state: .resting, time: 0, level: 0)
+  var pointerHold = false
+  var onPress: () -> Bool = { false }
+  var onRelease: (Bool) -> Void = { _ in }
+  private var pointerTimer: Timer?
+  private var hover = false
+  private var tracking: NSTrackingArea?
   override var isFlipped: Bool { false }
+
+  override func updateTrackingAreas() {
+    super.updateTrackingAreas()
+    if let tracking { removeTrackingArea(tracking) }
+    let area = NSTrackingArea(
+      rect: Self.button, options: [.activeAlways, .mouseEnteredAndExited, .enabledDuringMouseDrag],
+      owner: self)
+    addTrackingArea(area)
+    tracking = area
+  }
+
+  override func mouseEntered(with event: NSEvent) {
+    hover = true
+    needsDisplay = true
+  }
+  override func mouseExited(with event: NSEvent) {
+    hover = false
+    needsDisplay = true
+    finishPointer(submit: false)
+  }
+
+  private func inside(_ p: NSPoint) -> Bool {
+    Self.button.contains(convert(p, from: nil))
+  }
+
+  override func mouseDown(with event: NSEvent) {
+    guard !orb.unavailable, pointerTimer == nil, inside(event.locationInWindow),
+      NSEvent.pressedMouseButtons & 1 != 0, onPress()
+    else { return }
+    // Native menus track in a nested run loop. Fail closed if AppKit
+    // consumes the release, or the pointer leaves the target.
+    let timer = Timer(timeInterval: 1.0 / 60, repeats: true) { [weak self] _ in
+      MainActor.assumeIsolated {
+        guard let self else { return }
+        guard let window = self.window, window.isVisible,
+          self.inside(window.mouseLocationOutsideOfEventStream)
+        else {
+          self.finishPointer(submit: false)
+          return
+        }
+        if NSEvent.pressedMouseButtons & 1 == 0 { self.finishPointer(submit: true) }
+      }
+    }
+    pointerTimer = timer
+    RunLoop.main.add(timer, forMode: .common)
+  }
+
+  override func mouseDragged(with event: NSEvent) {
+    if !inside(event.locationInWindow) { finishPointer(submit: false) }
+  }
+  override func mouseUp(with event: NSEvent) {
+    finishPointer(submit: inside(event.locationInWindow))
+  }
+  func finishPointer(submit: Bool) {
+    guard let pointerTimer else { return }
+    pointerTimer.invalidate()
+    self.pointerTimer = nil
+    onRelease(submit)
+  }
 
   override func draw(_ dirtyRect: NSRect) {
     guard let c = NSGraphicsContext.current?.cgContext else { return }
-    Self.render(orb, in: c)
+    Self.render(orb, in: c, hover: hover, pointer: pointerHold)
   }
 
-  static func render(_ orb: Orb, in c: CGContext) {
+  static func render(_ orb: Orb, in c: CGContext, hover: Bool = false, pointer: Bool = false) {
     c.saveGState()
+    defer { c.restoreGState() }
     let card = NSRect(origin: .zero, size: size).insetBy(dx: 4, dy: 4)
-    c.addPath(CGPath(roundedRect: card, cornerWidth: 13, cornerHeight: 13, transform: nil))
+    c.addPath(CGPath(roundedRect: card, cornerWidth: 15, cornerHeight: 15, transform: nil))
     c.clip()
     orb.landscape(c, in: card)
-
+    let pearl = NSColor(srgbRed: 1, green: 0.967, blue: 0.934, alpha: 1)
     func label(
-      _ text: String, y: Double, size: Double, weight: NSFont.Weight,
-      alpha: Double, trailing: Bool = false, serif: Bool = false
+      _ text: String, _ x: Double, _ y: Double, _ font: NSFont,
+      _ color: NSColor, trailing: Bool = false
     ) {
-      let system = NSFont.systemFont(ofSize: size, weight: weight)
-      let font =
-        serif
-        ? (system.fontDescriptor.withDesign(.serif).flatMap {
-          NSFont(descriptor: $0, size: size)
-        } ?? system) : system
-      let attrs: [NSAttributedString.Key: Any] = [
-        .font: font,
-        .foregroundColor: NSColor(srgbRed: 1, green: 0.977, blue: 0.937, alpha: alpha),
-      ]
-      let x = trailing ? Self.size.width - 22 - text.size(withAttributes: attrs).width : 22
-      text.draw(at: .init(x: x, y: y - ceil(-font.descender)), withAttributes: attrs)
+      let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: color]
+      let left = trailing ? x - text.size(withAttributes: attrs).width : x
+      text.draw(at: .init(x: left, y: y - ceil(-font.descender)), withAttributes: attrs)
     }
     let title: String
     switch orb.state {
@@ -45,23 +103,83 @@ final class MenuArt: NSView {
     case .thinking: title = "Thinking"
     case .speaking: title = "Speaking"
     }
-    label("Mia", y: 241, size: 26, weight: .regular, alpha: 0.98, serif: true)
+    let name =
+      NSFont(name: "Baskerville-Italic", size: 35) ?? NSFont.systemFont(ofSize: 30, weight: .light)
+    label("Mia", 21, 237, name, pearl)
     label(
-      orb.unavailable ? "Unavailable" : title, y: 245, size: 13, weight: .regular, alpha: 0.82,
-      trailing: true)
-    if !orb.unavailable {
-      let action =
-        orb.state == .here
-        ? "Release to finish" : (orb.state == .resting ? "Hold to talk" : "Hold to interrupt")
-      label(action, y: 24, size: 13, weight: .regular, alpha: 0.76)
-      label("⌃ ⇧ Space", y: 24, size: 13, weight: .medium, alpha: 0.95, trailing: true)
+      orb.unavailable ? "Unavailable" : title, 285, 245, .systemFont(ofSize: 13),
+      pearl.withAlphaComponent(0.90), trailing: true)
+    guard !orb.unavailable else { return }
+    let live = orb.state == .here
+    let shape = CGPath(roundedRect: button, cornerWidth: 21.5, cornerHeight: 21.5, transform: nil)
+    let color = live ? NSColor(srgbRed: 0.23, green: 0.10, blue: 0.15, alpha: 1) : pearl
+    c.addPath(shape)
+    c.setFillColor(pearl.withAlphaComponent(live ? 0.96 : (hover ? 0.20 : 0.095)).cgColor)
+    c.fillPath()
+    c.addPath(shape)
+    c.setLineWidth(0.7)
+    c.setStrokeColor(pearl.withAlphaComponent(hover ? 0.62 : 0.32).cgColor)
+    c.strokePath()
+    let action =
+      live ? "Release to finish" : (orb.state == .resting ? "Hold to talk" : "Hold to interrupt")
+    label(action, 56, 34, .systemFont(ofSize: 13, weight: .medium), color)
+    let timeLeft = max(0, Hold.limit - Int(orb.age))
+    let hint =
+      live
+      ? (timeLeft <= 10 ? "\(timeLeft)s left" : (pointer ? "Drag out to cancel" : "⌃ ⇧ Space"))
+      : "⌃ ⇧ Space"
+    label(
+      hint, 274, 34, .systemFont(ofSize: live ? 11 : 12, weight: .regular),
+      color.withAlphaComponent(0.82), trailing: true)
+    c.translateBy(x: 39, y: 38.5)
+    c.setFillColor(color.cgColor)
+    c.setStrokeColor(color.cgColor)
+    if live || orb.state == .speaking {
+      c.setLineCap(.round)
+      c.setLineWidth(1.7)
+      for i in -2...2 {
+        let x = Double(i) * 3.2
+        let h = 1.2 + (2.1 - abs(Double(i))) * (1.2 + 2.3 * orb.level)
+        c.move(to: .init(x: x, y: -h))
+        c.addLine(to: .init(x: x, y: h))
+      }
+      c.strokePath()
+    } else {
+      c.scaleBy(x: 0.83, y: 0.83)
+      Orb(state: .here, time: 0, level: 0).symbol(c)
     }
-    c.restoreGState()
   }
 }
 
 @MainActor
 extension Orb {
+  // Render the same horizon at native icon sizes without text or controls.
+  static func iconset(_ directory: URL) throws {
+    let light = Orb(state: .resting, time: 0, level: 0)
+    for points in [16, 32, 128, 256, 512] {
+      for scale in [1, 2] {
+        let n = points * scale
+        guard
+          let c = CGContext(
+            data: nil, width: n, height: n, bitsPerComponent: 8, bytesPerRow: 0,
+            space: CGColorSpace(name: CGColorSpace.sRGB)!,
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        else { throw CocoaError(.fileWriteUnknown) }
+        let factor = Double(n) / 320
+        c.scaleBy(x: factor, y: factor)
+        let bounds = CGRect(x: 30, y: 30, width: 260, height: 260)
+        c.addPath(CGPath(roundedRect: bounds, cornerWidth: 58, cornerHeight: 58, transform: nil))
+        c.clip()
+        light.landscape(c, in: bounds)
+        guard let image = c.makeImage(),
+          let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])
+        else { throw CocoaError(.fileWriteUnknown) }
+        let suffix = scale == 1 ? "" : "@2x"
+        try png.write(to: directory.appendingPathComponent("icon_\(points)x\(points)\(suffix).png"))
+      }
+    }
+  }
+
   static func proof(_ url: URL) throws {
     let sheet = NSImage(size: .init(width: 360, height: 144))
     sheet.lockFocus()

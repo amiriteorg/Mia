@@ -1,4 +1,5 @@
 import AVFoundation
+import os
 
 // The converter belongs exclusively to this tap's serial audio callback.
 // Never move AVAudioPCMBuffer into an asynchronous task.
@@ -49,14 +50,22 @@ final class Microphone {
   typealias Frames = AsyncThrowingStream<Data, Error>
   private var engine: AVAudioEngine?
   private var stream: Frames.Continuation?
+  // A single scalar lets the artwork follow input even before the
+  // socket is configured. No buffer escapes the existing audio path.
+  private let meter = OSAllocatedUnfairLock(initialState: 0.0)
+  var level: Double { meter.withLock { $0 } }
 
   // Keep callbacks off the MainActor even when installed from a hotkey.
-  nonisolated private static func tap(_ converter: Downsampler, _ stream: Frames.Continuation)
+  nonisolated private static func tap(
+    _ converter: Downsampler, _ stream: Frames.Continuation, _ meter: OSAllocatedUnfairLock<Double>
+  )
     -> AVAudioNodeTapBlock
   {
     { buffer, _ in
       do {
         let data = try converter.convert(buffer)
+        let strength = VoiceLevels.input(data)
+        meter.withLock { $0 = strength }
         if !data.isEmpty, case .dropped = stream.yield(data) {
           stream.finish(throwing: LiveError.overloaded)
         }
@@ -72,7 +81,8 @@ final class Microphone {
     let (frames, stream) = Frames.makeStream(bufferingPolicy: .bufferingOldest(64))
     self.stream = stream
     self.engine = engine
-    input.installTap(onBus: 0, bufferSize: 1024, format: format, block: Self.tap(converter, stream))
+    input.installTap(
+      onBus: 0, bufferSize: 1024, format: format, block: Self.tap(converter, stream, meter))
     try engine.start()
     return frames
   }
@@ -96,20 +106,37 @@ final class Speaker {
   private var levels = VoiceLevels()
   var level: Double {
     guard format != nil, let time = player.lastRenderTime,
-          let playback = player.playerTime(forNodeTime:time) else { return 0 }
-    return levels.value(at:playback.sampleTime)
+      let playback = player.playerTime(forNodeTime: time)
+    else { return 0 }
+    return levels.value(at: playback.sampleTime)
+  }
+
+  // Prepare output after speech_end, while the server is working.
+  // Prepare the last observed rate. A different first audio_meta
+  // must be allowed to replace that guess before any samples play.
+  func prepare(rate: Double) throws {
+    if format?.sampleRate == rate {
+      if !engine.isRunning { try engine.start() }
+      return
+    }
+    guard !player.isPlaying,
+      let mono = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1)
+    else { throw LiveError.invalidAudio }
+    if format != nil {
+      engine.stop()
+      engine.disconnectNodeOutput(player)
+    } else if player.engine == nil {
+      engine.attach(player)
+    }
+    format = nil
+    engine.connect(player, to: engine.mainMixerNode, format: mono)
+    player.volume = muted ? 0 : 1
+    try engine.start()
+    format = mono
   }
 
   func play(_ pcm: Data, rate: Double, drained: @escaping @MainActor @Sendable () -> Void) throws {
-    if format == nil {
-      guard let mono = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1)
-      else { throw LiveError.invalidAudio }
-      engine.attach(player)
-      engine.connect(player, to: engine.mainMixerNode, format: mono)
-      player.volume = muted ? 0 : 1
-      try engine.start()
-      format = mono
-    }
+    try prepare(rate: rate)
     let count = AVAudioFrameCount(pcm.count / 2)
     guard let format, format.sampleRate == rate,
       let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: count),
@@ -122,7 +149,7 @@ final class Speaker {
         output[i] = Float(Int16(littleEndian: sample)) / 32768
       }
     }
-    levels.append(UnsafeBufferPointer(start:output,count:Int(count)), rate:rate)
+    levels.append(UnsafeBufferPointer(start: output, count: Int(count)), rate: rate)
     player.scheduleBuffer(buffer, completionCallbackType: .dataPlayedBack) { _ in
       Task { @MainActor in drained() }
     }

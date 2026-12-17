@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
+  <key>CFBundleIconFile</key><string>Mia.icns</string>
   <key>CFBundleName</key><string>Mia</string>
   <key>CFBundleIdentifier</key><string>org.amirite.mia.orb</string>
   <key>CFBundleVersion</key><string>1</string>
@@ -10,5 +11,5 @@
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>LSUIElement</key><true/>
   <key>NSMicrophoneUsageDescription</key>
-  <string>While you hold Control–Shift–Space, Mia streams your voice to the local server on this Mac. Release to stop.</string>
+  <string>While you hold Control–Shift–Space or the talk button in the menu, Mia streams your voice to the local server on this Mac. Release to stop.</string>
 </dict></plist>

@@ -50,7 +50,11 @@ contents. Offline model environment variables alone did not prevent it.
 
 ## Mac menu bar
 
-The shortcut opens microphone capture only during an explicit hold.
+The microphone opens only during an explicit hold of the global
+shortcut or the menu’s talk control. Drag out of the button or close
+the menu to cancel a pointer hold. The live input meter uses one
+amplitude value from the existing capture tap. Reply preparation
+starts the output engine after capture ends.
 Mia sends 16 kHz audio to the local gateway and stores the conversation
 ID in app preferences. The server persists transcripts in its usual
 conversation database. The native client requires confirmation that
@@ -100,3 +104,13 @@ This is sampled socket evidence for one build and launcher, not proof
 of zero egress across other launches, OS services or devices. Short
 connections can fall between samples. See [the report](reports/mac-presence.md)
 for test conditions and the unresolved ordinary-launcher finding.
+
+
+### Mac voice controls · 17 December 2026
+
+A repeat of the restricted gateway probe with the new audio path and
+menu controls counted 66 snapshots, all 66 with the native process,
+186 loopback rows and zero other rows. Four recorded turns used muted
+output. This covers the recorded client path and the sampled processes.
+It does not establish physical microphone behavior or continuous
+isolation. See [measurements](reports/mac-presence.md).

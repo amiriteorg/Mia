@@ -21,7 +21,7 @@ struct Orb {
   }
 
   // The compact status changes immediately, independently of the light's motion.
-  private func symbol(_ c: CGContext) {
+  func symbol(_ c: CGContext) {
     c.setLineCap(.round)
     c.setLineWidth(1.8)
     if unavailable {
@@ -135,17 +135,21 @@ struct Orb {
     return context.makeImage()
   }()
 
-  private func water(_ c: CGContext, brightness: Double, voice: Double) {
-    let bed = gradient([ink(0x9E5152), ink(0x502F40), ink(0x271D2B), ink(0x13121C), ink(0x100F16)])
+  @MainActor private func scenery(_ c: CGContext) {
+    let sky = gradient([ink(0x1C1526), ink(0x49283F), ink(0xAB5269), ink(0xF68D8C), ink(0xFFD1A3)])
+    c.drawLinearGradient(
+      sky, start: .init(x: 0, y: 166), end: .zero, options: [.drawsBeforeStartLocation])
+    haze(c, -131, 74, 220, 158, 0xC54E69, 0.65)
+    haze(c, 136, 68, 226, 161, 0x514169, 0.82)
+    haze(c, 4, 0, 192, 105, 0xFFA38C, 0.69)
+    let bed = gradient([ink(0xC58089), ink(0x744259), ink(0x382337), ink(0x1E1522), ink(0x17101E)])
     c.drawLinearGradient(
       bed, start: .zero, end: .init(x: 0, y: -106), options: [.drawsAfterEndLocation])
     c.saveGState()
     c.clip(to: .init(x: -160, y: -124, width: 320, height: 124))
-    haze(c, 112, -8, 160, 91, 0x24315B, 0.88)
-    haze(c, -132, -6, 190, 60, 0xA5372C, 0.8)
-    haze(c, 0, -1, 125, 39, 0xFF692E, 0.95)
-    haze(c, 0, 1, 29 + voice * 22, 88, 0xFF7C46, 0.92)
-    haze(c, 0, 0, 20 + voice * 12, 56, 0xFFD19D, brightness * 0.76)
+    haze(c, 112, -8, 160, 91, 0x45365F, 0.88)
+    haze(c, -132, -6, 190, 60, 0xA54459, 0.8)
+    haze(c, 0, -1, 125, 39, 0xFF9D82, 0.95)
     let r = Self.samples
     for i in 0..<900 {
       let j = 4 * i
@@ -154,31 +158,59 @@ struct Orb {
       let x = 312 * (r[j + 1] - 0.5)
       let h = (0.25 + 1.15 * z) * (0.5 + r[j + 2])
       let w = 3 + (4 + 30 * z) * r[j + 3]
-      let shift = sin(time + r[j + 2] * 6.28)
+      let shift = sin(r[j + 2] * 6.28)
       c.setFillColor(ink(i.isMultiple(of: 2) ? 0x170F20 : 0xF5A58D, (1 - z) * 0.14))
       c.fillEllipse(in: oval(x + shift * (1 + 5 * z), y, w, h))
     }
+    c.restoreGState()
+    if let texture = Self.grain {
+      c.saveGState()
+      c.setAlpha(0.048)
+      c.draw(texture, in: .init(x: -160, y: -120, width: 320, height: 300))
+      c.restoreGState()
+    }
+  }
+
+  // Draw the sky, distant wavelets and fixed grain once at Retina scale.
+  // Only the light and its reflections change while the menu is open.
+  @MainActor private static let backdrop: CGImage? = {
+    guard
+      let c = CGContext(
+        data: nil, width: 640, height: 600, bitsPerComponent: 8,
+        bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+    else { return nil }
+    c.scaleBy(x: 2, y: 2)
+    c.translateBy(x: 160, y: 120)
+    Orb(state: .resting, time: 0, level: 0).scenery(c)
+    return c.makeImage()
+  }()
+
+  private func water(_ c: CGContext, brightness: Double, voice: Double) {
+    c.saveGState()
+    c.clip(to: .init(x: -160, y: -124, width: 320, height: 124))
+    haze(c, 0, 1, 29 + voice * 27, 85, 0xFF9B80, 0.88)
+    haze(c, 0, 0, 20 + voice * 17, 56, 0xFFE6AF, brightness * 0.79)
+    let r = Self.samples
     // Perspective spreads the highlights and slows them at the horizon.
     c.setBlendMode(.screen)
-    let shimmer = gradient([ink(0xFFD69E, 0), ink(0xFFCE8D, 0.95), ink(0xFFD69E, 0)])
+    let shimmer = ink(0xFFE0BC, 0.87)
+    c.setFillColor(shimmer)
     for i in 0..<214 {
       let j = 4 * i
       let z = r[j] * r[j]
-      let phase = time * 2 + r[j + 3] * 2 * .pi
+      let phase = time * 1.28 + r[j + 3] * 2 * .pi - z * 6
       let wave = sin(phase)
       let distance = 79 * z
-      let spread = 12 + z * 18 + voice * (7 + 34 * z)
+      let pulse = voice * (0.72 + 0.28 * cos(14 * z - 4 * time))
+      let spread = 12 + z * 18 + pulse * (12 + 44 * z)
       let x = spread * (2 * r[j + 1] - 1 + (0.13 + 0.12 * voice) * wave)
       let y = -0.5 - distance + z * cos(phase)
       let w = 2 + r[j + 2] * (7 + z * 23) + voice * 7
       let h = 0.28 + z * (0.42 + 0.6 * r[j + 2])
-      let fade = (1 - z) * (1 - z) * (0.58 + 0.4 * wave)
-      c.saveGState()
+      let fade = (1 - z) * (1 - z) * (0.46 + 0.34 * wave)
       c.setAlpha(fade * brightness)
-      c.clip(to: .init(x: x - w, y: y - h, width: 2 * w, height: 2 * h))
-      c.drawLinearGradient(
-        shimmer, start: .init(x: x - w, y: y), end: .init(x: x + w, y: y), options: [])
-      c.restoreGState()
+      c.fillEllipse(in: oval(x, y, w, h))
     }
     c.restoreGState()
   }
@@ -203,15 +235,15 @@ struct Orb {
       radius: 30 + 0.75 * breath + 0.6 * swell + listen * (1 + level * 3) + 2 * voice,
       brightness: 0.82 + 0.13 * listen - 0.46 * think + 0.16 * voice,
       voice: voice)
-    guard let origin, age < 0.64 else { return target }
-    let t = max(0, age / 0.64)
+    guard let origin, age < 0.52 else { return target }
+    let t = max(0, age / 0.52)
     let blend = t * t * (3 - 2 * t)
     func mix(_ a: Double, _ b: Double) -> Double { a + (b - a) * blend }
     return Sunlight(
       elevation: mix(origin.elevation, target.elevation),
       radius: mix(origin.radius, target.radius),
       brightness: mix(origin.brightness, target.brightness),
-      voice: mix(origin.voice, target.voice))
+      voice: origin.voice + (target.voice - origin.voice) * min(1, age / 0.10))
   }
 
   @MainActor func landscape(_ c: CGContext, in bounds: CGRect) {
@@ -223,37 +255,33 @@ struct Orb {
     let radius = light.radius
     let brightness = light.brightness
     let voice = light.voice
-    let sky = gradient([ink(0x191724), ink(0x382334), ink(0x91404B), ink(0xF66D51), ink(0xFCA263)])
-    c.drawLinearGradient(
-      sky, start: .init(x: 0, y: 166), end: .zero, options: [.drawsBeforeStartLocation])
-    haze(c, -131, 74, 220, 158, 0xCF3926, 0.65)
-    haze(c, 136, 68, 226, 161, 0x343862, 0.96)
-    haze(c, 4, 0, 192, 105, 0xFF793C, 0.69)
-    haze(c, 0, elevation, 156, 132, 0xFF5631, 0.57 + voice * 0.26)
+    if let backdrop = Self.backdrop {
+      c.draw(backdrop, in: .init(x: -160, y: -120, width: 320, height: 300))
+    } else {
+      scenery(c)
+    }
+    c.saveGState()
+    c.clip(to: .init(x: -160, y: 0, width: 320, height: 180))
+    haze(c, 0, elevation, 156, 132, 0xFF8161, 0.37 + voice * 0.26)
     c.saveGState()
     c.setBlendMode(.screen)
-    haze(c, 0, elevation, 110, 102, 0xFF8033, brightness * 0.92)
-    haze(c, 0, elevation, radius * 1.52, radius * 1.52, 0xFFE199, 0.69)
+    haze(c, 0, elevation, 110, 102, 0xFF9471, brightness * 0.92)
+    haze(c, 0, elevation, radius * 1.52, radius * 1.52, 0xFFF1D6, 0.69)
     c.restoreGState()
     if !unavailable {
       c.saveGState()
       c.addEllipse(in: oval(0, elevation, radius, radius))
       c.clip()
       c.drawLinearGradient(
-        gradient([ink(0xFFFEF0), ink(0xFFF9E2), ink(0xFFE0A6)]),
+        gradient([ink(0xFFFEF0), ink(0xFFF9E2), ink(0xFFDFBD)]),
         start: .init(x: 0, y: elevation + radius), end: .init(x: 0, y: elevation - radius),
         options: [])
       c.restoreGState()
     }
-    haze(c, 0, 2, 183, 25, 0xFFAC6B, 0.88)
-    haze(c, -54, 8, 183, 10, 0xFFBB94, 0.29)
+    haze(c, 0, 2, 183, 25, 0xFFBD9E, 0.88)
+    haze(c, -54, 8, 183, 10, 0xFFE2C9, 0.29)
+    c.restoreGState()
     water(c, brightness: unavailable ? 0 : brightness, voice: voice)
-    if let texture = Self.grain {
-      c.saveGState()
-      c.setAlpha(0.055)
-      c.draw(texture, in: .init(x: -160, y: -120, width: 320, height: 300))
-      c.restoreGState()
-    }
     if unavailable {
       c.setFillColor(ink(0x17141C, 0.78))
       c.fill(.init(x: -160, y: -120, width: 320, height: 300))

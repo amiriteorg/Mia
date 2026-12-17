@@ -81,6 +81,9 @@ private final class Loopback: NSObject, URLSessionTaskDelegate {
 
 @MainActor
 public final class Gateway {
+  // Only a rate hint survives a turn, never the sound. The local
+  // Mia reference voice outputs 22.05 kHz on the tested Mac.
+  fileprivate var rateHint: Double = 22_050
   private let session: URLSession
   private let root = URL(string: "http://127.0.0.1:8899/api/conversations")!
   private let key = "MiaOrb.conversation"
@@ -107,6 +110,9 @@ public final class Gateway {
     return models["tts"] == true && (models["asr_fast"] == true || models["asr"] == true)
   }
 
+  /// Forget only the local pointer. The server archive remains intact.
+  public func startFresh() { UserDefaults.standard.removeObject(forKey: key) }
+
   func conversation() async throws -> String {
     if let id = UserDefaults.standard.string(forKey: key) {
       let (data, response) = try await session.data(from: root.appendingPathComponent(id))
@@ -127,6 +133,7 @@ public final class Gateway {
     guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw LiveError.offline }
     let record = try JSONDecoder().decode(Conversation.self, from: data)
     guard record.provider_id == nil else { throw LiveError.incompatible }
+    try Task.checkCancellation()
     UserDefaults.standard.set(record.id, forKey: key)
     return record.id
   }
@@ -147,12 +154,15 @@ public final class Turn {
   private var reply = Reply()
   private var finished = false
   public private(set) var holding = false
-  private var micLevel = 0.0
-  public var level: Double { holding ? micLevel : speaker.level }
+  public private(set) var noSpeech = false
+  public var level: Double { holding ? input.level : speaker.level }
   public var onState: (Light, String) -> Void = { _, _ in }
   public var onFinish: (String?) -> Void = { _ in }
   public var onPCM: (Data, Double) -> Void = { _, _ in }
   public var onFallback: () -> Void = {}
+  public private(set) var preparationMS: Double?
+  public private(set) var firstBufferMS: Double?
+  public private(set) var firstRate: Double?
 
   public init(gateway: Gateway) { self.gateway = gateway }
 
@@ -162,7 +172,7 @@ public final class Turn {
     onState(.here, "Microphone on · release to stop")
     do {
       let frames = try input.start()
-      deadline(seconds: 40)
+      deadline(seconds: Hold.limit)
       start(frames, fixture: nil, deep: false)
     } catch { stop(error.localizedDescription) }
   }
@@ -229,11 +239,16 @@ public final class Turn {
         try await ws.send(.string(#"{"type":"speech_start"}"#))
         for try await data in frames {
           try Task.checkCancellation()
-          if holding { micLevel = VoiceLevels.input(data) }
           try await ws.send(.data(data))
         }
         try Task.checkCancellation()
         try await ws.send(.string(#"{"type":"speech_end"}"#))
+        try Task.checkCancellation()
+        // This is output only. Never open an input device speculatively.
+        let prepareStart = ProcessInfo.processInfo.systemUptime
+        if (try? speaker.prepare(rate: gateway.rateHint)) != nil {
+          preparationMS = (ProcessInfo.processInfo.systemUptime - prepareStart) * 1000
+        }
         var fallback = false
         while !reply.done {
           let packet = try await ws.receive()
@@ -248,6 +263,8 @@ public final class Turn {
             }
           case .data(let data):
             guard let rate = try reply.accept(data) else { continue }
+            let first = firstRate == nil
+            let scheduleStart = ProcessInfo.processInfo.systemUptime
             let pcm = Data(data.dropFirst(4))
             try speaker.play(pcm, rate: rate) { [weak self] in
               guard let self, !self.finished else { return }
@@ -258,13 +275,23 @@ public final class Turn {
                 self.onState(.thinking, "Waiting for audio")
               }
             }
-            onState(.speaking, fallback ? "Speaking via local fallback" : "Mia is speaking · hold to interrupt")
+            if first {
+              gateway.rateHint = rate
+              firstRate = rate
+              firstBufferMS = (ProcessInfo.processInfo.systemUptime - scheduleStart) * 1000
+            }
+            if reply.queued == 1 {
+              onState(
+                .speaking,
+                fallback ? "Speaking via local fallback" : "Mia is speaking · hold to interrupt")
+            }
             onPCM(pcm, rate)
           @unknown default: throw LiveError.failed
           }
         }
         if reply.drained { stop() }
       } catch {
+        noSpeech = (error as? LiveError) == .silence
         stop((error as? LiveError)?.localizedDescription ?? LiveError.offline.localizedDescription)
       }
     }

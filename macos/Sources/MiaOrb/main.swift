@@ -12,10 +12,16 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
   private var unavailable = false
   private var turn: Turn?
   private var key: EventHotKeyRef?
-  private var held = false
+  private var hold = Hold()
+  private let stopItem = NSMenuItem()
+  private let newItem = NSMenuItem()
+  private let retryItem = NSMenuItem()
+  private var held: Bool { hold.owner != nil }
   private var timer: Timer?
   private let art = MenuArt(frame: NSRect(origin: .zero, size: MenuArt.size))
   private var menuOpen = false
+  private var lastIconTime = 0.0
+  private var wasStill = false
   private var timerRate = 0.0
   private var previousTime = ProcessInfo.processInfo.systemUptime
   private var previousLight: Orb.Sunlight?
@@ -32,12 +38,32 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let header = NSMenuItem()
     art.setAccessibilityElement(true)
     art.setAccessibilityRole(.image)
+    art.setAccessibilityHelp("Hold Control Shift Space to speak. Release to send.")
+    art.onPress = { [weak self] in
+      guard let self, self.menuOpen else { return false }
+      self.begin(.menu)
+      return self.hold.owner == .menu && self.turn?.holding == true
+    }
+    art.onRelease = { [weak self] submit in
+      guard let self, self.hold.owner == .menu else { return }
+      if submit { self.end(.menu) } else { self.cancel() }
+    }
     header.view = art
     menu.addItem(header)
     menu.addItem(status)
     status.setAccessibilityHelp(shortcut)
     menu.addItem(.separator())
-    menu.addItem(withTitle: "Stop", action: #selector(cancel), keyEquivalent: ".").target = self
+    for (entry, title, action, key) in [
+      (stopItem, "Stop", #selector(cancel), "."),
+      (newItem, "New conversation", #selector(newConversation), "n"),
+      (retryItem, "Check connection", #selector(recheck), "r"),
+    ] {
+      entry.title = title
+      entry.action = action
+      entry.keyEquivalent = key
+      entry.target = self
+      menu.addItem(entry)
+    }
     menu.addItem(
       withTitle: "Quit Mia", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
     item.menu = menu
@@ -72,6 +98,28 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
   }
 
+  @objc private func newConversation() {
+    guard !held, turn == nil else { return }
+    gateway.startFresh()
+    show(.resting, "Next turn starts a new conversation", detail: true)
+  }
+
+  @objc private func recheck() {
+    if AVCaptureDevice.authorizationStatus(for: .audio) == .denied,
+      let link = URL(
+        string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone")
+    {
+      NSWorkspace.shared.open(link)
+      return
+    }
+    Task {
+      let ready = await gateway.ready()
+      guard !held, turn == nil else { return }
+      disconnected = !ready
+      show(.resting, ready ? "Resting" : "Local server unavailable", error: !ready)
+    }
+  }
+
   func menuWillOpen(_ menu: NSMenu) {
     menuOpen = true
     draw(force: true)
@@ -79,13 +127,15 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
   func menuDidClose(_ menu: NSMenu) {
     menuOpen = false
+    art.finishPointer(submit: false)
     draw(force: true)
   }
 
   // At rest the compact image only needs a slow tide. A quiet timer
   // checks for display preference changes when animation is disabled.
   private func schedule(still: Bool) {
-    let fps = still ? 1.0 : (menuOpen || light != .resting ? 30.0 : 10.0)
+    let moving = light != .resting || ProcessInfo.processInfo.systemUptime - changedAt < 0.6
+    let fps = still ? 1.0 : (menuOpen ? (moving ? 60.0 : 30.0) : (light != .resting ? 30.0 : 10.0))
     guard timerRate != fps else { return }
     timerRate = fps
     timer?.invalidate()
@@ -117,7 +167,7 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let down = GetEventKind(event) == kEventHotKeyPressed
         MainActor.assumeIsolated {
           let agent = Unmanaged<Agent>.fromOpaque(context).takeUnretainedValue()
-          if down { agent.begin() } else { agent.end() }
+          if down { agent.begin(.shortcut) } else { agent.end(.shortcut) }
         }
         return noErr
       }, 2, &specs, Unmanaged.passUnretained(self).toOpaque(), nil)
@@ -128,10 +178,11 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
       id, target, 0, &key) == noErr
   }
 
-  private func begin() {
+  private func begin(_ source: Hold.Source) {
     guard !held else { return }
-    held = true
     turn?.stop()
+    guard hold.begin(source) else { return }
+    defer { if turn?.holding != true { hold.cancel() } }
     guard item.isVisible else {
       show(.resting, "Show Mia in the menu bar before talking", error: true)
       return
@@ -152,8 +203,12 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
       turn = current
       current.onState = { [weak self] in self?.show($0, $1, detail: $1.contains("fallback")) }
       current.onFinish = { [weak self] reason in
-        self?.turn = nil
-        self?.show(.resting, reason ?? "Resting", error: reason != nil)
+        guard let self else { return }
+        let quiet = self.turn?.noSpeech == true
+        self.turn = nil
+        self.hold.cancel()
+        self.art.finishPointer(submit: false)
+        self.show(.resting, reason ?? "Resting", error: reason != nil && !quiet, detail: quiet)
       }
       current.press()
     default:
@@ -161,13 +216,14 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
   }
 
-  private func end() {
-    held = false
+  private func end(_ source: Hold.Source) {
+    guard hold.end(source) else { return }
     turn?.release()
   }
 
   @objc private func cancel() {
-    held = false
+    hold.cancel()
+    art.finishPointer(submit: false)
     turn?.stop()
   }
 
@@ -186,6 +242,13 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
     light = state
     unavailable = error
+    stopItem.isHidden = state == .resting
+    stopItem.title = state == .here ? "Cancel recording" : "Stop reply"
+    newItem.isHidden = state != .resting || error
+    retryItem.isHidden = !error || key == nil
+    retryItem.title =
+      AVCaptureDevice.authorizationStatus(for: .audio) == .denied
+      ? "Microphone settings…" : "Check connection"
     status.title = label
     status.isHidden = !error && !detail
     art.setAccessibilityLabel("Mia, \(label). \(shortcut)")
@@ -209,7 +272,15 @@ final class Agent: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let orb = Orb(
       state: light, time: still ? 0 : phase, level: still ? 0 : strength,
       swell: swell, unavailable: unavailable, origin: still ? nil : previousLight, age: age)
-    button.image = orb.image()
+    // A compact item does not need to be rebuilt at display cadence.
+    if force || (!still && now - lastIconTime >= (light == .resting ? 0.095 : 0.03))
+      || still != wasStill
+    {
+      button.image = orb.image()
+      lastIconTime = now
+      wasStill = still
+    }
+    art.pointerHold = hold.owner == .menu
     art.orb = orb
     if menuOpen { art.needsDisplay = true }
     if force { button.displayIfNeeded() }
@@ -223,6 +294,8 @@ if CommandLine.arguments.count >= 4 && CommandLine.arguments[1] == "--probe" {
 } else if CommandLine.arguments.count == 4 && CommandLine.arguments[1] == "--study" {
   try Orb.study(
     URL(fileURLWithPath: CommandLine.arguments[2]), frames: Int(CommandLine.arguments[3]) ?? 1)
+} else if CommandLine.arguments.count == 3 && CommandLine.arguments[1] == "--iconset" {
+  try Orb.iconset(URL(fileURLWithPath: CommandLine.arguments[2]))
 } else if CommandLine.arguments.count == 3 && CommandLine.arguments[1] == "--proof" {
   try Orb.proof(URL(fileURLWithPath: CommandLine.arguments[2]))
 } else {

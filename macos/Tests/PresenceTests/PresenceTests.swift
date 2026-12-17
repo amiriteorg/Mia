@@ -4,6 +4,33 @@ import XCTest
 @testable import Presence
 
 final class PresenceTests: XCTestCase {
+  func testReleaseOnlySubmitsTheOwningHold() {
+    var hold = Hold()
+    for source: Hold.Source in [.shortcut, .menu] {
+      let other: Hold.Source = source == .menu ? .shortcut : .menu
+      XCTAssertFalse(hold.end(source))
+      XCTAssertTrue(hold.begin(source))
+      XCTAssertFalse(hold.begin(other))
+      XCTAssertFalse(hold.begin(source))
+      XCTAssertFalse(hold.end(other))
+      XCTAssertEqual(hold.owner, source)
+      XCTAssertTrue(hold.end(source))
+      XCTAssertNil(hold.owner)
+    }
+  }
+
+  func testDragAwayAndLateReleaseCannotSubmit() {
+    var hold = Hold()
+    XCTAssertTrue(hold.begin(.menu))
+    hold.cancel()
+    XCTAssertFalse(hold.end(.menu))
+    XCTAssertTrue(hold.begin(.shortcut))
+    XCTAssertFalse(hold.end(.menu))
+    XCTAssertEqual(hold.owner, .shortcut)
+    hold.cancel()
+    XCTAssertFalse(hold.end(.shortcut))
+  }
+
   private func event(_ json: String) throws -> Event {
     try JSONDecoder().decode(Event.self, from: Data(json.utf8))
   }

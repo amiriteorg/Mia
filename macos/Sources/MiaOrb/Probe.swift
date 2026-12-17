@@ -42,6 +42,7 @@ func probe(arguments: [String]) throws {
     print(
       "states=\((states + [Light.resting.rawValue]).joined(separator:","))",
       "first=\(first ?? .zero)", "elapsed=\(started.duration(to:.now))",
+      "prepareMS=\(turn.preparationMS ?? -1) firstBufferMS=\(turn.firstBufferMS ?? -1) rate=\(turn.firstRate ?? 0)",
       "distinctLevels=\(levels.count)", "bytes=\(bytes)", "fallback=\(fallback)",
       "interrupted=\(interrupted)")
     exit(bytes > 0 && !fallback && (interrupted || levels.count > 1) ? 0 : 1)

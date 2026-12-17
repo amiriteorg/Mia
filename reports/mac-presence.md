@@ -119,8 +119,8 @@ and the owner’s design review remain open.
 
 ## Dusk revision · 2026-12-17
 
-The [status item proof](../docs/design/orb-states.png) shows the sun,
-microphone, dots and waveform on two backgrounds. The [motion study](../docs/design/mia-motion.mp4)
+The [status item proof](../docs/design/orb-dusk.png) shows the sun,
+microphone, dots and waveform on two backgrounds. The [dusk study](../docs/design/dusk.mp4)
 uses the Mac renderer for 300 frames at 30 fps. Voice levels and
 2.5-second turns are simulated. The label and symbol switch immediately.
 The light eases into place over 640 ms unless Reduce Motion is on.
@@ -130,3 +130,51 @@ advancing each transition by 100 ms before starting the next. At each
 boundary, the incoming frame matched the outgoing elevation, radius,
 brightness and reflection strength. The physical microphone and
 owner review remain open.
+
+## Rose dusk and direct voice controls · 2026-12-17
+
+The [native study](../docs/design/mia-motion.mp4) uses simulated levels
+and 300 frames at 30 fps. The menu targets 60 fps during turns and
+30 fps at rest. The light settles over 520 ms, with 100 ms for the
+voice reflection. Reduce Motion freezes the scenery. The
+[22-point symbols](../docs/design/orb-states.png) switch immediately.
+
+### Timing
+
+On the same Mac, the release drawing benchmark rendered 33 frames per
+state into a 616 × 572 bitmap. Excluding the first three frames of each
+state left 120 timings. Median CPU-side drawing time fell from 13.18 ms
+at 46f183e to 3.12 ms with the cached landscape, and p95 from 13.68 ms
+to 3.19 ms. These timings exclude the compositor and display.
+
+A separate output check scheduled 11,024 bytes of silent mono PCM at
+22,050 Hz seven times per condition. Median first-buffer scheduling
+took 22.73 ms starting the output engine on arrival and 9.42 ms with
+it prepared. Conditions ran in that order. The latter excludes setup,
+which now overlaps the server reply. Reproduce both checks with
+`macos/benchmark.sh`.
+
+### Recorded Fish turns
+
+`tests/orb_egress.py` used generated speech, an isolated conversation
+and muted playback. The client initially prepared 24 kHz. All four
+turns arrived at 22,050 Hz. The final build begins with 22,050 Hz,
+learns the most recent rate in memory and reconnects for a different
+first packet. The rate mismatch was exercised on the earlier run.
+
+| Final run | Start to first scheduled buffer | Output preparation | Schedule first buffer |
+| --- | ---: | ---: | ---: |
+| Fish | 1.625 s | 105.13 ms | 2.35 ms |
+| Fish, interrupted | 0.586 s | 79.90 ms | 6.28 ms |
+| Fish, next completed turn | 0.464 s | 82.11 ms | 5.41 ms |
+| Fish Deep | 2.614 s | 80.17 ms | 8.76 ms |
+
+All four used Fish. The earlier baseline after idle took 32.16 s to
+first audio, then 0.790 s on a later completed standard turn. Different
+warmth and reply lengths prevent attributing the difference to the
+client. Cold latency remains open. See the [network sample](../PRIVACY.md).
+
+SwiftPM and Xcode passed nine tests, including competing holds,
+cancellation and stale releases. Actual pointer tracking in a native
+menu, physical microphone permission and audio, VoiceOver, focus during
+a real turn and owner review remain unverified.
