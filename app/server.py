@@ -29,6 +29,7 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile, WebSocket
 from fastapi.responses import Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 import inner_life
+from mind import Mind, UNKNOWN
 import modes
 from pydantic import BaseModel
 
@@ -240,6 +241,7 @@ async def _inner_life_loop():
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    db.mind = await asyncio.to_thread(Mind, db)
     await asyncio.to_thread(engines.load)
     log(f"all core models loaded, active memory {mx.get_active_memory() / 1e9:.1f} GB")
     diary_task = asyncio.create_task(_inner_life_loop())
@@ -316,6 +318,8 @@ class VoiceMetric(BaseModel):
 class NewMemory(BaseModel):
     fact: str
     category: str = "general"
+    layer: str = "long"
+    affect: str = UNKNOWN
 
 
 class EditMessage(BaseModel):
@@ -793,25 +797,33 @@ async def openai_speech(body: OpenAISpeechReq):
 
 @api.get("/api/memories")
 def list_memories():
-    return db.q("SELECT id, fact, category, created_at, updated_at FROM memories ORDER BY updated_at DESC LIMIT 50")
+    return db.mind.all()
+
+
+@api.get("/api/memories/export")
+def export_memory():
+    return Response(db.mind.export(), media_type="application/zip",headers={
+        "Content-Disposition": 'attachment; filename="mia-memory.zip"', "Cache-Control":"no-store"})
 
 
 @api.post("/api/memories")
 def add_memory(body: NewMemory):
-    fact = body.fact.strip()[:300]
-    if not fact:
-        raise HTTPException(400, "empty memory")
-    now = time.time()
-    cur = db.x(
-        "INSERT INTO memories (fact, category, created_at, updated_at) VALUES (?,?,?,?)",
-        (fact, body.category[:40], now, now),
-    )
-    return db.one("SELECT * FROM memories WHERE id=?", (cur.lastrowid,))
+    return save_memory(body, None)
+
+
+@api.put("/api/memories/{mid}")
+def save_memory(body: NewMemory, mid: int):
+    try:
+        return db.mind.save(body.fact, body.category, body.layer, body.affect, mid)
+    except KeyError:
+        raise HTTPException(404,"Unknown memory")
+    except ValueError as exc:
+        raise HTTPException(400,str(exc))
 
 
 @api.delete("/api/memories/{mid}")
 def delete_memory(mid: int):
-    db.x("DELETE FROM memories WHERE id=?", (mid,))
+    db.mind.remove(mid)
     return {"deleted": mid}
 
 
@@ -1118,7 +1130,7 @@ async def chat(body: ChatRequest):
         tone = "grok"
     sys_prompt = SYSTEM_PROMPTS.get(tone, SYSTEM_PROMPT)
     sys_prompt += time_of_day_context()
-    sys_prompt += memory_context(db)
+    sys_prompt += memory_context(db, cue=text or "")
     sys_prompt += inner_life.context_for_prompt(db)
     if body.tools:
         sys_prompt += TOOL_PROMPT

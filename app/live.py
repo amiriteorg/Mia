@@ -210,7 +210,7 @@ async def handle_live_socket(
             "(pure Danish if they speak Danish, pure English if they speak English), and never write stage directions, asterisks, or brackets."
         )
         sys_text += time_of_day_context()
-        sys_text += memory_context(db)
+        sys_text += memory_context(db, cue=user_text)
         sys_text += inner_life.context_for_prompt(db)
         if use_tools:
             sys_text += TOOL_PROMPT
@@ -358,7 +358,7 @@ async def handle_live_socket(
                     "Never use markdown, lists, emojis, stage directions, brackets or asterisks."
                 )
                 fish_sys += time_of_day_context()
-                fish_sys += memory_context(db)
+                fish_sys += memory_context(db, cue=user_text)
                 fish_sys += inner_life.context_for_prompt(db)
                 fish_prompt = user_text
                 if proactive_reason and not user_pcm:

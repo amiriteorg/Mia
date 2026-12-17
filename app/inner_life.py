@@ -98,7 +98,10 @@ def generate_note(db, engines, force: bool = False) -> dict:
         "INSERT INTO inner_life (kind, text, mood, created_at) VALUES (?,?,?,?)",
         ("diary", text, mood, time.time()),
     )
-    return db.one("SELECT * FROM inner_life WHERE id=?", (cur.lastrowid,))
+    saved = db.one("SELECT * FROM inner_life WHERE id=?", (cur.lastrowid,))
+    if hasattr(db,"mind"):
+        db.mind.episode(text,mood,saved["created_at"])
+    return saved
 
 
 def context_for_prompt(db) -> str:
