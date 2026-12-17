@@ -1,37 +1,44 @@
 <!doctype html>
 <html lang="en" data-state="offline">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0c0b0e">
-  <title>Mia · Her space</title>
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/style.css?v=room3">
-  <script defer src="/light.js?v=room3"></script>
-  <script defer src="/app.js?v=room3"></script>
-</head>
-<body>
-  <header>
-    <h1>Mia</h1>
-    <nav aria-label="Her space">
-      <a href="#diary" aria-current="page">Diary</a>
-      <a href="#notes">Voice notes</a>
-      <a href="#memory">Memory</a>
-      <a href="#day">Her day</a>
-      <a href="#archive">Archive</a>
-    </nav>
-    <button id="pause" disabled>Pause actions</button>
-  </header>
-  <main>
-    <div id="sky" aria-hidden="true"><canvas id="water"></canvas><canvas id="orb"></canvas></div>
-    <div id="state" role="status">Connecting</div>
-    <section id="page" aria-label="Diary"><noscript>Enable JavaScript to visit Mia’s space.</noscript></section>
-  </main>
-  <dialog id="card" aria-labelledby="heading">
-    <button id="close" aria-label="Close card">×</button>
-    <h2 id="heading"></h2>
-    <div id="detail"></div>
-  </dialog>
-  <output id="error" role="alert"></output>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0c0b0e" />
+    <title>Mia · Her space</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/style.css?v=room3" />
+    <script defer src="/light.js?v=room3"></script>
+    <script defer src="/app.js?v=room3"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Mia</h1>
+      <nav aria-label="Her space">
+        <a href="#diary" aria-current="page">Diary</a>
+        <a href="#notes">Voice notes</a>
+        <a href="#memory">Memory</a>
+        <a href="#day">Her day</a>
+        <a href="#archive">Archive</a>
+      </nav>
+      <button id="pause" disabled>Pause actions</button>
+    </header>
+    <main>
+      <div id="sky" aria-hidden="true">
+        <canvas id="water"></canvas><canvas id="orb"></canvas>
+      </div>
+      <div id="state" role="status">Connecting</div>
+      <section id="page" aria-label="Diary">
+        <noscript>Enable JavaScript to visit Mia’s space.</noscript>
+      </section>
+    </main>
+    <dialog id="card" aria-labelledby="heading">
+      <button id="close" aria-label="Close card">×</button>
+      <h2 id="heading"></h2>
+      <div id="detail"></div>
+    </dialog>
+    <output id="error" role="alert"></output>
+  </body>
 </html>

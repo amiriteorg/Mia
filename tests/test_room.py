@@ -109,13 +109,13 @@ def check(engine, mobile):
     page.once("dialog", lambda dialog: dialog.accept())
     page.get_by_text("Delete memory").click()
     page.wait_for_selector(".empty")
-    page.locator('a[href="#notes"]').click()
+    page.locator("#sections").select_option("#notes")
     page.get_by_text("A late train").click()
     page.get_by_label("Reply to this note").fill("Thank you")
     page.get_by_text("Save reply").click()
     page.wait_for_selector("dialog", state="hidden")
     assert ("api/notes/note/feedback", "POST") in calls
-    page.locator('a[href="#archive"]').click()
+    page.locator("#sections").select_option("#archive")
     page.locator(".row").click()
     page.get_by_text("<b>Coast</b>").wait_for()
     assert not errors, errors
