@@ -68,3 +68,19 @@ Review actual rendered states at menu-bar size in both appearances.
 Check the interaction from another foreground app with permission
 already granted. Capture network evidence without payloads. A physical
 mic, a full workday and the owner's eye remain independent gates.
+
+## Presence review · 17 December 2026
+
+Keep a single champagne light on warm obsidian in the room. Rest is
+a slow breath. Disconnection and sleep use a still ember. A deliberate
+hold can wake a quiet but reachable brain. An offline surface must
+say so and never start capture. The Mac menu may unfold a single
+glanceable card. It closes with the menu. A link needs a deliberate tap.
+
+The web root is a reading room. Set Mia’s diary like a letter, lead
+with one light and reveal one collection at a time. Notes put playback
+first. Typed replies belong to an individual note. Archived speech is
+a dated document. Only memory editing and note replies use text fields.
+Show an honest empty state. Offer one prominent pause control, and
+keep the default first screen within seven controls. No composer,
+message bubbles, chat links, metrics or decorative motion.
