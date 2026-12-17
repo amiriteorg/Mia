@@ -1,13 +1,13 @@
 {
   "name": "Mia",
   "short_name": "Mia",
-  "description": "Mia - private voice chat running locally on your Mac.",
+  "description": "Mia’s diary, voice notes and shared memory.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#08090a",
-  "theme_color": "#08090a",
+  "background_color": "#0c0b0e",
+  "theme_color": "#0c0b0e",
   "icons": [
     {
       "src": "/icons/icon-192.png",
