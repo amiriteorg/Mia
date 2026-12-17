@@ -422,3 +422,9 @@ def run_tool(db, call: dict) -> tuple[str, str, Optional[dict[str, Any]]]:
     if name == "now":
         return "Checking the time", datetime.now().strftime("%A %d %B %Y, %H:%M"), None
     return "Unknown tool", f"Unknown tool: {name}", None
+
+
+def autonomy_tools(presence):
+    """Keep autonomous tools separate from the model-callable conversation tools."""
+    from actions import Hands
+    return Hands(presence)

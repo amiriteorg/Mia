@@ -25,11 +25,15 @@ os.environ.setdefault("ESPEAK_DATA_PATH", "/opt/homebrew/share/espeak-ng-data")
 
 import mlx.core as mx
 from cryptography.fernet import Fernet
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile, WebSocket
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile, WebSocket, Request
 from fastapi.responses import Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+import sys
+sys.path.append(str(Path(__file__).resolve().parents[1]))
 import inner_life
-from mind import Mind, UNKNOWN
+from mind import Mind, UNKNOWN, HOME, atomic
+from notes import Presence
+from room import routes
 import modes
 from pydantic import BaseModel
 
@@ -229,11 +233,21 @@ fernet = _fernet()
 engines = Engines()
 
 
+async def _senses():
+    while True:
+        try:
+            await asyncio.to_thread(db.presence.process)
+        except Exception as exc:
+            log("presence pass failed",type(exc).__name__)
+        await asyncio.sleep(60)
+
+
 async def _inner_life_loop():
     """Mia writes a small diary note when things are quiet, a few times a day."""
     while True:
         try:
-            await asyncio.to_thread(inner_life.generate_note, db, engines)
+            if not db.presence.paused.is_set():
+                await asyncio.to_thread(inner_life.generate_note, db, engines)
         except Exception as e:  # noqa: BLE001
             log("inner life note failed:", e)
         await asyncio.sleep(1800)
@@ -241,13 +255,17 @@ async def _inner_life_loop():
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    HOME.mkdir(mode=0o700,parents=True,exist_ok=True)
     db.mind = await asyncio.to_thread(Mind, db)
+    db.presence = Presence(HOME,db,engines)
     await asyncio.to_thread(engines.load)
     log(f"all core models loaded, active memory {mx.get_active_memory() / 1e9:.1f} GB")
     diary_task = asyncio.create_task(_inner_life_loop())
+    senses = asyncio.create_task(_senses())
     try:
         yield
     finally:
+        senses.cancel()
         diary_task.cancel()
         try:
             engines.fish.stop()
@@ -256,6 +274,28 @@ async def lifespan(_: FastAPI):
 
 
 api = FastAPI(title="Mia", lifespan=lifespan)
+api.include_router(routes(db))
+
+
+@api.middleware("http")
+async def private_room(request: Request, call_next):
+    # The host is trusted through loopback or a restricted tailnet ACL.
+    # An unrelated website must never drive the owner's gateway.
+    origin = request.headers.get("origin")
+    if origin and origin not in {f"{scheme}://{request.headers.get('host')}" for scheme in ("http", "https")}:
+        return Response(status_code=403)
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    if request.url.path.startswith(("/api/", "/v1/")):
+        response.headers["Cache-Control"] = "private, no-store"
+    elif request.url.path in ("/", "/index.html", "/sw.js"):
+        response.headers["Cache-Control"] = "no-cache"
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; object-src 'none'"
+        )
+        response.headers["Permissions-Policy"] = "microphone=(), camera=(), geolocation=()"
+    return response
 
 
 # ---------------------------------------------------------------------- models
@@ -333,6 +373,7 @@ class EditMessage(BaseModel):
 def health():
     return {
         "status": "ok",
+        **db.presence.state(),
         "models": {
             "medgemma": bool(engines.lms),
             "asr": (engines.asr_fast is not None) or (engines.asr is not None),
@@ -865,6 +906,29 @@ def create_conversation(body: NewConversation):
         (cid, "New chat", body.provider_id, body.voice, body.model or engines.default_model_key(), now, now),
     )
     return db.one("SELECT * FROM conversations WHERE id=?", (cid,))
+
+
+class Continuity(BaseModel):
+    fresh: bool = False
+    previous: Optional[str] = None
+
+
+continuity_lock = threading.Lock()
+
+
+@api.post("/api/presence/conversation")
+def shared_conversation(body: Continuity):
+    """One local conversation pointer across surfaces. Never adopt a hosted thread."""
+    path = HOME / "conversation"
+    with continuity_lock:
+        current = path.read_text().strip() if path.exists() else body.previous
+        item = None
+        if current and not body.fresh:
+            item = db.one("SELECT * FROM conversations WHERE id=? AND provider_id IS NULL", (current,))
+        if not item:
+            item = create_conversation(NewConversation())
+        atomic(path, item["id"])
+        return {"id": item["id"], "provider_id": None}
 
 
 @api.get("/api/conversations/{cid}")

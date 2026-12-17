@@ -86,7 +86,7 @@ public final class Gateway {
   fileprivate var rateHint: Double = 22_050
   private let session: URLSession
   private let base: URL
-  private var root: URL { base.appendingPathComponent("api/conversations") }
+  private var fresh = false
   public private(set) var quiet = false
   public private(set) var noteID: String?
   public private(set) var card: String?
@@ -140,29 +140,24 @@ public final class Gateway {
   }
 
   /// Forget only the local pointer. The server archive remains intact.
-  public func startFresh() { UserDefaults.standard.removeObject(forKey: key) }
+  public func startFresh() {
+    fresh = true
+    UserDefaults.standard.removeObject(forKey: key)
+  }
 
   func conversation() async throws -> String {
-    if let id = UserDefaults.standard.string(forKey: key) {
-      let (data, response) = try await session.data(from: root.appendingPathComponent(id))
-      switch (response as? HTTPURLResponse)?.statusCode {
-      case 200:
-        let record = try JSONDecoder().decode(Conversation.self, from: data)
-        if record.id == id && record.provider_id == nil { return id }
-      case 404: break
-      default: throw LiveError.offline
-      }
-    }
-    try Task.checkCancellation()
-    var request = URLRequest(url: root)
+    var request = URLRequest(url: base.appendingPathComponent("api/presence/conversation"))
     request.httpMethod = "POST"
     request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-    request.httpBody = Data("{}".utf8)
+    var body: [String: Any] = ["fresh": fresh]
+    body["previous"] = UserDefaults.standard.string(forKey: key)
+    request.httpBody = try JSONSerialization.data(withJSONObject: body)
     let (data, response) = try await session.data(for: request)
     guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw LiveError.offline }
     let record = try JSONDecoder().decode(Conversation.self, from: data)
     guard record.provider_id == nil else { throw LiveError.incompatible }
     try Task.checkCancellation()
+    fresh = false
     UserDefaults.standard.set(record.id, forKey: key)
     return record.id
   }
