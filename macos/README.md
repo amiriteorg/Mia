@@ -18,23 +18,21 @@ open -g build/Mia.app
 
 Hold **Control + Shift + Space** in any app. On first use, allow microphone
 access, release the keys and press again. The permission callback cannot
-start a recording. A solid dot marks the mic hold. Release to
+start a recording. A microphone icon marks the hold. Release to
 close input and finish your turn. Hold again during a reply to interrupt.
 The menu offers Stop and Quit. A slashed light means something failed.
 Hover or open the menu for the reason. No login item is registered.
 
 ![Four states on dark and light backgrounds](../docs/design/orb-states.png)
 
-Click the menu-bar mark for a larger view. The four shapes above use
-the system foreground. At rest two outlines move slowly. A solid dot
-marks active input, a folded loop signals thinking and a wave follows
-playback. In the menu, 47 fine copper curves open with your voice and
-unroll into a wave with Mia’s. The player clock drives the wave even
-when Fish sends a whole phrase at once. Reduce Motion freezes the
-curves. Labels and the menu-bar mark always change immediately.
+Click the sprout for a larger view of Mia. The menu-bar symbols above
+show a smiling apricot at rest, a microphone while recording, three
+dots while thinking and a waveform during playback. In the menu, Mia
+tilts toward your voice, glances up at the dots and smiles as she
+speaks. The player clock drives the mouth and waveform. Reduce Motion
+keeps the poses still. The label and menu-bar symbol change immediately.
 
-Compare the [first design](../docs/design/orb-before.png) and the
-[glass version](../docs/design/orb-glass.png) with the
+Compare the [previous design](../docs/design/orb-contour.png) with the
 [ten-second motion study](../docs/design/mia-motion.mp4). The study uses
 the native renderer with simulated levels and turn timing. See the
 [design system](../docs/design-system.md).

@@ -19,7 +19,7 @@ final class MenuArt: NSView {
     let card = NSRect(origin: .zero, size: size).insetBy(dx: 4, dy: 4)
     c.addPath(CGPath(roundedRect: card, cornerWidth: 13, cornerHeight: 13, transform: nil))
     c.clip()
-    c.setFillColor(CGColor(srgbRed: 0.051, green: 0.055, blue: 0.063, alpha: 1))
+    c.setFillColor(CGColor(srgbRed: 1, green: 0.969, blue: 0.897, alpha: 1))
     c.fill(card)
     orb.landscape(c, center: .init(x: size.width / 2, y: 143), radius: 84)
 
@@ -27,9 +27,13 @@ final class MenuArt: NSView {
       _ text: String, y: Double, size: Double, weight: NSFont.Weight,
       alpha: Double, trailing: Bool = false
     ) {
-      let font = NSFont.systemFont(ofSize: size, weight: weight)
+      let system = NSFont.systemFont(ofSize: size, weight: weight)
+      let font =
+        system.fontDescriptor.withDesign(.rounded).flatMap { NSFont(descriptor: $0, size: size) }
+        ?? system
       let attrs: [NSAttributedString.Key: Any] = [
-        .font: font, .foregroundColor: NSColor.white.withAlphaComponent(alpha),
+        .font: font,
+        .foregroundColor: NSColor(srgbRed: 0.263, green: 0.161, blue: 0.118, alpha: alpha),
       ]
       let x = trailing ? Self.size.width - 22 - text.size(withAttributes: attrs).width : 22
       text.draw(at: .init(x: x, y: y - ceil(-font.descender)), withAttributes: attrs)
@@ -41,7 +45,7 @@ final class MenuArt: NSView {
     case .thinking: title = "Thinking"
     case .speaking: title = "Speaking"
     }
-    label("Mia", y: 249, size: 17, weight: .semibold, alpha: 0.96)
+    label("Mia", y: 249, size: 19, weight: .bold, alpha: 0.96)
     label(
       orb.unavailable ? "Unavailable" : title, y: 249, size: 13, weight: .regular, alpha: 0.73,
       trailing: true)
@@ -79,7 +83,7 @@ extension Orb {
       try autoreleasepool {
         let sheet = NSImage(size: MenuArt.size)
         sheet.lockFocus()
-        NSColor(white: 0.04, alpha: 1).setFill()
+        NSColor(srgbRed: 0.97, green: 0.935, blue: 0.87, alpha: 1).setFill()
         NSRect(origin: .zero, size: sheet.size).fill()
         let c = NSGraphicsContext.current!.cgContext
         let seconds = (10 * Double(frame) / Double(frames) + 1).truncatingRemainder(dividingBy: 10)

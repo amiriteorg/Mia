@@ -40,7 +40,7 @@ effects. The unavailable state is a still, slashed outline.
 | --- | --- | --- |
 | Resting | Contented smile and slow breathing | Microphone closed, no pending reply. |
 | Here | Curious tilt and a solid microphone in the bar | Explicit held shortcut only. Light the indicator before opening input and keep it through teardown. |
-| Thinking | Side glance with a paw at her cheek, three dots in the bar | Released, audio submitted or awaiting reply, no playback. |
+| Thinking | Upward glance toward three little dots, echoed in the bar | Released, audio submitted or awaiting reply, no playback. |
 | Speaking | Open smile and a small waveform following the reply | Reply audio is playing. Remain lit through the last queued buffer even after server completion. |
 
 Expose state and failure in words to VoiceOver and the menu. A new press

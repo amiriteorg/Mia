@@ -95,11 +95,24 @@ physical mic, audible synchrony and workday gates remain open.
 
 ## Contour revision · 2026-12-17
 
-The [updated icons](../docs/design/orb-states.png) show the template
-silhouettes against two backgrounds. The [motion study](../docs/design/mia-motion.mp4)
-now follows one turn at 30 fps for 300 frames. Each of four states lasts
+The [contour icons](../docs/design/orb-contour.png) show the template
+silhouettes against two backgrounds. The original contour study
+followed one turn at 30 fps for 300 frames. Each of four states lasts
 2.5 seconds, including 440 ms for the contours to change shape. The
 label and small mark change at the beginning of each transition.
 Timings and voice levels in the video are simulated. The playback
 capture above tested the same audio path on the previous design.
 Owner review and physical microphone verification are still open.
+
+## Apricot revision · 2026-12-17
+
+The [status item proof](../docs/design/orb-states.png) shows all four
+22-point symbols on both dark and light backgrounds. The microphone
+appears immediately during a hold. The [motion study](../docs/design/mia-motion.mp4)
+uses the same Mac renderer as the app and simulated voice levels.
+It cycles through four 2.5-second states over 300 frames at 30 fps.
+The face takes 380 ms to settle into each pose. Reduce Motion skips
+that transition and freezes the character while preserving state changes.
+
+This pass changes only the presentation. Physical microphone testing
+and the owner’s design review remain open.
